@@ -97,7 +97,7 @@ private fun displayAmount(raw: String, decimalSeparator: Char, groupSeparator: C
  * revisión que muestra el efecto sobre el progreso antes de registrar nada.
  */
 @Composable
-fun ContributionFlow(
+internal fun ContributionFlow(
     goal: Goal,
     savedMinor: Long,
     suggestedMinor: Long?,
