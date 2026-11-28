@@ -2,7 +2,7 @@ package es.ahorra.core
 
 import java.time.LocalDate
 
-data class PetCompanion(val speciesId: String, val petName: String)
+data class PetCompanion(val speciesId: String, val petName: String, val stage: Int = 0)
 
 /**
  * Tarjeta de perfil que una persona comparte a mano (mensaje, correo…). Solo lleva datos "de juego":
@@ -35,9 +35,9 @@ object Friends {
     /** Mi tarjeta, construida a partir de mi estado. */
     fun myCard(state: AppState, today: LocalDate): FriendCard {
         val companions = state.goals
-            .sortedByDescending { Pets.rarityOf(state, it).ordinal }
+            .sortedByDescending { Pets.companionOf(state, it).rarity.ordinal }
             .take(MAX_COMPANIONS)
-            .map { PetCompanion(Pets.companionOf(state, it).id, it.petName) }
+            .map { PetCompanion(Pets.companionOf(state, it).id, it.petName, Pets.stageOf(state, it)) }
         return FriendCard(
             profileId = state.settings.profileId,
             name = state.settings.displayName,
@@ -50,6 +50,12 @@ object Friends {
         )
     }
 
+    /** Quita de una tarjeta antigua las especies que ya no existen (el catálogo cambió de 18 a 45 especies). */
+    fun migrate(card: FriendCard): FriendCard = card.copy(
+        collection = card.collection.filter(Pets::isKnown),
+        companions = card.companions.filter { Pets.isKnown(it.speciesId) },
+    )
+
     /** Valida una tarjeta recibida (no fiable). Devuelve null si algo no cuadra; nunca la "arregla". */
     fun sanitize(card: FriendCard, today: LocalDate): FriendCard? {
         if (!validId(card.profileId)) return null
@@ -61,7 +67,8 @@ object Friends {
         if (card.companions.size > MAX_COMPANIONS) return null
         val companions = card.companions.map {
             if (!Pets.isKnown(it.speciesId)) return null
-            PetCompanion(it.speciesId, clean(it.petName, Limits.MAX_PET_NAME) ?: return null)
+            if (it.stage !in 0 until Pets.STAGES) return null
+            PetCompanion(it.speciesId, clean(it.petName, Limits.MAX_PET_NAME) ?: return null, it.stage)
         }
         if (card.issuedOn.isAfter(today.plusDays(1)) || card.issuedOn.isBefore(Limits.MIN_DATE)) return null
         return card.copy(name = name, collection = card.collection.distinct(), companions = companions)

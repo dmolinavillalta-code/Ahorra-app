@@ -35,6 +35,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -114,15 +115,31 @@ private fun readyData(vm: AhorraViewModel): AppState? {
 @Composable
 private fun AppNavigation(vm: AhorraViewModel) {
     val nav = rememberNavController()
+    // Transición "de página" como en TikTok o Canva: la pantalla nueva entra OPACA y desliza encima mientras la de
+    // debajo se aparta un poco (paralaje) sin desvanecerse, así nunca se ve el fondo ni un parpadeo. Al volver atrás
+    // se hace exactamente al revés, y con el gesto de retroceso del sistema sigue al dedo.
+    val slide = tween<IntOffset>(380, easing = EmphasizedDecelerate)
+    val slideBack = tween<IntOffset>(320, easing = EmphasizedAccelerate)
     NavHost(
         navController = nav,
         startDestination = Routes.MAIN,
-        enterTransition = { slideInHorizontally(tween(420, easing = EmphasizedDecelerate)) { it / 5 } + fadeIn(tween(320, delayMillis = 60)) },
-        exitTransition = { slideOutHorizontally(tween(320, easing = EmphasizedAccelerate)) { -it / 8 } + fadeOut(tween(200)) },
-        popEnterTransition = { slideInHorizontally(tween(420, easing = EmphasizedDecelerate)) { -it / 8 } + fadeIn(tween(320, delayMillis = 60)) },
-        popExitTransition = { slideOutHorizontally(tween(320, easing = EmphasizedAccelerate)) { it / 5 } + fadeOut(tween(200)) },
+        enterTransition = { slideInHorizontally(slide) { it } },
+        exitTransition = { slideOutHorizontally(slideBack) { -it / 4 } },
+        popEnterTransition = { slideInHorizontally(slide) { -it / 4 } },
+        popExitTransition = { slideOutHorizontally(slideBack) { it } },
     ) {
-        composable(Routes.MAIN) {
+        composable(
+            Routes.MAIN,
+            // Al abrir "nuevo objetivo" (que sube desde abajo) la pantalla de debajo se encoge un poco en vez de apartarse.
+            exitTransition = {
+                if (targetState.destination.route == Routes.NEW_GOAL) scaleOut(tween(440, easing = EmphasizedDecelerate), targetScale = 0.94f)
+                else slideOutHorizontally(slideBack) { -it / 4 }
+            },
+            popEnterTransition = {
+                if (initialState.destination.route == Routes.NEW_GOAL) scaleIn(tween(380, easing = EmphasizedDecelerate), initialScale = 0.94f)
+                else slideInHorizontally(slide) { -it / 4 }
+            },
+        ) {
             val data = readyData(vm) ?: return@composable
             MainTabs(
                 data = data,
@@ -134,8 +151,8 @@ private fun AppNavigation(vm: AhorraViewModel) {
         }
         composable(
             Routes.NEW_GOAL,
-            enterTransition = { slideInVertically(tween(480, easing = EmphasizedDecelerate)) { it / 8 } + fadeIn(tween(360)) + scaleIn(tween(480, easing = EmphasizedDecelerate), initialScale = 0.96f) },
-            popExitTransition = { slideOutVertically(tween(340, easing = EmphasizedAccelerate)) { it / 8 } + fadeOut(tween(240)) + scaleOut(tween(340), targetScale = 0.96f) },
+            enterTransition = { slideInVertically(tween(440, easing = EmphasizedDecelerate)) { it } },
+            popExitTransition = { slideOutVertically(tween(340, easing = EmphasizedAccelerate)) { it } },
         ) { NewGoalScreen(vm) { nav.popBackStack() } }
         composable(Routes.GOAL) { entry ->
             val data = readyData(vm) ?: return@composable

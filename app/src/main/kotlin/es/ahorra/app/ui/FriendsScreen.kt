@@ -251,9 +251,9 @@ private fun FriendProfile(card: FriendCard, onRemove: () -> Unit) {
                     items(card.companions) { companion ->
                         val species = Pets.species(companion.speciesId) ?: return@items
                         Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(vertical = 4.dp)) {
-                            PetAvatar(species, 84.dp)
+                            PetAvatar(species, 84.dp, stage = companion.stage)
                             Text(
-                                companion.petName.ifBlank { stringResource(species.nameRes()) },
+                                companion.petName.ifBlank { species.stageName(companion.stage) },
                                 style = MaterialTheme.typography.labelMedium,
                                 maxLines = 1,
                             )

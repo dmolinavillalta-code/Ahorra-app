@@ -61,16 +61,10 @@ fun Rarity.color(): Color = when (this) {
     Rarity.LEGENDARY -> Color(0xFFF2C14E)
 }
 
-/** Mascota con aura de su rareza y una pequeña animación de respiración. */
+/** Movimiento suave de la mascota (respiración y destellos). Sin animar no crea ninguna transición infinita. */
 @Composable
-fun PetAvatar(
-    species: Species,
-    size: Dp,
-    modifier: Modifier = Modifier,
-    animate: Boolean = true,
-    discovered: Boolean = true,
-) {
-    val aura = species.rarity.color()
+private fun rememberPetMotion(animate: Boolean): Pair<Float, Float> {
+    if (!animate) return 0f to 0f
     val transition = rememberInfiniteTransition(label = "pet")
     val bob by transition.animateFloat(
         initialValue = 0f, targetValue = 1f,
@@ -82,6 +76,24 @@ fun PetAvatar(
         animationSpec = infiniteRepeatable(tween(14_000, easing = LinearEasing)),
         label = "spin",
     )
+    return bob to spin
+}
+
+/**
+ * Mascota sobre un medallón con el aura de su rareza. [stage] es la fase evolutiva (0 cría, 1 joven, 2 adulta);
+ * si no está [discovered], se ve como una silueta.
+ */
+@Composable
+fun PetAvatar(
+    species: Species,
+    size: Dp,
+    modifier: Modifier = Modifier,
+    animate: Boolean = true,
+    discovered: Boolean = true,
+    stage: Int = 2,
+) {
+    val aura = species.rarity.color()
+    val (bob, spin) = rememberPetMotion(animate && discovered)
     Box(modifier.size(size), contentAlignment = Alignment.Center) {
         Canvas(Modifier.fillMaxSize()) {
             val c = Offset(this.size.width / 2f, this.size.height / 2f)
@@ -91,11 +103,11 @@ fun PetAvatar(
                 radius = r,
                 center = c,
             )
-            // Medallón de cristal con aro del color de la rareza: da cuerpo a la mascota y unifica todas las tarjetas.
-            drawCircle(Color.White.copy(alpha = if (discovered) 0.30f else 0.16f), radius = r * 0.62f, center = c)
+            // Medallón de cristal con aro del color de la rareza.
+            drawCircle(Color.White.copy(alpha = if (discovered) 0.30f else 0.16f), radius = r * 0.66f, center = c)
             drawCircle(
                 brush = Brush.sweepGradient(listOf(aura, Color.White.copy(alpha = 0.9f), aura, Color.White.copy(alpha = 0.5f), aura), c),
-                radius = r * 0.62f,
+                radius = r * 0.66f,
                 center = c,
                 style = Stroke(width = 2.dp.toPx()),
             )
@@ -105,8 +117,8 @@ fun PetAvatar(
                         val a = (i * 30f) * (PI.toFloat() / 180f)
                         drawLine(
                             aura.copy(alpha = 0.55f),
-                            Offset(c.x + cos(a) * r * 0.62f, c.y + sin(a) * r * 0.62f),
-                            Offset(c.x + cos(a) * r * 0.95f, c.y + sin(a) * r * 0.95f),
+                            Offset(c.x + cos(a) * r * 0.74f, c.y + sin(a) * r * 0.74f),
+                            Offset(c.x + cos(a) * r * 0.97f, c.y + sin(a) * r * 0.97f),
                             strokeWidth = 3.dp.toPx(),
                             cap = StrokeCap.Round,
                         )
@@ -114,15 +126,31 @@ fun PetAvatar(
                 }
             }
         }
-        if (discovered) {
-            Text(
-                text = species.emoji(),
-                fontSize = (size.value * 0.46f).sp,
-                modifier = Modifier.offset(y = (if (animate) -4f * bob else 0f).dp),
-            )
-        } else {
-            AppIcon(Glyph.Unknown, size = size * 0.34f, tint = OnBrand.copy(alpha = 0.55f))
-        }
+        CreatureImage(
+            species = species,
+            stage = stage,
+            size = size * 0.86f,
+            modifier = Modifier.offset(y = (if (animate && discovered) -4f * bob else 0f).dp),
+            silhouette = !discovered,
+        )
+    }
+}
+
+/** Etiqueta del elemento de una especie. */
+@Composable
+fun ElementChip(element: es.ahorra.core.Element, modifier: Modifier = Modifier) {
+    Box(
+        modifier
+            .clip(CircleShape)
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            stringResource(element.labelRes()),
+            color = MaterialTheme.colorScheme.onSurface,
+            style = MaterialTheme.typography.labelMedium,
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+        )
     }
 }
 
@@ -312,7 +340,7 @@ fun HatchBurst(species: Species, onShown: () -> Unit, modifier: Modifier = Modif
             }
         }
         if (pop.value > 0f) {
-            Box(Modifier.scale(0.3f + 0.7f * pop.value)) { PetAvatar(species, 190.dp) }
+            Box(Modifier.scale(0.3f + 0.7f * pop.value)) { PetAvatar(species, 190.dp, stage = 0) }
         }
         if (open.value < 1f) {
             val o = open.value

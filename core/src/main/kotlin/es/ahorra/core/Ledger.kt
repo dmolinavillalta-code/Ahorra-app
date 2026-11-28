@@ -34,6 +34,7 @@ object Ledger {
         val clean = goal.copy(
             name = goal.name.trim(),
             petName = goal.petName.trim(),
+            petSpecies = Pets.speciesForNewGoal(state).id,
             planBaseSavedMinor = 0,
             status = GoalStatus.ACTIVE,
             pausedSince = null,
@@ -228,12 +229,17 @@ object Ledger {
             if (runCatching { YearMonth.parse(ch.month) }.isFailure) return null
         }
         if (candidate.settings.profileId.length > Limits.MAX_PROFILE_ID) return null
-        if (candidate.collection.size > Pets.all.size || candidate.collection.any { !Pets.isKnown(it) }) return null
+        // Copias de versiones anteriores traen especies que ya no existen: se descartan (la colección se recalcula).
+        if (candidate.collection.size > Pets.all.size + 64) return null
         if (candidate.friends.size > Limits.MAX_FRIENDS) return null
-        val friends = candidate.friends.map { Friends.sanitize(it, today) ?: return null }
+        val friends = candidate.friends.map { Friends.sanitize(Friends.migrate(it), today) ?: return null }
         if (friends.map { it.profileId }.toSet().size != friends.size) return null
         // El estado de cada objetivo se recalcula a partir de sus aportaciones, no se confía en el archivo.
-        return Pets.discover(candidate.copy(friends = friends).let { c -> c.goals.fold(c) { acc, g -> refreshStatus(acc, g.id) } })
+        val migrated = candidate.copy(
+            collection = candidate.collection.filter(Pets::isKnown).distinct(),
+            goals = candidate.goals.map { g -> if (g.petSpecies.isEmpty() || Pets.isKnown(g.petSpecies)) g else g.copy(petSpecies = "") },
+        )
+        return Pets.discover(migrated.copy(friends = friends).let { c -> c.goals.fold(c) { acc, g -> refreshStatus(acc, g.id) } })
     }
 
     private fun validateGoalFields(name: String, targetMinor: Long, currency: String, months: Int, day: Int): Reason? =

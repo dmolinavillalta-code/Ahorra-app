@@ -40,6 +40,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import es.ahorra.app.ui.theme.LocalBrand
 import es.ahorra.app.ui.theme.OnBrand
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import es.ahorra.app.data.RepoState
+import es.ahorra.core.AppState
 import es.ahorra.core.Pets
 import es.ahorra.core.Rarity
 import kotlinx.coroutines.launch
@@ -96,7 +99,9 @@ fun NewGoalScreen(vm: AhorraViewModel, onBack: () -> Unit) {
     val hold = remember { Animatable(0f) }
     val scope = rememberCoroutineScope()
     val haptic = LocalHapticFeedback.current
-    val species = remember(goalId) { Pets.speciesFor(goalId, Rarity.COMMON) }
+    val repoState by vm.repoState.collectAsStateWithLifecycle()
+    // La especie del huevo depende solo del ahorro total: se fija ahora y es la misma que asignará el núcleo al crear el objetivo.
+    val species = remember(goalId) { Pets.speciesForNewGoal((repoState as? RepoState.Ready)?.data ?: AppState()) }
 
     val target = MoneyMath.parseToMinor(targetText, currency)
     val months = monthsText.toIntOrNull()
@@ -407,16 +412,19 @@ private fun HatchCeremony(
             if (stage >= 2) {
                 Text(stringResource(R.string.hatch_born), color = OnBrand, style = MaterialTheme.typography.headlineMedium)
                 Text(
-                    petName.ifBlank { stringResource(species.nameRes()) },
+                    petName.ifBlank { species.stageName(0) },
                     color = OnBrand,
                     style = MaterialTheme.typography.displaySmall,
                     textAlign = TextAlign.Center,
                 )
                 if (petName.isNotBlank()) {
-                    Text(stringResource(species.nameRes()), color = OnBrand.copy(alpha = 0.8f), style = MaterialTheme.typography.titleMedium)
+                    Text(species.stageName(0), color = OnBrand.copy(alpha = 0.8f), style = MaterialTheme.typography.titleMedium)
                 }
                 Spacer(Modifier.height(8.dp))
-                RarityChip(species.rarity)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    RarityChip(species.rarity)
+                    ElementChip(species.element)
+                }
                 Spacer(Modifier.height(12.dp))
                 Text(
                     stringResource(R.string.hatch_evolves),

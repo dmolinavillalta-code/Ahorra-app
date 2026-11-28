@@ -62,6 +62,8 @@ data class Goal(
     val icon: String = GoalIcons.DEFAULT,
     /** Nombre que la persona le pone a su mascota (opcional). */
     val petName: String = "",
+    /** Especie de la compañera, fijada al crear el objetivo (vacía en objetivos antiguos). */
+    val petSpecies: String = "",
 )
 
 /** Solo existen aportaciones CONFIRMADAS por la persona: lo pendiente o simulado nunca se guarda como ahorro. */

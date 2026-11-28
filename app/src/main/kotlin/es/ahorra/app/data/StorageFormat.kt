@@ -34,6 +34,7 @@ data class GoalDto(
     val pausedMonths: List<String> = emptyList(),
     val icon: String = GoalIcons.DEFAULT,
     val petName: String = "",
+    val petSpecies: String = "",
 )
 
 @Serializable
@@ -57,7 +58,7 @@ data class SettingsDto(
 )
 
 @Serializable
-data class PetCompanionDto(val speciesId: String, val petName: String = "")
+data class PetCompanionDto(val speciesId: String, val petName: String = "", val stage: Int = 0)
 
 @Serializable
 data class FriendDto(
@@ -113,7 +114,7 @@ internal fun AppState.toDto() = StateDto(
             id = it.id, name = it.name, targetMinor = it.targetMinor, currencyCode = it.currencyCode,
             startDate = it.startDate.toString(), months = it.months, paymentDay = it.paymentDay,
             planBaseSavedMinor = it.planBaseSavedMinor, status = it.status.name,
-            pausedSince = it.pausedSince?.toString(), pausedMonths = it.pausedMonths, icon = it.icon, petName = it.petName,
+            pausedSince = it.pausedSince?.toString(), pausedMonths = it.pausedMonths, icon = it.icon, petName = it.petName, petSpecies = it.petSpecies,
         )
     },
     contributions = contributions.map {
@@ -133,12 +134,12 @@ internal fun AppState.toDto() = StateDto(
 
 internal fun FriendCard.toDto() = FriendDto(
     profileId, name, level, bestStreak, achievements, collection,
-    companions.map { PetCompanionDto(it.speciesId, it.petName) }, issuedOn.toString(),
+    companions.map { PetCompanionDto(it.speciesId, it.petName, it.stage) }, issuedOn.toString(),
 )
 
 internal fun FriendDto.toDomain() = FriendCard(
     profileId, name, level, bestStreak, achievements, collection,
-    companions.map { PetCompanion(it.speciesId, it.petName) }, LocalDate.parse(issuedOn),
+    companions.map { PetCompanion(it.speciesId, it.petName, it.stage) }, LocalDate.parse(issuedOn),
 )
 
 internal fun StateDto.toDomain() = AppState(
@@ -148,7 +149,7 @@ internal fun StateDto.toDomain() = AppState(
             id = it.id, name = it.name, targetMinor = it.targetMinor, currencyCode = it.currencyCode,
             startDate = LocalDate.parse(it.startDate), months = it.months, paymentDay = it.paymentDay,
             planBaseSavedMinor = it.planBaseSavedMinor, status = GoalStatus.valueOf(it.status),
-            pausedSince = it.pausedSince?.let(LocalDate::parse), pausedMonths = it.pausedMonths, icon = it.icon, petName = it.petName,
+            pausedSince = it.pausedSince?.let(LocalDate::parse), pausedMonths = it.pausedMonths, icon = it.icon, petName = it.petName, petSpecies = it.petSpecies,
         )
     },
     contributions = contributions.map {

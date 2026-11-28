@@ -95,6 +95,7 @@ fun GoalDetailScreen(data: AppState, vm: AhorraViewModel, goalId: String, onBack
     val series = remember(data, goal) { ProgressSeries.build(goal, data.contributions, today) }
     val next = PlanCalculator.nextPayment(goal, saved, today)
     val pet = Pets.companionOf(data, goal)
+    val petStage = Pets.stageOf(data, goal)
     val basisPoints = PlanCalculator.progressBasisPoints(saved, goal.targetMinor)
 
     var showForm by remember { mutableStateOf(false) }
@@ -108,7 +109,8 @@ fun GoalDetailScreen(data: AppState, vm: AhorraViewModel, goalId: String, onBack
     var errorReason by remember { mutableStateOf<Reason?>(null) }
     var confetti by remember { mutableIntStateOf(0) }
     var newAchievements by remember { mutableStateOf<List<Achievement>>(emptyList()) }
-    var evolvedTo by remember { mutableStateOf<es.ahorra.core.Species?>(null) }
+    var evolvedTo by remember { mutableStateOf<Pair<es.ahorra.core.Species, Int>?>(null) }
+    var unlockedSpecies by remember { mutableStateOf<List<es.ahorra.core.Species>>(emptyList()) }
 
     LaunchedEffect(goal.status) {
         if (goal.status == GoalStatus.COMPLETED && !celebrated) {
@@ -150,7 +152,7 @@ fun GoalDetailScreen(data: AppState, vm: AhorraViewModel, goalId: String, onBack
                             }
                         }
                         Text(
-                            goal.petName.ifBlank { stringResource(pet.nameRes()) } + " · " + stringResource(pet.rarity.labelRes()),
+                            goal.petName.ifBlank { pet.stageName(petStage) } + " · " + stringResource(pet.rarity.labelRes()),
                             color = OnBrand,
                             style = MaterialTheme.typography.titleMedium,
                         )
@@ -323,7 +325,8 @@ fun GoalDetailScreen(data: AppState, vm: AhorraViewModel, goalId: String, onBack
                 showForm = false
                 val now = LocalDate.now()
                 val before = Gamification.achievements(data, now)
-                val petBefore = Pets.companionOf(data, goal)
+                val stageBefore = Pets.stageOf(data, goal)
+                val collectionBefore = data.collection.toSet()
                 val contribution = Contribution(
                     id = contributionId,
                     goalId = goal.id,
@@ -341,9 +344,10 @@ fun GoalDetailScreen(data: AppState, vm: AhorraViewModel, goalId: String, onBack
                                 newAchievements = (after - before).toList().sorted()
                                 val goalAfter = result.state.goals.firstOrNull { it.id == goal.id }
                                 if (goalAfter != null) {
-                                    val petAfter = Pets.companionOf(result.state, goalAfter)
-                                    if (petAfter.rarity != petBefore.rarity) evolvedTo = petAfter
+                                    val stageAfter = Pets.stageOf(result.state, goalAfter)
+                                    if (stageAfter > stageBefore) evolvedTo = Pets.companionOf(result.state, goalAfter) to stageAfter
                                 }
+                                unlockedSpecies = result.state.collection.filter { it !in collectionBefore }.mapNotNull(Pets::species)
                                 confetti++
                                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                             }
@@ -392,9 +396,11 @@ fun GoalDetailScreen(data: AppState, vm: AhorraViewModel, goalId: String, onBack
     }
     val evolved = evolvedTo
     if (evolved != null) {
-        EvolutionDialog(evolved, goal.petName) { evolvedTo = null }
+        EvolutionDialog(evolved.first, evolved.second, goal.petName) { evolvedTo = null }
     } else if (showCelebration) {
         CelebrationDialog(goal.name) { showCelebration = false }
+    } else if (unlockedSpecies.isNotEmpty()) {
+        SpeciesUnlockedDialog(unlockedSpecies) { unlockedSpecies = emptyList() }
     } else if (newAchievements.isNotEmpty()) {
         AchievementDialog(newAchievements) { newAchievements = emptyList() }
     }
@@ -493,9 +499,42 @@ private fun CelebrationDialog(goalName: String, onDismiss: () -> Unit) {
     )
 }
 
-/** La mascota ha subido de rareza gracias al progreso o la constancia. */
+/** Especies nuevas desbloqueadas por el ahorro total con esta aportación. */
 @Composable
-private fun EvolutionDialog(species: es.ahorra.core.Species, petName: String, onDismiss: () -> Unit) {
+private fun SpeciesUnlockedDialog(species: List<es.ahorra.core.Species>, onDismiss: () -> Unit) {
+    var visible by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { visible = true }
+    val scale by animateFloatAsState(
+        targetValue = if (visible) 1f else 0.2f,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessLow),
+        label = "unlocked",
+    )
+    val top = species.last()
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.species_unlocked_title)) },
+        text = {
+            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Box(Modifier.scale(scale)) { PetAvatar(top, 150.dp, stage = 2) }
+                Text(top.lineName(), style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    RarityChip(top.rarity)
+                    ElementChip(top.element)
+                }
+                Text(
+                    stringResource(R.string.species_unlocked_body, majorMoney(top.unlockMajor)) +
+                        if (species.size > 1) "\n" + stringResource(R.string.species_unlocked_more, species.size - 1) else "",
+                    textAlign = TextAlign.Center,
+                )
+            }
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_ok)) } },
+    )
+}
+
+/** La mascota ha pasado a su siguiente fase evolutiva (siempre dentro de su propia línea). */
+@Composable
+private fun EvolutionDialog(species: es.ahorra.core.Species, stage: Int, petName: String, onDismiss: () -> Unit) {
     var visible by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { visible = true }
     val scale by animateFloatAsState(
@@ -508,14 +547,20 @@ private fun EvolutionDialog(species: es.ahorra.core.Species, petName: String, on
         title = { Text(stringResource(R.string.evolution_title)) },
         text = {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Box(Modifier.scale(scale)) { PetAvatar(species, 140.dp) }
+                Box(Modifier.scale(scale)) { PetAvatar(species, 150.dp, stage = stage) }
                 Text(
-                    petName.ifBlank { stringResource(species.nameRes()) },
+                    petName.ifBlank { species.stageName(stage) },
                     style = MaterialTheme.typography.titleLarge,
                     textAlign = TextAlign.Center,
                 )
-                RarityChip(species.rarity)
-                Text(stringResource(R.string.evolution_body, stringResource(species.rarity.labelRes())), textAlign = TextAlign.Center)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    RarityChip(species.rarity)
+                    ElementChip(species.element)
+                }
+                Text(
+                    stringResource(R.string.evolution_stage_body, species.stageName(stage), stringResource(stageLabelRes(stage))),
+                    textAlign = TextAlign.Center,
+                )
             }
         },
         confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_ok)) } },

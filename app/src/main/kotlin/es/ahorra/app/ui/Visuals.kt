@@ -147,9 +147,12 @@ fun AnimatedMoney(
     modifier: Modifier = Modifier,
     color: Color = Color.Unspecified,
 ) {
-    var shown by remember { mutableLongStateOf(0L) }
+    // Arranca ya en el valor real: así, al volver a una pantalla (atrás, cambiar de pestaña) la cifra no vuelve a
+    // contar desde cero, que era lo que se notaba como un "corte". Solo anima cuando el importe cambia de verdad.
+    var shown by remember { mutableLongStateOf(minor) }
     val progress = remember { Animatable(0f) }
     LaunchedEffect(minor) {
+        if (shown == minor) return@LaunchedEffect
         val from = shown
         progress.snapTo(0f)
         progress.animateTo(1f, tween(900, easing = FastOutSlowInEasing)) {

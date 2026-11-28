@@ -23,6 +23,14 @@ import java.util.Locale
 
 fun money(minor: Long, currencyCode: String): String = MoneyMath.format(minor, currencyCode, Locale.getDefault())
 
+/** Cantidad en unidades enteras (p. ej. 1500) mostrada como importe en la moneda por defecto del dispositivo. */
+fun majorMoney(major: Long): String {
+    val code = defaultCurrency()
+    var factor = 1L
+    repeat(MoneyMath.fractionDigits(code)) { factor *= 10L }
+    return money(major * factor, code)
+}
+
 fun LocalDate.pretty(): String =
     DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(Locale.getDefault()).format(this)
 
@@ -148,49 +156,6 @@ fun Accent.labelRes(): Int = when (this) {
     Accent.ROSE -> R.string.accent_rose
     Accent.EMERALD -> R.string.accent_emerald
     Accent.VIOLET -> R.string.accent_violet
-}
-
-fun Species.emoji(): String = when (id) {
-    "chick" -> "🐥"
-    "bunny" -> "🐰"
-    "kitten" -> "🐱"
-    "puppy" -> "🐶"
-    "hamster" -> "🐹"
-    "froglet" -> "🐸"
-    "fox" -> "🦊"
-    "panda" -> "🐼"
-    "koala" -> "🐨"
-    "owl" -> "🦉"
-    "penguin" -> "🐧"
-    "unicorn" -> "🦄"
-    "octopus" -> "🐙"
-    "peacock" -> "🦚"
-    "wolf" -> "🐺"
-    "lion" -> "🦁"
-    "dragon" -> "🐉"
-    else -> "🐋"
-}
-
-@StringRes
-fun Species.nameRes(): Int = when (id) {
-    "chick" -> R.string.pet_chick
-    "bunny" -> R.string.pet_bunny
-    "kitten" -> R.string.pet_kitten
-    "puppy" -> R.string.pet_puppy
-    "hamster" -> R.string.pet_hamster
-    "froglet" -> R.string.pet_froglet
-    "fox" -> R.string.pet_fox
-    "panda" -> R.string.pet_panda
-    "koala" -> R.string.pet_koala
-    "owl" -> R.string.pet_owl
-    "penguin" -> R.string.pet_penguin
-    "unicorn" -> R.string.pet_unicorn
-    "octopus" -> R.string.pet_octopus
-    "peacock" -> R.string.pet_peacock
-    "wolf" -> R.string.pet_wolf
-    "lion" -> R.string.pet_lion
-    "dragon" -> R.string.pet_dragon
-    else -> R.string.pet_whale
 }
 
 @StringRes

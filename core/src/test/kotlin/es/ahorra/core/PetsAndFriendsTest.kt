@@ -20,49 +20,90 @@ class PetsAndFriendsTest {
         Ledger.addContribution(s, contribution(id, amount, date), today).okState()
 
     @Test
-    fun everyGoalHatchesACommonPetAndItIsCollected() {
+    fun theCatalogHas45SpeciesOrderedByRarityAndAmount() {
+        assertEquals(45, Pets.all.size)
+        assertEquals(45, Pets.all.map { it.id }.toSet().size)
+        assertEquals(listOf(15, 13, 10, 7), Rarity.entries.map { Pets.ofRarity(it).size })
+        assertEquals(0L, Pets.all.first().unlockMajor)
+        // cuanto más ahorro hace falta, más rara es la especie, sin excepciones
+        Pets.all.zipWithNext().forEach { (x, y) ->
+            assertTrue(y.unlockMajor > x.unlockMajor, "los umbrales deben crecer: ${x.id} -> ${y.id}")
+            assertTrue(y.rarity.ordinal >= x.rarity.ordinal, "la rareza no puede bajar: ${x.id} -> ${y.id}")
+        }
+        Element.entries.forEach { e -> assertTrue(Pets.all.any { it.element == e }, "falta el elemento $e") }
+    }
+
+    @Test
+    fun theFirstGoalHatchesTheFirstCommonAndItIsCollected() {
         val s = withGoal()
-        assertEquals(Rarity.COMMON, Pets.rarityOf(s, s.goals.single()))
-        assertEquals(1, s.collection.size)
-        assertEquals(Rarity.COMMON, Pets.species(s.collection.single())!!.rarity)
+        assertEquals(Pets.all.first(), Pets.companionOf(s, s.goals.single()))
+        assertEquals(Rarity.COMMON, Pets.companionOf(s, s.goals.single()).rarity)
+        assertEquals(listOf(Pets.all.first().id), s.collection)
     }
 
     @Test
-    fun theSameGoalAlwaysGetsTheSameSpecies() {
-        assertEquals(Pets.speciesFor("abc", Rarity.RARE), Pets.speciesFor("abc", Rarity.RARE))
-        val distinct = (1..60).map { Pets.speciesFor("goal-$it", Rarity.COMMON).id }.toSet()
-        assertTrue(distinct.size > 1, "la especie debe variar entre objetivos")
-        Rarity.entries.forEach { r -> assertEquals(r, Pets.speciesFor("x", r).rarity) }
-    }
-
-    @Test
-    fun rarityIsEarnedByConsistencyAndProgressNotByChance() {
-        // objetivo de 1.200 € (ver goal()); tres meses distintos con aportaciones pequeñas -> rara
+    fun speciesAreUnlockedOnlyByTotalSavedAmount() {
         var s = withGoal()
-        s = add(s, "a", 1_000, LocalDate.of(2026, 9, 5))
-        s = add(s, "b", 1_000, LocalDate.of(2026, 10, 5))
-        assertEquals(Rarity.COMMON, Pets.rarityOf(s, s.goals.single()))
-        s = add(s, "c", 1_000, LocalDate.of(2026, 11, 5))
-        assertEquals(Rarity.RARE, Pets.rarityOf(s, s.goals.single()))
-        // la mitad del objetivo -> épica
-        val half = s.goals.single().targetMinor / 2
-        s = add(s, "d", half, today)
-        assertEquals(Rarity.EPIC, Pets.rarityOf(s, s.goals.single()))
-        // objetivo cumplido -> legendaria
-        s = add(s, "e", s.goals.single().targetMinor, today.minusDays(1))
-        assertEquals(Rarity.LEGENDARY, Pets.rarityOf(s, s.goals.single()))
+        s = add(s, "a", 10_000, today) // 100 € -> desbloquea las especies de 0, 15, 40 y 80
+        assertEquals(4, Pets.unlocked(s).size)
         assertEquals(4, s.collection.size)
+        assertEquals(Pets.all[4], Pets.nextUnlock(s))
+        // el mismo ahorro repartido en otras fechas o aportaciones da lo mismo: no importa la constancia
+        var t = withGoal()
+        t = add(t, "x", 5_000, LocalDate.of(2026, 1, 3))
+        t = add(t, "y", 5_000, LocalDate.of(2026, 6, 20))
+        assertEquals(Pets.unlocked(s), Pets.unlocked(t))
+    }
+
+    @Test
+    fun aNewEggHatchesIntoTheRarestUnlockedSpeciesNobodyHasYet() {
+        var s = withGoal()
+        s = add(s, "a", 10_000, today)
+        val second = Ledger.createGoal(s, goal().copy(id = "g2")).okState()
+        assertEquals(Pets.all[3], Pets.companionOf(second, second.goals.last()))
+        // el primer objetivo conserva su especie: una especie nunca cambia a otra
+        assertEquals(Pets.all[0], Pets.companionOf(second, second.goals.first()))
+        // con otro huevo más, ya solo quedan las ya usadas: se repite la más rara desbloqueada
+        val third = Ledger.createGoal(second, goal().copy(id = "g3")).okState()
+        assertEquals(Pets.all[2], Pets.companionOf(third, third.goals.last()))
+    }
+
+    @Test
+    fun theSameSavingsAlwaysGiveTheSameSpecies() {
+        val a = Ledger.createGoal(add(withGoal(), "a", 10_000, today), goal().copy(id = "g2")).okState()
+        val b = Ledger.createGoal(add(withGoal(), "a", 10_000, today), goal().copy(id = "g2")).okState()
+        assertEquals(a.goals.last().petSpecies, b.goals.last().petSpecies)
+    }
+
+    @Test
+    fun evolutionStageFollowsGoalProgressInsideTheSameSpecies() {
+        var s = withGoal() // objetivo de 1.200 € = 120.000 céntimos
+        val species = Pets.companionOf(s, s.goals.single())
+        assertEquals(0, Pets.stageOf(s, s.goals.single()))
+        s = add(s, "a", 48_000, today) // 40 %
+        assertEquals(1, Pets.stageOf(s, s.goals.single()))
+        s = add(s, "b", 36_000, today) // 70 %
+        assertEquals(2, Pets.stageOf(s, s.goals.single()))
+        assertEquals(species, Pets.companionOf(s, s.goals.single()), "la especie no cambia al evolucionar")
     }
 
     @Test
     fun theCollectionNeverShrinksEvenIfTheGoalIsDeleted() {
         var s = withGoal()
-        s = add(s, "d", s.goals.single().targetMinor, today)
+        s = add(s, "d", 10_000, today)
         val before = s.collection
         assertEquals(4, before.size)
         s = Ledger.deleteGoal(s, "g1").okState()
         assertEquals(before, Pets.discover(s).collection)
         assertEquals(before, s.collection)
+    }
+
+    @Test
+    fun oldGoalsWithoutASavedSpeciesStillGetAStableCommonCompanion() {
+        val s = AppState(goals = listOf(goal().copy(petSpecies = "")))
+        val first = Pets.companionOf(s, s.goals.single())
+        assertEquals(Rarity.COMMON, first.rarity)
+        assertEquals(first, Pets.companionOf(s, s.goals.single()))
     }
 
     @Test
@@ -81,7 +122,7 @@ class PetsAndFriendsTest {
 
     private fun card(id: String = "friend-1") = FriendCard(
         profileId = id, name = "Lucía", level = 3, bestStreak = 4, achievements = 5,
-        collection = listOf("chick", "fox"), companions = listOf(PetCompanion("fox", "Rayo")), issuedOn = today,
+        collection = listOf("brotin", "espino"), companions = listOf(PetCompanion("espino", "Rayo", 1)), issuedOn = today,
     )
 
     @Test
@@ -105,7 +146,8 @@ class PetsAndFriendsTest {
         assertNull(Friends.sanitize(card().copy(level = 9), today))
         assertNull(Friends.sanitize(card().copy(collection = listOf("godzilla")), today))
         assertNull(Friends.sanitize(card().copy(companions = listOf(PetCompanion("dragon\u0000", ""))), today))
-        assertNull(Friends.sanitize(card().copy(companions = listOf(PetCompanion("fox", "mal\nnombre"))), today))
+        assertNull(Friends.sanitize(card().copy(companions = listOf(PetCompanion("espino", "mal\nnombre"))), today))
+        assertNull(Friends.sanitize(card().copy(companions = listOf(PetCompanion("espino", "", 7))), today))
         assertNull(Friends.sanitize(card().copy(issuedOn = today.plusDays(30)), today))
     }
 
@@ -133,7 +175,10 @@ class PetsAndFriendsTest {
     @Test
     fun importRejectsUnknownSpeciesAndBadFriends() {
         val base = withGoal()
-        assertTrue(Ledger.sanitizeImport(base.copy(collection = listOf("nope")), today) == null)
+        // copias de versiones anteriores: las especies que ya no existen se descartan, no invalidan la copia
+        val migrated = Ledger.sanitizeImport(base.copy(collection = listOf("chick", "fox")), today)!!
+        assertTrue(migrated.collection.none { it == "chick" || it == "fox" })
+        assertTrue(Ledger.sanitizeImport(base.copy(collection = List(200) { "nope$it" }), today) == null)
         assertTrue(Ledger.sanitizeImport(base.copy(friends = listOf(card().copy(level = 0))), today) == null)
         assertTrue(Ledger.sanitizeImport(base.copy(friends = listOf(card(), card())), today) == null)
         assertNotEquals(null, Ledger.sanitizeImport(base.copy(friends = listOf(card())), today))
