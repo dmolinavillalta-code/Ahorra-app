@@ -18,7 +18,7 @@ calcula tu aportación mensual, registra tu progreso y te motiva con rachas, niv
 | APK de prueba | ✅ Firmado con una clave de **depuración** pública del repositorio: solo para uso personal |
 | AAB de publicación y Google Play | ❌ No realizados: requieren tu clave de firma y tu cuenta de desarrollador (ver `docs/PLAY_STORE_GUIDE.md`) |
 
-Fase 2.1: mascotas coleccionables (se incuban manteniendo pulsado al crear un objetivo; rareza por constancia y progreso, sin azar), álbum de colección, amigos sin servidor (tarjetas compartidas a mano) y un único color naranja pastel.
+Fase 2.1: mascotas coleccionables (se incuban manteniendo pulsado al crear un objetivo; 45 especies con 3 fases evolutivas propias; especie y rareza solo por ahorro total, sin azar), álbum de colección, amigos sin servidor (tarjetas compartidas a mano) y un único color naranja pastel.
 
 Fase 2: bienvenida y bloqueo (PIN de 6 dígitos, huella opcional, bloqueo automático, ocultar contenido), copias cifradas con
 contraseña, rediseño con animaciones, gráfica de evolución, iconos por objetivo, niveles, logros y retos opcionales.
@@ -50,3 +50,5 @@ tools/           Verificador de recursos y ejecutor de pruebas sin Gradle
 [Guía de Google Play](docs/PLAY_STORE_GUIDE.md) · [Pendientes y costes](docs/LAUNCH_CHECKLIST.md) · [Resultados de pruebas](docs/TEST_RESULTS.md)
 
 > Esto no es asesoramiento legal ni financiero. La política de privacidad y la viabilidad regulatoria requieren revisión de un profesional.
+
+Fase 3: sistema de mascotas rehecho (45 especies, 9 elementos, líneas evolutivas propias dibujadas por código), pantalla de aportación premium, iconos propios y transición de retroceso tipo página. Verificado solo en CI (compilación, lint, pruebas de núcleo y de interfaz en emulador); sin revisión visual en un móvil real por mi parte.
