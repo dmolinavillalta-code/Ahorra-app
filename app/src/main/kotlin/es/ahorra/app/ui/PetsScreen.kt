@@ -159,12 +159,18 @@ private fun CompanionRow(data: AppState, goal: Goal, onRename: () -> Unit) {
             PetAvatar(species, 72.dp)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(goal.petName.ifBlank { stringResource(species.nameRes()) }, style = MaterialTheme.typography.titleMedium)
-                Text(
-                    goalEmoji(goal.icon) + " " + goal.name,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                )
+                androidx.compose.foundation.layout.Row(
+                    verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    AppIcon(goalGlyph(goal.icon), size = 14.dp, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(
+                        goal.name,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                    )
+                }
                 RarityChip(species.rarity)
                 if (next != null) {
                     ProgressBar(

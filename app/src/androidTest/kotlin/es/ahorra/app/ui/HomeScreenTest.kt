@@ -33,7 +33,7 @@ class HomeScreenTest {
             AhorraTheme { HomeScreen(AppState(), onOpenGoal = {}, onNewGoal = { newGoalClicks++ }) }
         }
         rule.onNodeWithText(text(R.string.home_empty_title)).assertExists()
-        rule.onNodeWithText("＋  " + text(R.string.home_new_goal)).performClick()
+        rule.onNodeWithText(text(R.string.home_new_goal)).performClick()
         assertTrue(newGoalClicks == 1)
     }
 

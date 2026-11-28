@@ -94,8 +94,8 @@ fun AchievementsScreen(data: AppState, vm: AhorraViewModel) {
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 6.dp)) {
-                    GlassPill("🔥 " + stringResource(R.string.streak_label, streak.current))
-                    GlassPill("🏅 " + stringResource(R.string.streak_best, streak.best))
+                    GlassPill(stringResource(R.string.streak_label, streak.current), glyph = Glyph.Flame)
+                    GlassPill(stringResource(R.string.streak_best, streak.best), glyph = Glyph.Medal)
                 }
             }
         }
@@ -151,10 +151,10 @@ private fun Badge(achievement: Achievement, unlocked: Boolean, modifier: Modifie
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Text(
-                if (unlocked) achievement.emoji() else "🔒",
-                fontSize = 34.sp,
-                modifier = Modifier.alpha(if (unlocked) 1f else 0.55f),
+            GlyphBadge(
+                if (unlocked) achievement.glyph() else Glyph.Lock,
+                size = 52.dp,
+                selected = unlocked,
             )
             Text(
                 stringResource(achievement.labelRes()),
@@ -175,7 +175,7 @@ private fun ActiveChallengeCard(progress: ChallengeProgress, onDismiss: () -> Un
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                EmojiBadge(if (progress.completed) "✅" else progress.type.emoji(), 44)
+                GlyphBadge(if (progress.completed) Glyph.Check else progress.type.glyph(), size = 44.dp)
                 Column(Modifier.weight(1f)) {
                     Text(stringResource(progress.type.titleRes()), style = MaterialTheme.typography.titleMedium)
                     Text(
@@ -221,7 +221,7 @@ private fun AvailableChallengeCard(type: ChallengeType, onAccept: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            EmojiBadge(type.emoji(), 44, MaterialTheme.colorScheme.surfaceContainerHighest)
+            GlyphBadge(type.glyph(), size = 44.dp, selected = false)
             Column(Modifier.weight(1f)) {
                 Text(stringResource(type.titleRes()), style = MaterialTheme.typography.titleMedium)
                 Text(

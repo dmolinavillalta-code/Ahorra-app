@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -60,11 +61,14 @@ fun HomeScreen(
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         floatingActionButton = {
-            ExtendedFloatingActionButton(
+            PremiumButton(
+                text = stringResource(R.string.home_new_goal),
                 onClick = onNewGoal,
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary,
-            ) { Text("＋  " + stringResource(R.string.home_new_goal), style = MaterialTheme.typography.labelLarge) }
+                glyph = Glyph.Plus,
+                modifier = Modifier
+                    .padding(horizontal = 16.dp)
+                    .width(220.dp),
+            )
         },
     ) { padding ->
         LazyColumn(
@@ -148,8 +152,8 @@ private fun HeroCard(name: String, summaries: List<CurrencySummary>, levelNumber
                 .horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            GlassPill("⭐ " + stringResource(R.string.level_label, levelNumber))
-            GlassPill("🔥 " + stringResource(R.string.streak_label, streakMonths))
+            GlassPill(stringResource(R.string.level_label, levelNumber), glyph = Glyph.Star)
+            GlassPill(stringResource(R.string.streak_label, streakMonths), glyph = Glyph.Flame)
         }
     }
 }
@@ -168,7 +172,7 @@ private fun EmptyState() {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text("🌱", fontSize = 56.sp)
+            GlyphBadge(Glyph.Sprout, size = 76.dp)
             Text(
                 stringResource(R.string.home_empty_title),
                 style = MaterialTheme.typography.titleLarge,
@@ -215,7 +219,10 @@ fun GoalCard(goal: Goal, saved: Long, pet: Species, today: LocalDate, onClick: (
             ) { Text(pet.emoji(), fontSize = 30.sp) }
 
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(goalEmoji(goal.icon) + " " + goal.name, style = MaterialTheme.typography.titleMedium, maxLines = 1)
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    AppIcon(goalGlyph(goal.icon), size = 18.dp, tint = LocalBrand.current.accentText)
+                    Text(goal.name, style = MaterialTheme.typography.titleMedium, maxLines = 1)
+                }
                 Text(
                     money(saved, goal.currencyCode) + " " + stringResource(R.string.home_of_target, money(goal.targetMinor, goal.currencyCode)),
                     style = MaterialTheme.typography.bodyMedium,
@@ -223,14 +230,14 @@ fun GoalCard(goal: Goal, saved: Long, pet: Species, today: LocalDate, onClick: (
                 )
                 Text(percentText, style = MaterialTheme.typography.labelLarge, color = LocalBrand.current.accentText)
                 when (goal.status) {
-                    GoalStatus.COMPLETED -> Text(
-                        "🏆 " + stringResource(R.string.home_status_completed),
-                        style = MaterialTheme.typography.labelLarge,
-                    )
-                    GoalStatus.PAUSED -> Text(
-                        "⏸ " + stringResource(R.string.home_status_paused),
-                        style = MaterialTheme.typography.labelLarge,
-                    )
+                    GoalStatus.COMPLETED -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        AppIcon(Glyph.Trophy, size = 16.dp, tint = LocalBrand.current.accentText)
+                        Text(stringResource(R.string.home_status_completed), style = MaterialTheme.typography.labelLarge)
+                    }
+                    GoalStatus.PAUSED -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        AppIcon(Glyph.Pause, size = 16.dp, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(stringResource(R.string.home_status_paused), style = MaterialTheme.typography.labelLarge)
+                    }
                     GoalStatus.ACTIVE -> if (next != null) {
                         val amount = money(next.outstandingMinor, goal.currencyCode)
                         val date = next.installment.dueDate.pretty()

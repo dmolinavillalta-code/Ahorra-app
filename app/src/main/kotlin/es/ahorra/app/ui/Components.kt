@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import es.ahorra.app.R
 import es.ahorra.core.GoalIcons
+import es.ahorra.app.ui.theme.LocalBrand
 import es.ahorra.app.ui.theme.OnBrand
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -44,17 +45,33 @@ fun ScreenScaffold(title: String, onBack: (() -> Unit)?, content: @Composable (P
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopAppBar(
-                title = { Text(title) },
+                title = { Text(title, style = MaterialTheme.typography.titleLarge, maxLines = 1) },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
                 navigationIcon = {
                     if (onBack != null) {
-                        TextButton(onClick = onBack) { Text("←  " + stringResource(R.string.action_back)) }
+                        BackButton(onBack)
                     }
                 },
             )
         },
         content = content,
     )
+}
+
+/** Botón de retroceso circular con el icono propio de la app (sustituye a la flecha de texto). */
+@Composable
+fun BackButton(onBack: () -> Unit, modifier: Modifier = Modifier) {
+    Box(
+        modifier
+            .padding(start = 8.dp)
+            .size(44.dp)
+            .clip(CircleShape)
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .clickable(role = Role.Button, onClick = onBack),
+        contentAlignment = Alignment.Center,
+    ) {
+        AppIcon(Glyph.Back, size = 22.dp, tint = MaterialTheme.colorScheme.onSurface, description = stringResource(R.string.action_back))
+    }
 }
 
 @Composable
@@ -83,15 +100,19 @@ fun MessageDialog(text: String, onDismiss: () -> Unit) {
     )
 }
 
-/** Etiqueta pequeña redondeada, pensada para ir sobre tarjetas con degradado (texto blanco). */
+/** Etiqueta pequeña redondeada, pensada para ir sobre tarjetas con degradado. Puede llevar un icono propio. */
 @Composable
-fun GlassPill(text: String, modifier: Modifier = Modifier) {
-    Box(
+fun GlassPill(text: String, modifier: Modifier = Modifier, glyph: Glyph? = null) {
+    Row(
         modifier
             .clip(CircleShape)
-            .background(Color.White.copy(alpha = 0.45f))
+            .background(Color.White.copy(alpha = 0.42f))
+            .border(BorderStroke(1.dp, Color.White.copy(alpha = 0.55f)), CircleShape)
             .padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
+        if (glyph != null) AppIcon(glyph, size = 16.dp, tint = OnBrand)
         Text(text, color = OnBrand, style = MaterialTheme.typography.labelLarge)
     }
 }
@@ -136,7 +157,13 @@ fun IconPicker(selected: String, onSelect: (String) -> Unit, modifier: Modifier 
                             .clickable(role = Role.RadioButton) { onSelect(key) }
                             .semantics { contentDescription = key },
                         contentAlignment = Alignment.Center,
-                    ) { Text(goalEmoji(key), fontSize = 26.sp) }
+                    ) {
+                        AppIcon(
+                            goalGlyph(key),
+                            size = 26.dp,
+                            tint = if (isSelected) LocalBrand.current.accentText else MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 }
             }
         }

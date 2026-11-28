@@ -1,6 +1,17 @@
 package es.ahorra.app.ui
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.Crossfade
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -78,9 +89,7 @@ fun AhorraRoot(vm: AhorraViewModel = viewModel()) {
 }
 
 @Composable
-private fun Splash() {
-    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
-}
+private fun Splash() = BrandedSplash()
 
 /** Primera vez: bienvenida y, si la persona quiere, creación del PIN antes de entrar. */
 @Composable
@@ -105,7 +114,14 @@ private fun readyData(vm: AhorraViewModel): AppState? {
 @Composable
 private fun AppNavigation(vm: AhorraViewModel) {
     val nav = rememberNavController()
-    NavHost(navController = nav, startDestination = Routes.MAIN) {
+    NavHost(
+        navController = nav,
+        startDestination = Routes.MAIN,
+        enterTransition = { slideInHorizontally(tween(420, easing = EmphasizedDecelerate)) { it / 5 } + fadeIn(tween(320, delayMillis = 60)) },
+        exitTransition = { slideOutHorizontally(tween(320, easing = EmphasizedAccelerate)) { -it / 8 } + fadeOut(tween(200)) },
+        popEnterTransition = { slideInHorizontally(tween(420, easing = EmphasizedDecelerate)) { -it / 8 } + fadeIn(tween(320, delayMillis = 60)) },
+        popExitTransition = { slideOutHorizontally(tween(320, easing = EmphasizedAccelerate)) { it / 5 } + fadeOut(tween(200)) },
+    ) {
         composable(Routes.MAIN) {
             val data = readyData(vm) ?: return@composable
             MainTabs(
@@ -116,7 +132,11 @@ private fun AppNavigation(vm: AhorraViewModel) {
                 onPinMode = { nav.navigate(Routes.pin(it)) },
             )
         }
-        composable(Routes.NEW_GOAL) { NewGoalScreen(vm) { nav.popBackStack() } }
+        composable(
+            Routes.NEW_GOAL,
+            enterTransition = { slideInVertically(tween(480, easing = EmphasizedDecelerate)) { it / 8 } + fadeIn(tween(360)) + scaleIn(tween(480, easing = EmphasizedDecelerate), initialScale = 0.96f) },
+            popExitTransition = { slideOutVertically(tween(340, easing = EmphasizedAccelerate)) { it / 8 } + fadeOut(tween(240)) + scaleOut(tween(340), targetScale = 0.96f) },
+        ) { NewGoalScreen(vm) { nav.popBackStack() } }
         composable(Routes.GOAL) { entry ->
             val data = readyData(vm) ?: return@composable
             val id = entry.arguments?.getString("id").orEmpty()
@@ -142,29 +162,33 @@ private fun MainTabs(
     onPinMode: (PinMode) -> Unit,
 ) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
+    // Atrás desde cualquier pestaña vuelve primero a "Hoy" antes de salir de la app.
+    BackHandler(enabled = tab != 0) { tab = 0 }
+    val tabs = remember {
+        listOf(
+            TabSpec(Glyph.Home, R.string.tab_today),
+            TabSpec(Glyph.Paw, R.string.tab_pets),
+            TabSpec(Glyph.People, R.string.tab_friends),
+            TabSpec(Glyph.Trophy, R.string.tab_achievements),
+            TabSpec(Glyph.Sliders, R.string.tab_settings),
+        )
+    }
     androidx.compose.material3.Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
-        bottomBar = {
-            NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest) {
-                listOf(
-                    "🏠" to R.string.tab_today,
-                    "🐣" to R.string.tab_pets,
-                    "🤝" to R.string.tab_friends,
-                    "🏅" to R.string.tab_achievements,
-                    "⚙️" to R.string.tab_settings,
-                ).forEachIndexed { index, (emoji, label) ->
-                    NavigationBarItem(
-                        selected = tab == index,
-                        onClick = { tab = index },
-                        icon = { Text(emoji) },
-                        label = { Text(stringResource(label)) },
-                    )
-                }
-            }
-        },
+        bottomBar = { FloatingTabBar(tabs, tab, onSelect = { tab = it }) },
     ) { padding ->
         Box(Modifier.padding(padding)) {
-            Crossfade(targetState = tab, animationSpec = tween(250), label = "tabs") { current ->
+            AnimatedContent(
+                targetState = tab,
+                transitionSpec = {
+                    val dir = if (targetState > initialState) 1 else -1
+                    (slideInHorizontally(tween(360, easing = EmphasizedDecelerate)) { dir * it / 10 } +
+                        fadeIn(tween(280, delayMillis = 50))) togetherWith
+                        (slideOutHorizontally(tween(260, easing = EmphasizedAccelerate)) { -dir * it / 14 } +
+                            fadeOut(tween(140)))
+                },
+                label = "tabs",
+            ) { current ->
                 when (current) {
                     0 -> HomeScreen(data, onOpenGoal, onNewGoal)
                     1 -> PetsScreen(data, vm)

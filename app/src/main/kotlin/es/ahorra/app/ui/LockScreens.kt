@@ -101,7 +101,7 @@ private fun PinDots(filled: Int, shakeX: Float, error: Boolean) {
 }
 
 @Composable
-private fun PinKey(label: String, description: String? = null, enabled: Boolean = true, onClick: () -> Unit) {
+private fun PinKey(label: String, description: String? = null, enabled: Boolean = true, glyph: Glyph? = null, onClick: () -> Unit) {
     val haptic = LocalHapticFeedback.current
     Box(
         Modifier
@@ -115,7 +115,7 @@ private fun PinKey(label: String, description: String? = null, enabled: Boolean 
             .semantics { if (description != null) contentDescription = description },
         contentAlignment = Alignment.Center,
     ) {
-        Text(label, color = OnBrand, fontSize = 28.sp, style = MaterialTheme.typography.headlineMedium)
+        if (glyph != null) AppIcon(glyph, size = 32.dp, tint = OnBrand) else Text(label, color = OnBrand, fontSize = 28.sp, style = MaterialTheme.typography.headlineMedium)
     }
 }
 
@@ -136,7 +136,7 @@ private fun PinPad(
         Row(horizontalArrangement = Arrangement.spacedBy(22.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(76.dp), contentAlignment = Alignment.Center) { leftSlot() }
             PinKey("0", enabled = enabled) { onDigit('0') }
-            PinKey("⌫", description = stringResource(R.string.pin_delete), enabled = enabled) { onDelete() }
+            PinKey("", description = stringResource(R.string.pin_delete), enabled = enabled, glyph = Glyph.Backspace) { onDelete() }
         }
     }
 }
@@ -294,7 +294,7 @@ fun LockScreen(vm: AhorraViewModel, displayName: String, config: LockConfig) {
                 onDelete = { pin = pin.dropLast(1) },
                 leftSlot = {
                     if (biometricReady) {
-                        PinKey("👆", description = stringResource(R.string.biometric_use), enabled = !lockedOut) { askBiometric() }
+                        PinKey("", description = stringResource(R.string.biometric_use), enabled = !lockedOut, glyph = Glyph.Fingerprint) { askBiometric() }
                     }
                 },
             )
@@ -411,9 +411,7 @@ fun SetPinScreen(vm: AhorraViewModel, mode: PinMode, onDone: () -> Unit, onCance
             verticalArrangement = Arrangement.SpaceBetween,
         ) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Start) {
-                TextButton(onClick = onCancel, colors = ButtonDefaults.textButtonColors(contentColor = OnBrand)) {
-                    Text("←  " + stringResource(R.string.action_back))
-                }
+                GlassIconButton(Glyph.Back, stringResource(R.string.action_back), onCancel)
             }
 
             if (step == PinStep.BIOMETRIC) {
@@ -421,7 +419,7 @@ fun SetPinScreen(vm: AhorraViewModel, mode: PinMode, onDone: () -> Unit, onCance
                 val subtitle = stringResource(R.string.biometric_subtitle)
                 val negative = stringResource(R.string.action_cancel)
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                    Text("👆", fontSize = 72.sp)
+                    AppIcon(Glyph.Fingerprint, size = 84.dp, tint = OnBrand, strokeWidth = 1.5f)
                     Text(
                         stringResource(R.string.biometric_offer_title),
                         color = OnBrand,
@@ -465,7 +463,7 @@ fun SetPinScreen(vm: AhorraViewModel, mode: PinMode, onDone: () -> Unit, onCance
                     else -> R.string.pin_step_confirm
                 }
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text("🔒", fontSize = 48.sp)
+                    AppIcon(Glyph.Lock, size = 56.dp, tint = OnBrand, strokeWidth = 1.6f)
                     Text(
                         stringResource(title),
                         color = OnBrand,

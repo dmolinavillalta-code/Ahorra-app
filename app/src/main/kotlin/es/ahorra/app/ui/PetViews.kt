@@ -37,6 +37,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.translate
@@ -90,6 +91,14 @@ fun PetAvatar(
                 radius = r,
                 center = c,
             )
+            // Medallón de cristal con aro del color de la rareza: da cuerpo a la mascota y unifica todas las tarjetas.
+            drawCircle(Color.White.copy(alpha = if (discovered) 0.30f else 0.16f), radius = r * 0.62f, center = c)
+            drawCircle(
+                brush = Brush.sweepGradient(listOf(aura, Color.White.copy(alpha = 0.9f), aura, Color.White.copy(alpha = 0.5f), aura), c),
+                radius = r * 0.62f,
+                center = c,
+                style = Stroke(width = 2.dp.toPx()),
+            )
             if (species.rarity == Rarity.LEGENDARY && discovered && animate) {
                 rotate(spin, c) {
                     repeat(12) { i ->
@@ -105,11 +114,15 @@ fun PetAvatar(
                 }
             }
         }
-        Text(
-            text = if (discovered) species.emoji() else "❔",
-            fontSize = (size.value * 0.52f).sp,
-            modifier = Modifier.offset(y = (if (animate && discovered) -4f * bob else 0f).dp),
-        )
+        if (discovered) {
+            Text(
+                text = species.emoji(),
+                fontSize = (size.value * 0.46f).sp,
+                modifier = Modifier.offset(y = (if (animate) -4f * bob else 0f).dp),
+            )
+        } else {
+            AppIcon(Glyph.Unknown, size = size * 0.34f, tint = OnBrand.copy(alpha = 0.55f))
+        }
     }
 }
 
@@ -140,53 +153,164 @@ private fun eggPath(w: Float, h: Float): Path = Path().apply {
     close()
 }
 
-private fun DrawScope.drawEggBody(crack: Float) {
-    val w = size.width
-    val h = size.height
+/**
+ * Huevo con volumen: degradado radial (luz arriba a la izquierda), sombreado en el borde, moteado, brillo especular
+ * y, con [crack] > 0, grietas por las que se escapa luz.
+ */
+private fun DrawScope.drawEggBody(w: Float, h: Float, crack: Float) {
     val path = eggPath(w, h)
-    drawPath(path, Brush.verticalGradient(listOf(Color(0xFFFFF6EC), Color(0xFFFFD9BC), Color(0xFFF7B98E)), 0f, h))
-    // manchas
-    listOf(
-        Triple(0.34f, 0.40f, 0.045f), Triple(0.62f, 0.32f, 0.035f), Triple(0.55f, 0.62f, 0.05f),
-        Triple(0.30f, 0.70f, 0.035f), Triple(0.70f, 0.74f, 0.03f),
-    ).forEach { (x, y, r) -> drawCircle(Color(0xFFE88F55).copy(alpha = 0.55f), r * w, Offset(w * x, h * y)) }
-    drawPath(path, OnBrand.copy(alpha = 0.35f), style = Stroke(width = 2.dp.toPx(), join = StrokeJoin.Round))
-    // grietas que van apareciendo con [crack] (0..1)
+    drawPath(
+        path,
+        Brush.radialGradient(
+            listOf(Color(0xFFFFFAF3), Color(0xFFFFE6CF), Color(0xFFF7BE94), Color(0xFFE29A68)),
+            center = Offset(w * 0.38f, h * 0.30f),
+            radius = h * 0.95f,
+        ),
+    )
+    clipPath(path) {
+        // Moteado.
+        listOf(
+            Triple(0.34f, 0.40f, 0.040f), Triple(0.64f, 0.30f, 0.030f), Triple(0.56f, 0.62f, 0.045f),
+            Triple(0.28f, 0.70f, 0.030f), Triple(0.72f, 0.74f, 0.026f), Triple(0.48f, 0.82f, 0.022f),
+            Triple(0.42f, 0.22f, 0.020f), Triple(0.76f, 0.50f, 0.024f),
+        ).forEach { (x, y, r) -> drawCircle(Color(0xFFD9763E).copy(alpha = 0.40f), r * w, Offset(w * x, h * y)) }
+        // Sombra de borde: refuerza la forma y la sensación de volumen.
+        drawRect(
+            Brush.radialGradient(
+                listOf(Color.Transparent, Color(0xFF8A4520).copy(alpha = 0.30f)),
+                center = Offset(w * 0.40f, h * 0.38f),
+                radius = h * 0.78f,
+            ),
+        )
+        // Luz de rebote inferior.
+        drawCircle(
+            Brush.radialGradient(listOf(Color.White.copy(alpha = 0.30f), Color.Transparent), Offset(w * 0.5f, h * 1.02f), w * 0.5f),
+            radius = w * 0.5f,
+            center = Offset(w * 0.5f, h * 1.02f),
+        )
+    }
+    // Brillo especular.
+    rotate(-24f, Offset(w * 0.34f, h * 0.24f)) {
+        drawOval(
+            Brush.radialGradient(listOf(Color.White.copy(alpha = 0.85f), Color.Transparent), Offset(w * 0.34f, h * 0.24f), w * 0.16f),
+            topLeft = Offset(w * 0.22f, h * 0.15f),
+            size = Size(w * 0.24f, h * 0.18f),
+        )
+    }
+    drawPath(path, OnBrand.copy(alpha = 0.28f), style = Stroke(width = 1.5.dp.toPx(), join = StrokeJoin.Round))
     if (crack > 0f) {
-        val zig = listOf(0.08f to 0.50f, 0.28f to 0.44f, 0.40f to 0.56f, 0.54f to 0.42f, 0.68f to 0.55f, 0.82f to 0.46f, 0.94f to 0.52f)
-        val visible = (zig.size * crack.coerceIn(0f, 1f)).toInt().coerceAtLeast(1)
+        val zig = listOf(0.08f to 0.50f, 0.28f to 0.44f, 0.40f to 0.57f, 0.54f to 0.42f, 0.68f to 0.56f, 0.82f to 0.46f, 0.94f to 0.52f)
+        val visible = (zig.size * crack.coerceIn(0f, 1f)).toInt().coerceAtLeast(2)
         val line = Path()
         zig.take(visible).forEachIndexed { i, (x, y) -> if (i == 0) line.moveTo(w * x, h * y) else line.lineTo(w * x, h * y) }
-        drawPath(line, OnBrand, style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+        val k = crack.coerceIn(0f, 1f)
+        clipPath(path) {
+            // Luz que se cuela: halo ancho, luz cálida y núcleo casi blanco.
+            drawPath(line, Color(0xFFFFE3B0).copy(alpha = 0.55f * k), style = Stroke(width = 12.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+            drawPath(line, Color(0xFFFFC27A).copy(alpha = 0.9f), style = Stroke(width = 5.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+            drawPath(line, Color(0xFFFFFBEF), style = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+            if (k > 0.6f) {
+                val branch = Path().apply {
+                    moveTo(w * 0.40f, h * 0.57f); lineTo(w * 0.34f, h * 0.70f); lineTo(w * 0.42f, h * 0.80f)
+                    moveTo(w * 0.68f, h * 0.56f); lineTo(w * 0.74f, h * 0.66f); lineTo(w * 0.66f, h * 0.76f)
+                }
+                drawPath(branch, Color(0xFFFFE3B0).copy(alpha = 0.8f), style = Stroke(width = 4.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+                drawPath(branch, Color(0xFFFFFBEF), style = Stroke(width = 1.6.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+            }
+        }
     }
 }
 
-/** Huevo que se agita (más cuanto mayor es [intensity]) y se va agrietando. */
+/** Huevo que se agita (más cuanto mayor es [intensity]), se agrieta, late con un aura y emite chispas en órbita. */
 @Composable
 fun EggView(intensity: Float, modifier: Modifier = Modifier, width: Dp = 150.dp) {
     val t = rememberInfiniteTransition(label = "egg")
     val phase by t.animateFloat(
         initialValue = 0f, targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(260, easing = LinearEasing), RepeatMode.Reverse),
+        animationSpec = infiniteRepeatable(tween(240, easing = LinearEasing), RepeatMode.Reverse),
         label = "wobble",
     )
-    val angle = (phase * 2f - 1f) * 14f * intensity
-    Canvas(modifier.size(width, width * 1.28f)) {
-        rotate(angle, Offset(size.width / 2f, size.height)) { drawEggBody(crack = if (intensity > 0.35f) (intensity - 0.35f) / 0.65f else 0f) }
+    val orbit by t.animateFloat(
+        initialValue = 0f, targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(3200, easing = LinearEasing)),
+        label = "orbit",
+    )
+    val angle = (phase * 2f - 1f) * 12f * intensity * intensity
+    Canvas(modifier.size(width * 1.7f, width * 1.28f * 1.3f)) {
+        val eggW = width.toPx()
+        val eggH = eggW * 1.28f
+        val cx = size.width / 2f
+        val cy = size.height / 2f
+        // Aura que crece con la intensidad.
+        val auraR = eggW * (0.75f + 0.55f * intensity)
+        drawCircle(
+            Brush.radialGradient(listOf(Color(0xFFFFE9C8).copy(alpha = 0.35f + 0.55f * intensity), Color.Transparent), Offset(cx, cy), auraR),
+            radius = auraR,
+            center = Offset(cx, cy),
+        )
+        // Chispas en órbita (solo cuando hay energía).
+        if (intensity > 0.05f) {
+            repeat(7) { i ->
+                val a = (orbit + i / 7f) * 2f * PI.toFloat()
+                val rx = eggW * (0.72f + 0.10f * sin(a * 2f + i))
+                val ry = eggH * 0.52f
+                val p = Offset(cx + cos(a) * rx, cy + sin(a) * ry)
+                drawCircle(Color.White.copy(alpha = 0.9f * intensity), radius = (2f + (i % 3)) * density, center = p)
+                drawCircle(Color(0xFFFFD39A).copy(alpha = 0.35f * intensity), radius = (5f + (i % 3) * 2f) * density, center = p)
+            }
+        }
+        // Sombra de contacto.
+        drawOval(
+            Color(0xFF5A2E12).copy(alpha = 0.22f),
+            topLeft = Offset(cx - eggW * 0.42f, cy + eggH / 2f - eggW * 0.05f),
+            size = Size(eggW * 0.84f, eggW * 0.16f),
+        )
+        translate(cx - eggW / 2f, cy - eggH / 2f) {
+            rotate(angle, Offset(eggW / 2f, eggH)) {
+                drawEggBody(eggW, eggH, crack = if (intensity > 0.30f) (intensity - 0.30f) / 0.70f else 0f)
+            }
+        }
     }
 }
 
-/** El huevo se parte en dos mitades que se separan; la mascota aparece con un salto. */
+/** El huevo se parte en dos mitades que se separan con un destello y una onda de luz; la mascota aparece con un salto. */
 @Composable
 fun HatchBurst(species: Species, onShown: () -> Unit, modifier: Modifier = Modifier) {
     val open = remember { Animatable(0f) }
     val pop = remember { Animatable(0f) }
     LaunchedEffect(Unit) {
-        open.animateTo(1f, tween(650, easing = FastOutSlowInEasing))
+        open.animateTo(1f, tween(700, easing = FastOutSlowInEasing))
         pop.animateTo(1f, spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessLow))
         onShown()
     }
-    Box(modifier.size(220.dp, 260.dp), contentAlignment = Alignment.Center) {
+    Box(modifier.size(260.dp, 290.dp), contentAlignment = Alignment.Center) {
+        // Onda de luz y rayos: nacen al abrirse el huevo y se desvanecen.
+        Canvas(Modifier.fillMaxSize()) {
+            val c = Offset(size.width / 2f, size.height / 2f)
+            val o = open.value
+            if (o > 0f) {
+                val fade = 1f - o
+                drawCircle(Color.White.copy(alpha = 0.55f * fade), radius = size.minDimension * (0.15f + 0.45f * o), center = c)
+                drawCircle(
+                    Color.White.copy(alpha = 0.9f * fade),
+                    radius = size.minDimension * (0.20f + 0.34f * o),
+                    center = c,
+                    style = Stroke(width = (3f + 6f * fade) * density),
+                )
+                repeat(12) { i ->
+                    val a = i * (2f * PI.toFloat() / 12f)
+                    val r0 = size.minDimension * (0.18f + 0.25f * o)
+                    val r1 = r0 + size.minDimension * 0.16f * fade
+                    drawLine(
+                        Color.White.copy(alpha = 0.8f * fade),
+                        Offset(c.x + cos(a) * r0, c.y + sin(a) * r0),
+                        Offset(c.x + cos(a) * r1, c.y + sin(a) * r1),
+                        strokeWidth = 3f * density,
+                        cap = StrokeCap.Round,
+                    )
+                }
+            }
+        }
         if (pop.value > 0f) {
             Box(Modifier.scale(0.3f + 0.7f * pop.value)) { PetAvatar(species, 190.dp) }
         }
@@ -196,12 +320,12 @@ fun HatchBurst(species: Species, onShown: () -> Unit, modifier: Modifier = Modif
                 val split = size.height * 0.52f
                 clipRect(bottom = split) {
                     translate(left = -40f * o * density, top = -70f * o * density) {
-                        rotate(-28f * o, Offset(size.width / 2f, split)) { drawEggBody(1f) }
+                        rotate(-28f * o, Offset(size.width / 2f, split)) { drawEggBody(size.width, size.height, 1f) }
                     }
                 }
                 clipRect(top = split) {
                     translate(left = 36f * o * density, top = 60f * o * density) {
-                        rotate(24f * o, Offset(size.width / 2f, split)) { drawEggBody(1f) }
+                        rotate(24f * o, Offset(size.width / 2f, split)) { drawEggBody(size.width, size.height, 1f) }
                     }
                 }
             }

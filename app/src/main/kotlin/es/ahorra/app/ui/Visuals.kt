@@ -241,8 +241,8 @@ private class Particle(
 )
 
 private val ConfettiColors = listOf(
-    Color(0xFFFFC107), Color(0xFF4CAF50), Color(0xFF29B6F6),
-    Color(0xFFEC407A), Color(0xFFAB47BC), Color(0xFFFF7043),
+    Color(0xFFFFD27A), Color(0xFFFFFFFF), Color(0xFFF6A36B),
+    Color(0xFFFFE9D0), Color(0xFFEE8F4B), Color(0xFFF2C14E),
 )
 private const val CONFETTI_SECONDS = 3.2f
 

@@ -41,6 +41,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import es.ahorra.app.ui.theme.LocalBrand
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
@@ -131,7 +132,7 @@ fun SettingsScreen(data: AppState, vm: AhorraViewModel, onPinMode: (PinMode) -> 
         Text(stringResource(R.string.settings_title), style = MaterialTheme.typography.headlineMedium)
 
         // ---- Perfil ----
-        SettingsCard(stringResource(R.string.settings_profile), "🙂") {
+        SettingsCard(stringResource(R.string.settings_profile), Glyph.User) {
             OutlinedTextField(
                 value = name,
                 onValueChange = { name = it.take(Limits.MAX_DISPLAY_NAME) },
@@ -147,14 +148,17 @@ fun SettingsScreen(data: AppState, vm: AhorraViewModel, onPinMode: (PinMode) -> 
         }
 
         // ---- Seguridad ----
-        SettingsCard(stringResource(R.string.settings_security), "🔒") {
+        SettingsCard(stringResource(R.string.settings_security), Glyph.Lock) {
             if (!lock.pinEnabled) {
                 Text(stringResource(R.string.settings_security_off), style = MaterialTheme.typography.bodyMedium)
                 OutlinedButton(onClick = { onPinMode(PinMode.CREATE) }, modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(R.string.settings_pin_create))
                 }
             } else {
-                Text("✅ " + stringResource(R.string.settings_security_on), style = MaterialTheme.typography.titleSmall)
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    AppIcon(Glyph.Check, size = 20.dp, tint = LocalBrand.current.accentText, strokeWidth = 2.6f)
+                    Text(stringResource(R.string.settings_security_on), style = MaterialTheme.typography.titleSmall)
+                }
                 OutlinedButton(onClick = { onPinMode(PinMode.CHANGE) }, modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(R.string.settings_pin_change))
                 }
@@ -208,7 +212,7 @@ fun SettingsScreen(data: AppState, vm: AhorraViewModel, onPinMode: (PinMode) -> 
         }
 
         // ---- Recordatorios ----
-        SettingsCard(stringResource(R.string.settings_reminders), "🔔") {
+        SettingsCard(stringResource(R.string.settings_reminders), Glyph.Bell) {
             ToggleRow(stringResource(R.string.settings_reminders_toggle), settings.remindersEnabled) { on ->
                 if (on && Build.VERSION.SDK_INT >= 33) {
                     vm.skipNextAutoLock()
@@ -233,7 +237,7 @@ fun SettingsScreen(data: AppState, vm: AhorraViewModel, onPinMode: (PinMode) -> 
         }
 
         // ---- Datos ----
-        SettingsCard(stringResource(R.string.settings_data), "💾") {
+        SettingsCard(stringResource(R.string.settings_data), Glyph.Database) {
             Text(stringResource(R.string.settings_data_body), style = MaterialTheme.typography.bodyMedium)
             OutlinedButton(onClick = { showExportPassword = true }, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.settings_export_encrypted))
@@ -254,7 +258,7 @@ fun SettingsScreen(data: AppState, vm: AhorraViewModel, onPinMode: (PinMode) -> 
         }
 
         // ---- Acerca de ----
-        SettingsCard(stringResource(R.string.settings_about), "ℹ️") {
+        SettingsCard(stringResource(R.string.settings_about), Glyph.Sparkle) {
             Text(stringResource(R.string.settings_about_body), style = MaterialTheme.typography.bodyMedium)
         }
     }
@@ -331,7 +335,7 @@ fun SettingsScreen(data: AppState, vm: AhorraViewModel, onPinMode: (PinMode) -> 
 }
 
 @Composable
-private fun SettingsCard(title: String, emoji: String, content: @Composable () -> Unit) {
+private fun SettingsCard(title: String, glyph: Glyph, content: @Composable () -> Unit) {
     Card(
         Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(26.dp),
@@ -339,7 +343,7 @@ private fun SettingsCard(title: String, emoji: String, content: @Composable () -
     ) {
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                EmojiBadge(emoji, 36)
+                GlyphBadge(glyph, size = 38.dp)
                 Text(title, style = MaterialTheme.typography.titleMedium)
             }
             content()

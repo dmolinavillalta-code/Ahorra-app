@@ -192,14 +192,14 @@ private fun HowItWorksPage() {
     )
     Spacer(Modifier.height(20.dp))
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        FeatureRow("🎯", R.string.onboarding_f1_title, R.string.onboarding_f1_body)
-        FeatureRow("🔒", R.string.onboarding_f2_title, R.string.onboarding_f2_body)
-        FeatureRow("🌱", R.string.onboarding_f3_title, R.string.onboarding_f3_body)
+        FeatureRow(Glyph.Target, R.string.onboarding_f1_title, R.string.onboarding_f1_body)
+        FeatureRow(Glyph.Lock, R.string.onboarding_f2_title, R.string.onboarding_f2_body)
+        FeatureRow(Glyph.Sprout, R.string.onboarding_f3_title, R.string.onboarding_f3_body)
     }
 }
 
 @Composable
-private fun FeatureRow(emoji: String, title: Int, body: Int) {
+private fun FeatureRow(glyph: Glyph, title: Int, body: Int) {
     Row(
         Modifier
             .fillMaxWidth()
@@ -209,7 +209,7 @@ private fun FeatureRow(emoji: String, title: Int, body: Int) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Text(emoji, fontSize = 32.sp)
+        GlyphBadge(glyph, size = 48.dp)
         Column {
             Text(stringResource(title), color = OnBrand, style = MaterialTheme.typography.titleMedium)
             Text(stringResource(body), color = OnBrand.copy(alpha = 0.85f), style = MaterialTheme.typography.bodyMedium)
@@ -219,7 +219,7 @@ private fun FeatureRow(emoji: String, title: Int, body: Int) {
 
 @Composable
 private fun NamePage(name: String, onName: (String) -> Unit) {
-    Text("👋", fontSize = 64.sp)
+    AppIcon(Glyph.Sparkle, size = 64.dp, tint = OnBrand)
     Spacer(Modifier.height(12.dp))
     Text(
         stringResource(R.string.onboarding_name_title),

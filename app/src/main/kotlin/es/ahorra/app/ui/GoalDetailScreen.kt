@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -73,7 +75,7 @@ import java.time.LocalDate
 import java.util.UUID
 import es.ahorra.app.ui.theme.OnBrand
 
-private data class PendingContribution(val amountMinor: Long, val note: String, val extra: Boolean)
+internal data class PendingContribution(val amountMinor: Long, val note: String, val extra: Boolean)
 
 @Composable
 fun GoalDetailScreen(data: AppState, vm: AhorraViewModel, goalId: String, onBack: () -> Unit) {
@@ -96,7 +98,6 @@ fun GoalDetailScreen(data: AppState, vm: AhorraViewModel, goalId: String, onBack
     val basisPoints = PlanCalculator.progressBasisPoints(saved, goal.targetMinor)
 
     var showForm by remember { mutableStateOf(false) }
-    var pending by remember { mutableStateOf<PendingContribution?>(null) }
     var showEdit by remember { mutableStateOf(false) }
     var showDeleteGoal by remember { mutableStateOf(false) }
     var contributionToDelete by remember { mutableStateOf<Contribution?>(null) }
@@ -160,8 +161,8 @@ fun GoalDetailScreen(data: AppState, vm: AhorraViewModel, goalId: String, onBack
                             style = MaterialTheme.typography.bodyLarge,
                         )
                         when (goal.status) {
-                            GoalStatus.COMPLETED -> GlassPill("🏆 " + stringResource(R.string.home_status_completed))
-                            GoalStatus.PAUSED -> GlassPill("⏸ " + stringResource(R.string.home_status_paused))
+                            GoalStatus.COMPLETED -> GlassPill(stringResource(R.string.home_status_completed), glyph = Glyph.Trophy)
+                            GoalStatus.PAUSED -> GlassPill(stringResource(R.string.home_status_paused), glyph = Glyph.Pause)
                             GoalStatus.ACTIVE -> {
                                 GlassPill(stringResource(R.string.detail_remaining, money(goal.targetMinor - saved, goal.currencyCode)))
                                 if (next != null) {
@@ -191,12 +192,11 @@ fun GoalDetailScreen(data: AppState, vm: AhorraViewModel, goalId: String, onBack
                 item {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         if (goal.status != GoalStatus.COMPLETED) {
-                            Button(
+                            PremiumButton(
+                                text = stringResource(R.string.action_add_contribution),
                                 onClick = { showForm = true },
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(54.dp),
-                            ) { Text("＋  " + stringResource(R.string.action_add_contribution), style = MaterialTheme.typography.titleMedium) }
+                                glyph = Glyph.Plus,
+                            )
                         }
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             FilledTonalButton(onClick = { showEdit = true }, modifier = Modifier.weight(1f)) {
@@ -255,10 +255,21 @@ fun GoalDetailScreen(data: AppState, vm: AhorraViewModel, goalId: String, onBack
                             installment.dueDate.pretty(),
                             money(installment.amountMinor, goal.currencyCode),
                         )
-                        Text(
-                            if (paid) "✅ $line · " + stringResource(R.string.detail_paid) else "⚪ $line",
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Box(
+                                Modifier
+                                    .size(22.dp)
+                                    .clip(CircleShape)
+                                    .background(if (paid) brand.gradientEnd else MaterialTheme.colorScheme.surfaceContainerHigh),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                if (paid) AppIcon(Glyph.Check, size = 14.dp, tint = OnBrand, strokeWidth = 2.6f)
+                            }
+                            Text(
+                                if (paid) "$line · " + stringResource(R.string.detail_paid) else line,
+                                style = MaterialTheme.typography.bodyMedium,
+                            )
+                        }
                     }
                 }
 
@@ -275,8 +286,13 @@ fun GoalDetailScreen(data: AppState, vm: AhorraViewModel, goalId: String, onBack
                 items(contributions, key = { it.id }) { c ->
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
-                            val extra = if (c.kind == ContributionKind.EXTRA) " · ⚡ " + stringResource(R.string.contribution_kind_extra) else ""
-                            Text(money(c.amountMinor, goal.currencyCode) + extra, style = MaterialTheme.typography.bodyLarge)
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Text(money(c.amountMinor, goal.currencyCode), style = MaterialTheme.typography.bodyLarge)
+                                if (c.kind == ContributionKind.EXTRA) {
+                                    AppIcon(Glyph.Bolt, size = 15.dp, tint = brand.accentText)
+                                    Text(stringResource(R.string.contribution_kind_extra), style = MaterialTheme.typography.labelMedium, color = brand.accentText)
+                                }
+                            }
                             Text(
                                 c.date.pretty() + if (c.note.isNotBlank()) " · ${c.note}" else "",
                                 style = MaterialTheme.typography.bodySmall,
@@ -298,21 +314,12 @@ fun GoalDetailScreen(data: AppState, vm: AhorraViewModel, goalId: String, onBack
     }
 
     if (showForm) {
-        ContributionFormDialog(
+        ContributionFlow(
             goal = goal,
+            savedMinor = saved,
             suggestedMinor = next?.outstandingMinor,
             onDismiss = { showForm = false },
-            onContinue = { pending = it },
-        )
-    }
-    pending?.let { p ->
-        ConfirmDialog(
-            title = stringResource(R.string.contribution_confirm_title),
-            text = stringResource(R.string.contribution_confirm_body, money(p.amountMinor, goal.currencyCode), goal.name),
-            confirmLabel = stringResource(R.string.action_confirm),
-            onDismiss = { pending = null },
-            onConfirm = {
-                pending = null
+            onConfirm = { p ->
                 showForm = false
                 val now = LocalDate.now()
                 val before = Gamification.achievements(data, now)
@@ -397,54 +404,6 @@ fun GoalDetailScreen(data: AppState, vm: AhorraViewModel, goalId: String, onBack
 }
 
 @Composable
-private fun ContributionFormDialog(
-    goal: Goal,
-    suggestedMinor: Long?,
-    onDismiss: () -> Unit,
-    onContinue: (PendingContribution) -> Unit,
-) {
-    var amountText by rememberSaveable {
-        mutableStateOf(suggestedMinor?.let { MoneyMath.toPlain(it, goal.currencyCode) } ?: "")
-    }
-    var note by rememberSaveable { mutableStateOf("") }
-    var extra by rememberSaveable { mutableStateOf(false) }
-    val amount = MoneyMath.parseToMinor(amountText, goal.currencyCode)
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.contribution_title)) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(
-                    value = amountText,
-                    onValueChange = { text -> amountText = text.filter { it.isDigit() || it == ',' || it == '.' }.take(16) },
-                    label = { Text(stringResource(R.string.contribution_amount, goal.currencyCode)) },
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                )
-                OutlinedTextField(
-                    value = note,
-                    onValueChange = { note = it.take(Limits.MAX_NOTE) },
-                    label = { Text(stringResource(R.string.contribution_note)) },
-                    singleLine = true,
-                )
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Checkbox(checked = extra, onCheckedChange = { extra = it })
-                    Text(stringResource(R.string.contribution_extra))
-                }
-            }
-        },
-        confirmButton = {
-            TextButton(
-                enabled = amount != null && amount > 0,
-                onClick = { onContinue(PendingContribution(amount!!, note, extra)) },
-            ) { Text(stringResource(R.string.action_continue)) }
-        },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
-    )
-}
-
-@Composable
 private fun EditPlanDialog(
     goal: Goal,
     onDismiss: () -> Unit,
@@ -526,7 +485,7 @@ private fun CelebrationDialog(goalName: String, onDismiss: () -> Unit) {
         title = { Text(stringResource(R.string.celebration_title)) },
         text = {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text("🎉", fontSize = 56.sp, modifier = Modifier.scale(scale))
+                AppIcon(Glyph.Sparkle, size = 64.dp, tint = LocalBrand.current.gradientEnd, modifier = Modifier.scale(scale))
                 Text(stringResource(R.string.celebration_body, goalName), textAlign = TextAlign.Center)
             }
         },
@@ -579,7 +538,7 @@ private fun AchievementDialog(achievements: List<Achievement>, onDismiss: () -> 
         text = {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 achievements.forEach { a ->
-                    Text(a.emoji(), fontSize = 48.sp, modifier = Modifier.scale(scale))
+                    GlyphBadge(a.glyph(), size = 76.dp, modifier = Modifier.scale(scale))
                     Text(stringResource(a.labelRes()), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
                 }
             }

@@ -140,7 +140,7 @@ fun FriendsScreen(data: AppState, vm: AhorraViewModel) {
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        Text("🤝", style = MaterialTheme.typography.displaySmall)
+                        GlyphBadge(Glyph.People, size = 72.dp)
                         Text(stringResource(R.string.friends_empty_title), style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
                         Text(
                             stringResource(R.string.friends_empty_body),
@@ -226,7 +226,7 @@ private fun FriendProfile(card: FriendCard, onRemove: () -> Unit) {
     ) {
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                EmojiBadge("🙂", 52)
+                GlyphBadge(Glyph.User, size = 52.dp)
                 Column(Modifier.weight(1f)) {
                     Text(card.name, style = MaterialTheme.typography.titleLarge, maxLines = 1)
                     Text(
@@ -237,8 +237,8 @@ private fun FriendProfile(card: FriendCard, onRemove: () -> Unit) {
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                StatPill("🔥 " + stringResource(R.string.streak_best, card.bestStreak))
-                StatPill("🏅 " + stringResource(R.string.friends_achievements, card.achievements))
+                StatPill(stringResource(R.string.streak_best, card.bestStreak), Glyph.Flame)
+                StatPill(stringResource(R.string.friends_achievements, card.achievements), Glyph.Medal)
             }
             Text(
                 stringResource(R.string.friends_companions),
@@ -279,15 +279,18 @@ private fun FriendProfile(card: FriendCard, onRemove: () -> Unit) {
 }
 
 @Composable
-private fun StatPill(text: String) {
-    Text(
-        text,
-        style = MaterialTheme.typography.labelLarge,
-        modifier = Modifier
+private fun StatPill(text: String, glyph: Glyph) {
+    Row(
+        Modifier
             .clip(RoundedCornerShape(50))
             .background(MaterialTheme.colorScheme.primaryContainer)
             .padding(horizontal = 12.dp, vertical = 6.dp),
-    )
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        AppIcon(glyph, size = 16.dp, tint = LocalBrand.current.accentText)
+        Text(text, style = MaterialTheme.typography.labelLarge)
+    }
 }
 
 @Composable

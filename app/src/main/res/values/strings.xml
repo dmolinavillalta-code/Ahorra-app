@@ -318,4 +318,15 @@
     <string name="rarity_how_legendary">Cumple un objetivo.</string>
     <string name="tab_pets">Mascotas</string>
     <string name="tab_friends">Amigos</string>
+    <string name="splash_tagline">Tu ahorro, a tu ritmo</string>
+    <string name="contribution_hint">Elige un importe o escríbelo con el teclado</string>
+    <string name="contribution_preview">Tu objetivo pasaría del %1$d %% al %2$d %%</string>
+    <string name="contribution_quick_plan">Cuota · %1$s</string>
+    <string name="contribution_keypad_delete">Borrar</string>
+    <string name="contribution_review_title">REVISA TU APORTACIÓN</string>
+    <string name="contribution_review_progress">Efecto en tu progreso</string>
+    <string name="contribution_review_remaining">Te quedarían %1$s para llegar a tu objetivo.</string>
+    <string name="contribution_review_complete">Con esta aportación completarías el objetivo.</string>
+    <string name="contribution_confirm_cta">Confirmar aportación</string>
+    <string name="contribution_edit">Editar importe</string>
 </resources>
