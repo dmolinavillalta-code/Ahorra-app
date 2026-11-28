@@ -125,8 +125,8 @@ fun DrawScope.drawCreature(species: Species, stage: Int, silhouette: Boolean = f
             else -> drawPath(
                 Path().apply {
                     moveTo(tx - 6f, ty + 2f)
-                    quadTo(tx + 24f, ty - 14f, tx + 20f, ty + 14f)
-                    quadTo(tx + 6f, ty + 14f, tx - 6f, ty + 6f)
+                    quadraticTo(tx + 24f, ty - 14f, tx + 20f, ty + 14f)
+                    quadraticTo(tx + 6f, ty + 14f, tx - 6f, ty + 6f)
                     close()
                 },
                 pal.base,
@@ -182,8 +182,8 @@ fun DrawScope.drawCreature(species: Species, stage: Int, silhouette: Boolean = f
                     else -> drawPath(
                         Path().apply {
                             moveTo(50f + side * hr * 0.28f, hy - hr * 0.80f)
-                            quadTo(50f + side * hr * 1.05f, hy - hr * 1.0f * es, 50f + side * hr * 0.78f, hy - hr * 1.62f * es)
-                            quadTo(50f + side * hr * 0.62f, hy - hr * 1.0f, 50f + side * hr * 0.58f, hy - hr * 0.62f)
+                            quadraticTo(50f + side * hr * 1.05f, hy - hr * 1.0f * es, 50f + side * hr * 0.78f, hy - hr * 1.62f * es)
+                            quadraticTo(50f + side * hr * 0.62f, hy - hr * 1.0f, 50f + side * hr * 0.58f, hy - hr * 0.62f)
                             close()
                         },
                         pal.accent,
