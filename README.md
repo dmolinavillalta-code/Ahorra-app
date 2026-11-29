@@ -58,8 +58,8 @@ Fase 3: sistema de mascotas rehecho (45 especies, 9 elementos, líneas evolutiva
 
 - La app pasa a llamarse **GOMV**. El identificador interno (`es.ahorra`) y el prefijo del código de amigos
   (`AHORRA-AMIGO1:`) no cambian, para no romper datos ni códigos ya generados.
-- Nueva identidad visual: marfil/tinta con acentos champán y latón, títulos en serif del sistema, monograma propio
-  (una "G" abierta atravesada por una flecha ascendente), tarjeta principal de tinta, filetes finos en lugar de sombras.
+- Nueva identidad visual: marfil/tinta con acentos champán y latón, títulos en serif del sistema, logotipo propio de
+  cuatro anillos entrelazados, uno por letra (G, O, M, V); fuentes en `docs/brand/`, tarjeta principal de tinta, filetes finos en lugar de sombras.
 - Nueva eclosión: escena de tinta con rayos finísimos, bisel de 60 marcas, huevo de porcelana con detalles dorados,
   destello breve y ficha de revelado con la rareza como acento. Sin confeti ni efectos infantiles.
 - Las mascotas no se han tocado (se sustituirán cuando haya un diseño nuevo).

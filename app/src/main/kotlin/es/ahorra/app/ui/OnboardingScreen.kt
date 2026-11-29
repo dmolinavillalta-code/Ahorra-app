@@ -164,16 +164,14 @@ fun OnboardingScreen(
 
 @Composable
 private fun WelcomePage() {
-    BrandMark(120.dp, Ink, InkRaised, glyphColor = Champagne)
-    Spacer(Modifier.height(30.dp))
+    GomvLogo(width = 290.dp, color = Ink)
+    Spacer(Modifier.height(34.dp))
     Text(
         stringResource(R.string.onboarding_welcome).uppercase(),
         color = OnBrand.copy(alpha = 0.72f),
         style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 3.sp),
     )
     Spacer(Modifier.height(10.dp))
-    GomvWordmark(color = OnBrand, size = 50.sp)
-    Spacer(Modifier.height(16.dp))
     HairlineDivider(OnBrand.copy(alpha = 0.6f))
     Spacer(Modifier.height(16.dp))
     Text(

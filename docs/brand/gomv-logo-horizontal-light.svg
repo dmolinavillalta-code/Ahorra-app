@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1.4700000000000002 -1.4700000000000002 8.040000000000001 2.9400000000000004" width="804.0000000000001" height="294.00000000000006">
+<rect x="-1.4700000000000002" y="-1.4700000000000002" width="8.040000000000001" height="2.9400000000000004" fill="#F8F6F1"/>
+<path d="M0.7763,0.6303 A1.0,1.0 0 1 1 0.9099,0.4147" fill="none" stroke="#17130C" stroke-width="0.14"/>
+<text x="0.0" y="0.33" text-anchor="middle" font-family="Georgia,serif" font-size="1.0" fill="#17130C">G</text>
+<path d="M2.4763,0.6303 A1.0,1.0 0 0 1 0.7901,-0.4147" fill="none" stroke="#17130C" stroke-width="0.14"/>
+<path d="M0.9237,-0.6303 A1.0,1.0 0 0 1 2.6099,0.4147" fill="none" stroke="#17130C" stroke-width="0.14"/>
+<text x="1.7" y="0.33" text-anchor="middle" font-family="Georgia,serif" font-size="1.0" fill="#17130C">O</text>
+<path d="M4.1763,0.6303 A1.0,1.0 0 0 1 2.4901,-0.4147" fill="none" stroke="#17130C" stroke-width="0.14"/>
+<path d="M2.6237,-0.6303 A1.0,1.0 0 0 1 4.3099,0.4147" fill="none" stroke="#17130C" stroke-width="0.14"/>
+<text x="3.4" y="0.33" text-anchor="middle" font-family="Georgia,serif" font-size="1.0" fill="#17130C">M</text>
+<path d="M4.3237,-0.6303 A1.0,1.0 0 1 1 4.1901,-0.4147" fill="none" stroke="#17130C" stroke-width="0.14"/>
+<text x="5.1" y="0.33" text-anchor="middle" font-family="Georgia,serif" font-size="1.0" fill="#17130C">V</text>
+</svg>

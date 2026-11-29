@@ -10,6 +10,8 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -169,8 +171,8 @@ fun AnimatedMoney(
 }
 
 /**
- * Monograma de GOMV: una "G" abierta cuyo hueco atraviesa una flecha ascendente, sobre una placa con degradado y un
- * filete interior. Al aparecer, el aro se dibuja y la flecha sube; [animateGrowth] = false lo muestra ya completo.
+ * Emblema compacto de GOMV: los cuatro anillos entrelazados sobre una placa con degradado y un filete interior.
+ * Es el mismo dibujo que el icono de la app. [animateGrowth] encadena los anillos al aparecer.
  */
 @Composable
 fun BrandMark(
@@ -185,54 +187,32 @@ fun BrandMark(
     LaunchedEffect(Unit) {
         if (animateGrowth) grow.animateTo(1f, tween(1200, delayMillis = 250, easing = EmphasizedDecelerate))
     }
-    Canvas(modifier.size(diameter)) {
-        val w = this.size.width
-        drawRoundRect(
-            brush = Brush.linearGradient(listOf(startColor, endColor), Offset.Zero, Offset(w, w)),
-            cornerRadius = CornerRadius(w * 0.30f),
-        )
-        // Filete interior, muy fino: el detalle que separa una placa "de sistema" de una de marca.
-        val inset = w * 0.05f
-        drawRoundRect(
-            color = Color.White.copy(alpha = 0.35f),
-            topLeft = Offset(inset, inset),
-            size = Size(w - 2 * inset, w - 2 * inset),
-            cornerRadius = CornerRadius(w * 0.26f),
-            style = Stroke(width = (w * 0.008f).coerceAtLeast(1f)),
-        )
-        drawGomvGlyph(w, glyphColor, grow.value)
-    }
-}
-
-/** Dibuja la "G" con flecha dentro de un cuadrado de lado [w]. [progress] 0..1 la va trazando. */
-private fun DrawScope.drawGomvGlyph(w: Float, color: Color, progress: Float) {
-    // Coordenadas de diseño en un cuadrado de 72: centro (36,36), radio 20.
-    val k = w / 72f
-    val stroke = Stroke(width = 5f * k, cap = StrokeCap.Round, join = StrokeJoin.Round)
-    val ring = (progress / 0.65f).coerceIn(0f, 1f)
-    if (ring > 0f) {
-        // Arco de 300° que empieza a -15° (a la derecha, algo por encima del centro) y gira en sentido horario.
-        drawArc(
-            color = color,
-            startAngle = -15f,
-            sweepAngle = 300f * ring,
-            useCenter = false,
-            topLeft = Offset(16f * k, 16f * k),
-            size = Size(40f * k, 40f * k),
-            style = stroke,
-        )
-    }
-    val rise = ((progress - 0.35f) / 0.65f).coerceIn(0f, 1f)
-    if (rise > 0f) {
-        val x0 = 30f; val y0 = 42f; val x1 = 62f; val y1 = 10f
-        val x = x0 + (x1 - x0) * rise
-        val y = y0 + (y1 - y0) * rise
-        val line = Path().apply { moveTo(x0 * k, y0 * k); lineTo(x * k, y * k) }
-        drawPath(line, color, style = stroke)
-        if (rise > 0.92f) {
-            val head = Path().apply { moveTo(53f * k, 10f * k); lineTo(62f * k, 10f * k); lineTo(62f * k, 19f * k) }
-            drawPath(head, color.copy(alpha = ((rise - 0.92f) / 0.08f).coerceIn(0f, 1f)), style = stroke)
+    Box(modifier.size(diameter)) {
+        Canvas(Modifier.fillMaxSize()) {
+            val w = this.size.width
+            drawRoundRect(
+                brush = Brush.linearGradient(listOf(startColor, endColor), Offset.Zero, Offset(w, w)),
+                cornerRadius = CornerRadius(w * 0.30f),
+            )
+            // Filete interior, muy fino.
+            val inset = w * 0.05f
+            drawRoundRect(
+                color = Color.White.copy(alpha = 0.35f),
+                topLeft = Offset(inset, inset),
+                size = Size(w - 2 * inset, w - 2 * inset),
+                cornerRadius = CornerRadius(w * 0.26f),
+                style = Stroke(width = (w * 0.008f).coerceAtLeast(1f)),
+            )
         }
+        GomvRingsCanvas(
+            modifier = Modifier.fillMaxSize().padding(diameter * 0.22f),
+            layout = RingLayout.Square,
+            brush = SolidColor(glyphColor),
+            strokeRatio = 0.2f,
+            letters = false,
+            letterBrushColor = glyphColor,
+            progress = grow.value,
+        )
     }
 }
 

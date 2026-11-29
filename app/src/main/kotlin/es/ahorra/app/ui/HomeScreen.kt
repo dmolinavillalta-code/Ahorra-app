@@ -132,18 +132,8 @@ private fun HeroCard(name: String, summaries: List<CurrencySummary>, levelNumber
                 center = Offset(size.width, 0f),
             )
         }
-        BrandMark(
-            diameter = 64.dp,
-            startColor = Champagne.copy(alpha = 0.10f),
-            endColor = Brass.copy(alpha = 0.10f),
-            glyphColor = Champagne.copy(alpha = 0.22f),
-            animateGrowth = false,
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .padding(18.dp),
-        )
         Column(Modifier.padding(22.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            GomvWordmark(color = Brass, size = 13.sp)
+            GomvLogo(width = 96.dp, color = Brass, letters = false, animate = false)
             Spacer(Modifier.height(4.dp))
             Text(
                 if (name.isBlank()) stringResource(greetingRes()) else stringResource(greetingRes()) + ", " + name,

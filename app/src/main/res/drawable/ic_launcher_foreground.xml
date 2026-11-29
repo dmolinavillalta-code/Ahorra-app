@@ -1,19 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Monograma GOMV: una "G" abierta cuyo hueco atraviesa una flecha ascendente. Diseño propio. -->
+<!-- Logotipo GOMV: cuatro anillos entrelazados (G, O, M, V). Generado con la misma geometría que Rings.kt. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
-        android:pathData="M73.3,48.8 A20,20 0 1 1 59.2,34.7"
+        android:pathData="M39.42,38.37 A15.2,15.2 0 0 1 22.62,42.31 M17.95,39.42 A15.2,15.2 0 1 1 42.31,33.70 M43.79,39.42 A15.2,15.2 0 0 1 39.85,22.62 M42.74,17.95 A15.2,15.2 0 1 1 48.46,42.31 M39.42,64.21 A15.2,15.2 0 1 1 33.70,39.85 M38.37,42.74 A15.2,15.2 0 0 1 42.31,59.54 M42.74,43.79 A15.2,15.2 0 0 1 59.54,39.85 M64.21,42.74 A15.2,15.2 0 1 1 39.85,48.46"
         android:strokeColor="#FFE3C98A"
-        android:strokeWidth="5"
-        android:strokeLineCap="round" />
-    <path
-        android:pathData="M48,60 L80,28 M71,28 L80,28 L80,37"
-        android:strokeColor="#FFF0DFB6"
-        android:strokeWidth="5"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round" />
+        android:strokeWidth="3.04"
+        android:strokeLineCap="butt" />
 </vector>

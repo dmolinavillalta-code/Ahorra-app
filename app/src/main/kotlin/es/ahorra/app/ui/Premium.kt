@@ -231,26 +231,17 @@ fun BrandedSplash() {
             verticalArrangement = Arrangement.Center,
         ) {
             Spacer(Modifier.height(0.dp))
-            BrandMark(
-                diameter = 108.dp,
-                startColor = Champagne,
-                endColor = Brass,
+            GomvLogo(
+                width = 300.dp,
+                color = Champagne,
+                brush = Brush.linearGradient(listOf(Champagne, Brass), Offset.Zero, Offset(900f, 300f)),
                 modifier = Modifier.graphicsLayer {
-                    alpha = appear.value
-                    val sc = 0.9f + 0.1f * appear.value + 0.012f * breathe
+                    val sc = 1f + 0.012f * breathe
                     scaleX = sc
                     scaleY = sc
                 },
             )
-            Spacer(Modifier.height(34.dp))
-            GomvWordmark(
-                color = Champagne,
-                size = 38.sp,
-                modifier = Modifier.graphicsLayer {
-                    alpha = appear.value
-                    translationY = (1f - appear.value) * 14.dp.toPx()
-                },
-            )
+            Spacer(Modifier.height(30.dp))
             Spacer(Modifier.height(14.dp))
             HairlineDivider(Brass.copy(alpha = 0.9f), Modifier.graphicsLayer { alpha = appear.value })
             Spacer(Modifier.height(14.dp))
