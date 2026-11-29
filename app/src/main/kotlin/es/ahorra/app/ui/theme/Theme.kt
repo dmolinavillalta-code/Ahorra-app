@@ -15,101 +15,119 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/** Texto y trazos sobre las superficies con degradado de marca (marrón oscuro: contraste alto sobre el pastel). */
-val OnBrand = Color(0xFF3A1C0C)
+/** Tinta cálida: texto y trazos sobre las superficies con degradado champán (contraste alto). */
+val OnBrand = Color(0xFF17130C)
 
-/** Degradado de marca para tarjetas destacadas y pantallas de bienvenida. [accentText] sirve para texto de énfasis sobre el fondo normal. */
+/** Tinta profunda de las superficies oscuras (tarjeta principal, pantalla de carga, eclosión). */
+val Ink = Color(0xFF0D1016)
+val InkRaised = Color(0xFF1B212C)
+
+/** Champán claro y latón: los dos extremos del degradado de marca. */
+val Champagne = Color(0xFFF0DFB6)
+val Brass = Color(0xFFC79F52)
+
+/** Degradado de marca para superficies destacadas y pantallas de bienvenida. [accentText] sirve para texto de énfasis sobre el fondo normal. */
 @Immutable
 class AhorraBrand(val gradientStart: Color, val gradientEnd: Color, val accentText: Color) {
     val gradient: Brush get() = Brush.linearGradient(listOf(gradientStart, gradientEnd))
 }
 
-val LocalBrand = staticCompositionLocalOf { AhorraBrand(Color(0xFFFFD3B0), Color(0xFFF7A56F), Color(0xFFA24A12)) }
+val LocalBrand = staticCompositionLocalOf { AhorraBrand(Champagne, Brass, Color(0xFF7A5A1E)) }
 
-/** Una sola identidad de color en toda la app: naranja pastel. */
-private val PastelStart = Color(0xFFFFD6B8)
-private val PastelEnd = Color(0xFFF6A36B)
-private val Primary = Color(0xFFEE8F4B)
-private val PrimaryDark = Color(0xFFF7B488)
+private val Primary = Color(0xFF1E2330)
+private val PrimaryDark = Color(0xFFDDBB72)
 
 private fun lightScheme(): ColorScheme = lightColorScheme(
     primary = Primary,
-    onPrimary = OnBrand,
-    primaryContainer = Color(0xFFFFE4D1),
-    onPrimaryContainer = Color(0xFF3A1C0C),
-    secondary = Primary,
-    secondaryContainer = Color(0xFFFFE4D1),
-    onSecondaryContainer = Color(0xFF3A1C0C),
-    background = Color(0xFFFFF8F2),
-    onBackground = Color(0xFF2B1A10),
-    surface = Color(0xFFFFF8F2),
-    onSurface = Color(0xFF2B1A10),
-    surfaceVariant = Color(0xFFF6E7DA),
-    onSurfaceVariant = Color(0xFF6B5444),
-    outline = Color(0xFFB59A88),
-    outlineVariant = Color(0xFFEBD9CA),
+    onPrimary = Color(0xFFF6EFDD),
+    primaryContainer = Color(0xFFF1E5C6),
+    onPrimaryContainer = Color(0xFF2E2208),
+    secondary = Color(0xFF5A4A28),
+    onSecondary = Color.White,
+    secondaryContainer = Color(0xFFECE6D6),
+    onSecondaryContainer = Color(0xFF2A2417),
+    tertiary = Color(0xFF7A5A1E),
+    background = Color(0xFFF8F6F1),
+    onBackground = Color(0xFF16181F),
+    surface = Color(0xFFF8F6F1),
+    onSurface = Color(0xFF16181F),
+    surfaceVariant = Color(0xFFEBE7DC),
+    onSurfaceVariant = Color(0xFF5B5A54),
+    outline = Color(0xFF9B9786),
+    outlineVariant = Color(0xFFE0DBCC),
     surfaceContainerLowest = Color.White,
-    surfaceContainerLow = Color(0xFFFFF1E6),
-    surfaceContainer = Color(0xFFFCEADD),
-    surfaceContainerHigh = Color(0xFFF8E2D2),
-    surfaceContainerHighest = Color(0xFFF3DACA),
+    surfaceContainerLow = Color(0xFFF3F0E8),
+    surfaceContainer = Color(0xFFEEEAE0),
+    surfaceContainerHigh = Color(0xFFE8E4D8),
+    surfaceContainerHighest = Color(0xFFE1DDCF),
 )
 
 private fun darkScheme(): ColorScheme = darkColorScheme(
     primary = PrimaryDark,
     onPrimary = OnBrand,
-    primaryContainer = Color(0xFF5A3419),
-    onPrimaryContainer = Color(0xFFFFE9DA),
-    secondary = PrimaryDark,
-    secondaryContainer = Color(0xFF5A3419),
-    onSecondaryContainer = Color(0xFFFFE9DA),
-    background = Color(0xFF1B1310),
-    onBackground = Color(0xFFF7EBE2),
-    surface = Color(0xFF1B1310),
-    onSurface = Color(0xFFF7EBE2),
-    surfaceVariant = Color(0xFF3A2D26),
-    onSurfaceVariant = Color(0xFFD0BBAD),
-    outline = Color(0xFF8E7867),
-    outlineVariant = Color(0xFF45352B),
-    surfaceContainerLowest = Color(0xFF241A15),
-    surfaceContainerLow = Color(0xFF2A1F19),
-    surfaceContainer = Color(0xFF30241D),
-    surfaceContainerHigh = Color(0xFF392B23),
-    surfaceContainerHighest = Color(0xFF43332A),
+    primaryContainer = Color(0xFF47381A),
+    onPrimaryContainer = Color(0xFFF3E6C4),
+    secondary = Color(0xFFCDBB8C),
+    onSecondary = OnBrand,
+    secondaryContainer = Color(0xFF2E2A1F),
+    onSecondaryContainer = Color(0xFFEFE4C7),
+    tertiary = Color(0xFFE3C98A),
+    background = Color(0xFF0E1015),
+    onBackground = Color(0xFFEDEAE2),
+    surface = Color(0xFF0E1015),
+    onSurface = Color(0xFFEDEAE2),
+    surfaceVariant = Color(0xFF262B35),
+    onSurfaceVariant = Color(0xFFB4B1A7),
+    outline = Color(0xFF70747F),
+    outlineVariant = Color(0xFF2D333F),
+    surfaceContainerLowest = Color(0xFF151921),
+    surfaceContainerLow = Color(0xFF191E27),
+    surfaceContainer = Color(0xFF1E232D),
+    surfaceContainerHigh = Color(0xFF252B36),
+    surfaceContainerHighest = Color(0xFF2D3441),
 )
 
+/**
+ * Tipografía editorial: títulos y cifras en serif (carácter de revista financiera), texto de lectura en sans.
+ * Se usan las familias del sistema para no añadir fuentes ni recursos de red.
+ */
 private val AhorraTypography: Typography = Typography().let { base ->
+    val serif = FontFamily.Serif
     base.copy(
-        displaySmall = base.displaySmall.copy(fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.5).sp),
-        headlineLarge = base.headlineLarge.copy(fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.5).sp),
-        headlineMedium = base.headlineMedium.copy(fontWeight = FontWeight.Bold, letterSpacing = (-0.3).sp),
-        headlineSmall = base.headlineSmall.copy(fontWeight = FontWeight.Bold),
-        titleLarge = base.titleLarge.copy(fontWeight = FontWeight.Bold),
-        titleMedium = base.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-        labelLarge = base.labelLarge.copy(fontWeight = FontWeight.SemiBold),
+        displayLarge = base.displayLarge.copy(fontFamily = serif, fontWeight = FontWeight.Medium),
+        displayMedium = base.displayMedium.copy(fontFamily = serif, fontWeight = FontWeight.Medium),
+        displaySmall = base.displaySmall.copy(fontFamily = serif, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.5).sp),
+        headlineLarge = base.headlineLarge.copy(fontFamily = serif, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.3).sp),
+        headlineMedium = base.headlineMedium.copy(fontFamily = serif, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.2).sp),
+        headlineSmall = base.headlineSmall.copy(fontFamily = serif, fontWeight = FontWeight.SemiBold),
+        titleLarge = base.titleLarge.copy(fontFamily = serif, fontWeight = FontWeight.SemiBold),
+        titleMedium = base.titleMedium.copy(fontWeight = FontWeight.SemiBold, letterSpacing = 0.1.sp),
+        labelLarge = base.labelLarge.copy(fontWeight = FontWeight.SemiBold, letterSpacing = 0.3.sp),
+        labelMedium = base.labelMedium.copy(fontWeight = FontWeight.Medium, letterSpacing = 0.4.sp),
         bodyLarge = TextStyle(fontSize = 16.sp, lineHeight = 24.sp),
     )
 }
 
 private val AhorraShapes = Shapes(
-    extraSmall = RoundedCornerShape(8.dp),
-    small = RoundedCornerShape(12.dp),
-    medium = RoundedCornerShape(18.dp),
-    large = RoundedCornerShape(24.dp),
-    extraLarge = RoundedCornerShape(32.dp),
+    extraSmall = RoundedCornerShape(6.dp),
+    small = RoundedCornerShape(10.dp),
+    medium = RoundedCornerShape(14.dp),
+    large = RoundedCornerShape(20.dp),
+    extraLarge = RoundedCornerShape(28.dp),
 )
 
-/** Tema claro/oscuro del sistema con un único color de marca (naranja pastel). */
+/** Tema claro/oscuro del sistema: marfil o tinta con acentos champán y latón. */
 @Composable
 fun AhorraTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit,
 ) {
-    val brand = AhorraBrand(PastelStart, PastelEnd, if (darkTheme) Color(0xFFFFC9A0) else Color(0xFFA24A12))
+    val brand = AhorraBrand(Champagne, Brass, if (darkTheme) Color(0xFFE3C98A) else Color(0xFF7A5A1E))
     CompositionLocalProvider(LocalBrand provides brand) {
         MaterialTheme(
             colorScheme = if (darkTheme) darkScheme() else lightScheme(),

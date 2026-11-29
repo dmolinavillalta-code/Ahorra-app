@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Ahorra</string>
+    <string name="app_name">GOMV</string>
 
     <string name="action_back">Back</string>
     <string name="action_cancel">Cancel</string>
@@ -13,7 +13,7 @@
 
     <string name="home_new_goal">New goal</string>
     <string name="home_empty_title">Start with your first goal</string>
-    <string name="home_empty_body">Choose how much you want to save, what for and by when. Ahorra works out your monthly contribution. Your data stays on this phone.</string>
+    <string name="home_empty_body">Choose how much you want to save, what for and by when. GOMV works out your monthly contribution. Your data stays on this phone.</string>
     <string name="home_progress">%1$d %% complete</string>
     <string name="home_of_target">of %1$s</string>
     <string name="home_status_completed">Goal reached!</string>
@@ -43,7 +43,7 @@
     <string name="field_day">Day of the month to contribute (1-31)</string>
     <string name="newgoal_preview_monthly">Monthly contribution: %1$s</string>
     <string name="newgoal_preview_end">You would finish on %1$s</string>
-    <string name="newgoal_hint">Ahorra only tracks your progress. It never moves money or charges you: you make the transfers from your bank and log them here.</string>
+    <string name="newgoal_hint">GOMV only tracks your progress. It never moves money or charges you: you make the transfers from your bank and log them here.</string>
 
     <string name="detail_remaining">You still need %1$s</string>
     <string name="action_add_contribution">Log a contribution</string>
@@ -96,8 +96,8 @@
     <string name="settings_wipe_title">Erase all your data?</string>
     <string name="settings_wipe_body">All goals, contributions, settings, the PIN and the encryption key will be erased from this phone. This cannot be undone.</string>
     <string name="settings_wipe_confirm">Erase everything</string>
-    <string name="settings_about">About Ahorra</string>
-    <string name="settings_about_body">Ahorra helps you keep track of your savings goals. It is not a financial institution, it does not hold money or make charges, and it contains no ads or trackers.</string>
+    <string name="settings_about">About GOMV</string>
+    <string name="settings_about_body">GOMV helps you keep track of your savings goals. It is not a financial institution, it does not hold money or make charges, and it contains no ads or trackers.</string>
 
     <string name="unreadable_title">Your data can\'t be read</string>
     <string name="unreadable_body">There is saved data but this phone cannot decrypt it (for example after restoring the phone). We have not deleted it. If you have an exported copy, you can start over and import it.</string>
@@ -134,12 +134,12 @@
     <string name="autolock_30s">30 seconds</string>
     <string name="autolock_5m">5 minutes</string>
     <string name="badges_title">Badges (%1$d of %2$d)</string>
-    <string name="biometric_title">Open Ahorra</string>
+    <string name="biometric_title">Open GOMV</string>
     <string name="biometric_subtitle">Use your fingerprint or face</string>
     <string name="biometric_use">Use fingerprint or face</string>
     <string name="biometric_use_pin">Use PIN</string>
     <string name="biometric_offer_title">Sign in with your fingerprint?</string>
-    <string name="biometric_offer_body">You can unlock Ahorra with your fingerprint or face. Your PIN will always keep working as a fallback.</string>
+    <string name="biometric_offer_body">You can unlock GOMV with your fingerprint or face. Your PIN will always keep working as a fallback.</string>
     <string name="biometric_enable">Turn on fingerprint</string>
     <string name="biometric_not_now">Not now</string>
     <string name="challenges_title">This month’s challenges</string>
@@ -227,7 +227,7 @@
     <string name="settings_autolock">Lock the app after leaving it…</string>
     <string name="settings_lock_now">Lock now</string>
     <string name="settings_hide_content">Hide content</string>
-    <string name="settings_hide_content_note">Blocks screenshots and hides Ahorra in the recent apps view.</string>
+    <string name="settings_hide_content_note">Blocks screenshots and hides GOMV in the recent apps view.</string>
     <string name="settings_security_note">The PIN is a barrier for anyone who picks up your unlocked phone. Your data is also encrypted with a key stored on the phone.</string>
     <string name="settings_export_encrypted">Export backup with password</string>
     <string name="settings_export_plain">Export unencrypted backup</string>
@@ -264,15 +264,16 @@
     <string name="friends_remove_title">Remove %1$s?</string>
     <string name="friends_remove_body">Only their card is deleted from this phone.</string>
     <string name="friends_privacy_note">The card only includes name, level, streak, achievements and pets: never amounts or goal names. It is not verified: anyone could write one however they like.</string>
-    <string name="friends_share_text">%1$s is showing you their pet collection in Ahorra 🐣. Copy the code below and paste it in Friends → Add a friend.</string>
+    <string name="friends_share_text">%1$s is showing you their pet collection in GOMV 🐣. Copy the code below and paste it in Friends → Add a friend.</string>
     <string name="hatch_section">Your companion</string>
     <string name="hatch_section_body">Creating the goal hatches a pet: its species depends on your total savings (more savings, rarer). Then it evolves as this goal progresses.</string>
     <string name="hatch_hold">Hold to hatch</string>
     <string name="hatch_a11y">Hatch the egg and create the goal</string>
     <string name="hatch_fill_first">Fill in the goal to be able to hatch your egg.</string>
-    <string name="hatch_born">It’s born!</string>
+    <string name="hatch_born">New companion</string>
     <string name="hatch_evolves">It will evolve through 3 stages within its own line as you progress towards your goal.</string>
-    <string name="hatch_go">Let’s go!</string>
+    <string name="hatch_keep_holding">Keep holding</string>
+    <string name="hatch_go">Continue</string>
     <string name="pet_rename_title">Your pet’s name</string>
     <string name="pets_title">Pets</string>
     <string name="pets_collection_count">%1$d of %2$d discovered</string>
@@ -290,7 +291,7 @@
     <string name="rarity_how_legendary">The hardest ones: only with a very large total savings amount.</string>
     <string name="tab_pets">Pets</string>
     <string name="tab_friends">Friends</string>
-    <string name="splash_tagline">Your savings, at your pace</string>
+    <string name="splash_tagline">Considered saving</string>
     <string name="contribution_hint">Pick an amount or type it with the keypad</string>
     <string name="contribution_preview">Your goal would go from %1$d %% to %2$d %%</string>
     <string name="contribution_quick_plan">Instalment · %1$s</string>

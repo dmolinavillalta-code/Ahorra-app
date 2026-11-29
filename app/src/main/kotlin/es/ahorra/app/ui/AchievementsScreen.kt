@@ -65,7 +65,7 @@ fun AchievementsScreen(data: AppState, vm: AhorraViewModel) {
                 Modifier
                     .fillMaxWidth()
                     .statusBarsPadding()
-                    .clip(RoundedCornerShape(30.dp))
+                    .clip(RoundedCornerShape(24.dp))
                     .background(brand.gradient)
                     .padding(22.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),

@@ -1,6 +1,19 @@
 package es.ahorra.app.ui
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import es.ahorra.app.ui.theme.Brass
+import es.ahorra.app.ui.theme.Champagne
+import es.ahorra.app.ui.theme.Ink
+import es.ahorra.app.ui.theme.InkRaised
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -96,65 +109,109 @@ fun HomeScreen(
     }
 }
 
+/**
+ * Tarjeta principal: superficie de tinta con un resplandor latón en la esquina, filete fino de champán y el
+ * monograma como marca de agua. Es lo primero que se ve, así que lleva el mayor cuidado tipográfico.
+ */
 @Composable
 private fun HeroCard(name: String, summaries: List<CurrencySummary>, levelNumber: Int, streakMonths: Int) {
-    val brand = LocalBrand.current
-    Column(
+    val shape = RoundedCornerShape(24.dp)
+    val text = Champagne
+    Box(
         Modifier
             .fillMaxWidth()
             .statusBarsPadding()
-            .clip(RoundedCornerShape(30.dp))
-            .background(brand.gradient)
-            .padding(22.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+            .clip(shape)
+            .background(Brush.linearGradient(listOf(InkRaised, Ink)))
+            .border(BorderStroke(0.8.dp, Brass.copy(alpha = 0.55f)), shape),
     ) {
-        Text(
-            if (name.isBlank()) stringResource(greetingRes()) else stringResource(greetingRes()) + ", " + name,
-            color = OnBrand.copy(alpha = 0.85f),
-            style = MaterialTheme.typography.titleMedium,
+        Canvas(Modifier.matchParentSize()) {
+            drawCircle(
+                Brush.radialGradient(listOf(Brass.copy(alpha = 0.28f), Color.Transparent), Offset(size.width, 0f), size.width * 0.75f),
+                radius = size.width * 0.75f,
+                center = Offset(size.width, 0f),
+            )
+        }
+        BrandMark(
+            diameter = 64.dp,
+            startColor = Champagne.copy(alpha = 0.10f),
+            endColor = Brass.copy(alpha = 0.10f),
+            glyphColor = Champagne.copy(alpha = 0.22f),
+            animateGrowth = false,
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(18.dp),
         )
-        if (summaries.isEmpty()) {
-            Text(stringResource(R.string.hero_empty), color = OnBrand, style = MaterialTheme.typography.headlineSmall)
-        } else {
-            Text(stringResource(R.string.hero_saved_label), color = OnBrand.copy(alpha = 0.75f), style = MaterialTheme.typography.labelLarge)
-            summaries.forEachIndexed { index, summary ->
-                AnimatedMoney(
-                    minor = summary.savedMinor,
-                    currencyCode = summary.currencyCode,
-                    style = if (index == 0) MaterialTheme.typography.displaySmall else MaterialTheme.typography.headlineSmall,
-                    color = OnBrand,
-                )
+        Column(Modifier.padding(22.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            GomvWordmark(color = Brass, size = 13.sp)
+            Spacer(Modifier.height(4.dp))
+            Text(
+                if (name.isBlank()) stringResource(greetingRes()) else stringResource(greetingRes()) + ", " + name,
+                color = text.copy(alpha = 0.85f),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            if (summaries.isEmpty()) {
+                Text(stringResource(R.string.hero_empty), color = text, style = MaterialTheme.typography.headlineSmall)
+            } else {
                 Text(
-                    stringResource(R.string.home_of_target, money(summary.targetMinor, summary.currencyCode)),
-                    color = OnBrand.copy(alpha = 0.8f),
-                    style = MaterialTheme.typography.bodyMedium,
+                    stringResource(R.string.hero_saved_label).uppercase(),
+                    color = text.copy(alpha = 0.6f),
+                    style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 2.sp),
                 )
-                val fraction = if (summary.targetMinor > 0) summary.savedMinor.toFloat() / summary.targetMinor else 0f
-                ProgressBar(
-                    fraction = fraction,
-                    description = stringResource(R.string.home_progress, (fraction * 100).toInt().coerceIn(0, 100)),
-                    trackColor = OnBrand.copy(alpha = 0.22f),
-                    barBrush = androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(OnBrand.copy(alpha = 0.8f), OnBrand)),
-                    thickness = 8.dp,
-                )
-                if (summary.monthlyMinor > 0) {
+                summaries.forEachIndexed { index, summary ->
+                    AnimatedMoney(
+                        minor = summary.savedMinor,
+                        currencyCode = summary.currencyCode,
+                        style = if (index == 0) MaterialTheme.typography.displaySmall else MaterialTheme.typography.headlineSmall,
+                        color = text,
+                    )
                     Text(
-                        stringResource(R.string.hero_monthly, money(summary.monthlyMinor, summary.currencyCode)),
-                        color = OnBrand.copy(alpha = 0.9f),
+                        stringResource(R.string.home_of_target, money(summary.targetMinor, summary.currencyCode)),
+                        color = text.copy(alpha = 0.7f),
                         style = MaterialTheme.typography.bodyMedium,
                     )
+                    val fraction = if (summary.targetMinor > 0) summary.savedMinor.toFloat() / summary.targetMinor else 0f
+                    ProgressBar(
+                        fraction = fraction,
+                        description = stringResource(R.string.home_progress, (fraction * 100).toInt().coerceIn(0, 100)),
+                        trackColor = text.copy(alpha = 0.14f),
+                        barBrush = Brush.horizontalGradient(listOf(Champagne, Brass)),
+                        thickness = 5.dp,
+                    )
+                    if (summary.monthlyMinor > 0) {
+                        Text(
+                            stringResource(R.string.hero_monthly, money(summary.monthlyMinor, summary.currencyCode)),
+                            color = text.copy(alpha = 0.85f),
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                    }
                 }
             }
+            Row(
+                Modifier
+                    .padding(top = 12.dp)
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                HeroPill(stringResource(R.string.level_label, levelNumber), Glyph.Star)
+                HeroPill(stringResource(R.string.streak_label, streakMonths), Glyph.Flame)
+            }
         }
-        Row(
-            Modifier
-                .padding(top = 10.dp)
-                .horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            GlassPill(stringResource(R.string.level_label, levelNumber), glyph = Glyph.Star)
-            GlassPill(stringResource(R.string.streak_label, streakMonths), glyph = Glyph.Flame)
-        }
+    }
+}
+
+@Composable
+private fun HeroPill(text: String, glyph: Glyph) {
+    Row(
+        Modifier
+            .clip(CircleShape)
+            .border(BorderStroke(0.8.dp, Brass.copy(alpha = 0.6f)), CircleShape)
+            .padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        AppIcon(glyph, size = 15.dp, tint = Brass)
+        Text(text, color = Champagne, style = MaterialTheme.typography.labelLarge)
     }
 }
 
@@ -162,8 +219,9 @@ private fun HeroCard(name: String, summaries: List<CurrencySummary>, levelNumber
 private fun EmptyState() {
     Card(
         Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(28.dp),
+        shape = RoundedCornerShape(22.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
+        border = BorderStroke(0.8.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
         Column(
             Modifier
@@ -198,9 +256,10 @@ fun GoalCard(goal: Goal, saved: Long, pet: Species, petStage: Int, today: LocalD
     Card(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(26.dp),
+        shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+        border = BorderStroke(0.8.dp, MaterialTheme.colorScheme.outlineVariant),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
         Row(
             Modifier

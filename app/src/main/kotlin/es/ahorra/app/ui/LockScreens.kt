@@ -243,7 +243,7 @@ fun LockScreen(vm: AhorraViewModel, displayName: String, config: LockConfig) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Spacer(Modifier.height(12.dp))
                 AnimatedVisibility(visible, enter = fadeIn(tween(600)) + slideInVertically(tween(700)) { -it / 2 }) {
-                    BrandMark(84.dp, Color.White.copy(alpha = 0.60f), Color.White.copy(alpha = 0.25f))
+                    BrandMark(84.dp, es.ahorra.app.ui.theme.Ink, es.ahorra.app.ui.theme.InkRaised, glyphColor = es.ahorra.app.ui.theme.Champagne)
                 }
                 Spacer(Modifier.height(18.dp))
                 AnimatedVisibility(visible, enter = fadeIn(tween(700, delayMillis = 200))) {

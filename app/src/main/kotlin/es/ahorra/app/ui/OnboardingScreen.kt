@@ -3,6 +3,8 @@ package es.ahorra.app.ui
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -49,6 +51,9 @@ import es.ahorra.app.ui.theme.LocalBrand
 import es.ahorra.core.Limits
 import es.ahorra.core.Settings
 import kotlinx.coroutines.launch
+import es.ahorra.app.ui.theme.Champagne
+import es.ahorra.app.ui.theme.Ink
+import es.ahorra.app.ui.theme.InkRaised
 import es.ahorra.app.ui.theme.OnBrand
 
 private const val PAGES = 3
@@ -159,23 +164,21 @@ fun OnboardingScreen(
 
 @Composable
 private fun WelcomePage() {
-    BrandMark(132.dp, Color.White.copy(alpha = 0.60f), Color.White.copy(alpha = 0.25f))
-    Spacer(Modifier.height(28.dp))
+    BrandMark(120.dp, Ink, InkRaised, glyphColor = Champagne)
+    Spacer(Modifier.height(30.dp))
     Text(
-        stringResource(R.string.onboarding_welcome),
-        color = OnBrand.copy(alpha = 0.85f),
-        style = MaterialTheme.typography.titleLarge,
+        stringResource(R.string.onboarding_welcome).uppercase(),
+        color = OnBrand.copy(alpha = 0.72f),
+        style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 3.sp),
     )
-    Text(
-        stringResource(R.string.app_name),
-        color = OnBrand,
-        fontSize = 52.sp,
-        style = MaterialTheme.typography.displaySmall,
-    )
-    Spacer(Modifier.height(12.dp))
+    Spacer(Modifier.height(10.dp))
+    GomvWordmark(color = OnBrand, size = 50.sp)
+    Spacer(Modifier.height(16.dp))
+    HairlineDivider(OnBrand.copy(alpha = 0.6f))
+    Spacer(Modifier.height(16.dp))
     Text(
         stringResource(R.string.onboarding_tagline),
-        color = OnBrand.copy(alpha = 0.9f),
+        color = OnBrand.copy(alpha = 0.88f),
         style = MaterialTheme.typography.bodyLarge,
         textAlign = TextAlign.Center,
         modifier = Modifier.padding(horizontal = 12.dp),
@@ -203,8 +206,9 @@ private fun FeatureRow(glyph: Glyph, title: Int, body: Int) {
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(22.dp))
-            .background(Color.White.copy(alpha = 0.40f))
+            .clip(RoundedCornerShape(18.dp))
+            .background(Color.White.copy(alpha = 0.42f))
+            .border(BorderStroke(0.8.dp, Color.White.copy(alpha = 0.6f)), RoundedCornerShape(18.dp))
             .padding(16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),

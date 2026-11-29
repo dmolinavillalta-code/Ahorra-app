@@ -62,7 +62,7 @@ fun PetsScreen(data: AppState, vm: AhorraViewModel) {
                 Modifier
                     .fillMaxWidth()
                     .statusBarsPadding()
-                    .clip(RoundedCornerShape(30.dp))
+                    .clip(RoundedCornerShape(24.dp))
                     .background(brand.gradient)
                     .padding(22.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -89,7 +89,7 @@ fun PetsScreen(data: AppState, vm: AhorraViewModel) {
                 Row(
                     Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(26.dp))
+                        .clip(RoundedCornerShape(20.dp))
                         .background(MaterialTheme.colorScheme.surfaceContainerLowest)
                         .padding(14.dp),
                     verticalAlignment = Alignment.CenterVertically,

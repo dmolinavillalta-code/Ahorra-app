@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -57,6 +58,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import es.ahorra.app.R
+import es.ahorra.app.ui.theme.Brass
+import es.ahorra.app.ui.theme.Champagne
+import es.ahorra.app.ui.theme.Ink
 import es.ahorra.app.ui.theme.LocalBrand
 import es.ahorra.app.ui.theme.OnBrand
 
@@ -106,7 +110,7 @@ fun PremiumButton(
     glyph: Glyph? = null,
 ) {
     val brand = LocalBrand.current
-    val shape = RoundedCornerShape(26.dp)
+    val shape = RoundedCornerShape(18.dp)
     val fill = if (enabled) {
         Modifier.background(Brush.linearGradient(listOf(brand.gradientStart, brand.gradientEnd)))
     } else {
@@ -118,15 +122,15 @@ fun PremiumButton(
         shape = shape,
         modifier = modifier
             .fillMaxWidth()
-            .height(58.dp)
-            .then(if (enabled) Modifier.shadow(10.dp, shape, ambientColor = brand.gradientEnd, spotColor = brand.gradientEnd) else Modifier)
+            .height(56.dp)
+            .then(if (enabled) Modifier.shadow(8.dp, shape, ambientColor = brand.gradientEnd.copy(alpha = 0.6f), spotColor = brand.gradientEnd.copy(alpha = 0.6f)) else Modifier)
             .clip(shape)
             .then(fill),
     ) {
         if (enabled) {
             Canvas(Modifier.fillMaxSize()) {
                 drawRect(
-                    Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.40f), Color.Transparent), 0f, size.height * 0.6f),
+                    Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.30f), Color.Transparent), 0f, size.height * 0.55f),
                 )
             }
         }
@@ -141,7 +145,7 @@ fun PremiumButton(
 /** Botón secundario: contorno fino sobre fondo translúcido. */
 @Composable
 fun QuietButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, glyph: Glyph? = null) {
-    val shape = RoundedCornerShape(26.dp)
+    val shape = RoundedCornerShape(18.dp)
     PressableBox(
         onClick = onClick,
         shape = shape,
@@ -174,26 +178,51 @@ fun GlassIconButton(glyph: Glyph, description: String, onClick: () -> Unit, modi
 
 // ---- Pantalla de carga ---------------------------------------------------------------------------------------
 
-/** Pantalla de carga: marca con halo que respira, ondas suaves y el nombre apareciendo despacio. */
+/**
+ * Pantalla de carga: fondo de tinta, monograma que se traza solo, nombre con espaciado de membrete y un filete fino.
+ * Nada de spinners: unos pocos anillos finísimos se abren despacio alrededor de la marca.
+ */
 @Composable
 fun BrandedSplash() {
-    val brand = LocalBrand.current
     val appear = remember { Animatable(0f) }
-    LaunchedEffect(Unit) { appear.animateTo(1f, tween(900, easing = EmphasizedDecelerate)) }
+    LaunchedEffect(Unit) { appear.animateTo(1f, tween(1100, easing = EmphasizedDecelerate)) }
     val transition = rememberInfiniteTransition(label = "splash")
     val wave by transition.animateFloat(
         initialValue = 0f,
         targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(2400, easing = LinearEasing)),
+        animationSpec = infiniteRepeatable(tween(4200, easing = LinearEasing)),
         label = "wave",
     )
     val breathe by transition.animateFloat(
         initialValue = 0f,
         targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(1800, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+        animationSpec = infiniteRepeatable(tween(2600, easing = FastOutSlowInEasing), RepeatMode.Reverse),
         label = "breathe",
     )
-    AnimatedBackdrop(brand.gradientStart, brand.gradientEnd, Modifier.fillMaxSize()) {
+    Box(Modifier.fillMaxSize().background(Ink)) {
+        Canvas(Modifier.fillMaxSize()) {
+            val c = Offset(size.width / 2f, size.height * 0.42f)
+            // Luz cálida muy contenida detrás de la marca.
+            drawCircle(
+                Brush.radialGradient(
+                    listOf(Brass.copy(alpha = (0.20f + 0.06f * breathe) * appear.value), Color.Transparent),
+                    c,
+                    size.width * 0.85f,
+                ),
+                radius = size.width * 0.85f,
+                center = c,
+            )
+            // Anillos finos que se abren y se desvanecen.
+            for (i in 0 until 3) {
+                val p = (wave + i / 3f) % 1f
+                drawCircle(
+                    color = Champagne.copy(alpha = 0.22f * (1f - p) * appear.value),
+                    radius = 70.dp.toPx() + 150.dp.toPx() * p,
+                    center = c,
+                    style = Stroke(width = 0.8.dp.toPx()),
+                )
+            }
+        }
         Column(
             Modifier
                 .fillMaxSize()
@@ -201,63 +230,36 @@ fun BrandedSplash() {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            Box(
-                Modifier
-                    .size(220.dp)
-                    .graphicsLayer {
-                        alpha = appear.value
-                        scaleX = 0.82f + 0.18f * appear.value
-                        scaleY = 0.82f + 0.18f * appear.value
-                    },
-                contentAlignment = Alignment.Center,
-            ) {
-                Canvas(Modifier.fillMaxSize()) {
-                    val c = Offset(size.width / 2f, size.height / 2f)
-                    val base = size.minDimension * 0.27f
-                    // Tres ondas que nacen del logo y se desvanecen: da sensación de vida sin ser un spinner.
-                    for (i in 0 until 3) {
-                        val p = (wave + i / 3f) % 1f
-                        drawCircle(
-                            color = Color.White.copy(alpha = 0.50f * (1f - p)),
-                            radius = base + (size.minDimension / 2f - base) * p,
-                            center = c,
-                            style = Stroke(width = 1.6.dp.toPx()),
-                        )
-                    }
-                    drawCircle(
-                        brush = Brush.radialGradient(
-                            listOf(Color.White.copy(alpha = 0.55f + 0.2f * breathe), Color.Transparent),
-                            c,
-                            base * (1.9f + 0.15f * breathe),
-                        ),
-                        radius = base * 2.1f,
-                        center = c,
-                    )
-                }
-                BrandMark(
-                    diameter = 104.dp,
-                    startColor = Color.White,
-                    endColor = brand.gradientStart,
-                    modifier = Modifier.graphicsLayer {
-                        scaleX = 1f + 0.03f * breathe
-                        scaleY = 1f + 0.03f * breathe
-                    },
-                )
-            }
-            Text(
-                stringResource(R.string.app_name),
-                color = OnBrand,
-                style = MaterialTheme.typography.headlineLarge.copy(letterSpacing = 4.sp),
-                modifier = Modifier.graphicsLayer { alpha = appear.value },
+            Spacer(Modifier.height(0.dp))
+            BrandMark(
+                diameter = 108.dp,
+                startColor = Champagne,
+                endColor = Brass,
+                modifier = Modifier.graphicsLayer {
+                    alpha = appear.value
+                    val sc = 0.9f + 0.1f * appear.value + 0.012f * breathe
+                    scaleX = sc
+                    scaleY = sc
+                },
             )
+            Spacer(Modifier.height(34.dp))
+            GomvWordmark(
+                color = Champagne,
+                size = 38.sp,
+                modifier = Modifier.graphicsLayer {
+                    alpha = appear.value
+                    translationY = (1f - appear.value) * 14.dp.toPx()
+                },
+            )
+            Spacer(Modifier.height(14.dp))
+            HairlineDivider(Brass.copy(alpha = 0.9f), Modifier.graphicsLayer { alpha = appear.value })
+            Spacer(Modifier.height(14.dp))
             Text(
-                stringResource(R.string.splash_tagline),
-                color = OnBrand.copy(alpha = 0.75f),
-                style = MaterialTheme.typography.bodyMedium,
+                stringResource(R.string.splash_tagline).uppercase(),
+                color = Champagne.copy(alpha = 0.62f),
+                style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 3.sp),
                 textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .padding(top = 6.dp)
-                    .graphicsLayer { alpha = appear.value },
+                modifier = Modifier.graphicsLayer { alpha = appear.value },
             )
         }
     }

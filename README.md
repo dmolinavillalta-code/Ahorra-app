@@ -1,4 +1,4 @@
-# Ahorra (nombre provisional)
+# GOMV (antes "Ahorra")
 
 App Android de **seguimiento de objetivos de ahorro**: eliges cuánto quieres ahorrar, para qué y en cuánto tiempo, y la app
 calcula tu aportación mensual, registra tu progreso y te motiva con rachas, niveles y logros, sin azar ni presión.
@@ -52,3 +52,15 @@ tools/           Verificador de recursos y ejecutor de pruebas sin Gradle
 > Esto no es asesoramiento legal ni financiero. La política de privacidad y la viabilidad regulatoria requieren revisión de un profesional.
 
 Fase 3: sistema de mascotas rehecho (45 especies, 9 elementos, líneas evolutivas propias dibujadas por código), pantalla de aportación premium, iconos propios y transición de retroceso tipo página. Verificado solo en CI (compilación, lint, pruebas de núcleo y de interfaz en emulador); sin revisión visual en un móvil real por mi parte.
+
+
+## Fase 4: identidad GOMV
+
+- La app pasa a llamarse **GOMV**. El identificador interno (`es.ahorra`) y el prefijo del código de amigos
+  (`AHORRA-AMIGO1:`) no cambian, para no romper datos ni códigos ya generados.
+- Nueva identidad visual: marfil/tinta con acentos champán y latón, títulos en serif del sistema, monograma propio
+  (una "G" abierta atravesada por una flecha ascendente), tarjeta principal de tinta, filetes finos en lugar de sombras.
+- Nueva eclosión: escena de tinta con rayos finísimos, bisel de 60 marcas, huevo de porcelana con detalles dorados,
+  destello breve y ficha de revelado con la rareza como acento. Sin confeti ni efectos infantiles.
+- Las mascotas no se han tocado (se sustituirán cuando haya un diseño nuevo).
+- Verificación: solo CI (compilación, lint, pruebas). No se ha visto la app en un dispositivo.

@@ -338,7 +338,7 @@ fun SettingsScreen(data: AppState, vm: AhorraViewModel, onPinMode: (PinMode) -> 
 private fun SettingsCard(title: String, glyph: Glyph, content: @Composable () -> Unit) {
     Card(
         Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(26.dp),
+        shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
     ) {
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {

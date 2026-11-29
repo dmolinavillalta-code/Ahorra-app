@@ -38,6 +38,9 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import es.ahorra.app.ui.theme.Brass
+import es.ahorra.app.ui.theme.Champagne
+import es.ahorra.app.ui.theme.Ink
 import es.ahorra.app.ui.theme.LocalBrand
 import es.ahorra.app.ui.theme.OnBrand
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -246,12 +249,12 @@ fun NewGoalScreen(vm: AhorraViewModel, onBack: () -> Unit) {
             }
         }
     }
-    if (stage == 0 && hold.value > 0.02f) HoldGlow(hold.value)
+    if (stage == 0 && hold.value > 0.02f) HatchHoldStage(hold.value)
     if (stage >= 1) HatchCeremony(species, petName.trim(), stage, onShown = { stage = 2 }, onDone = onBack)
     }
 }
 
-/** Botón que hay que mantener pulsado: se llena con luz y la pantalla se ilumina hasta que el huevo eclosiona. */
+/** Botón que hay que mantener pulsado: una barra de tinta que se llena de oro, sin adornos. */
 @Composable
 private fun HoldToHatchButton(
     enabled: Boolean,
@@ -262,17 +265,16 @@ private fun HoldToHatchButton(
     val scope = rememberCoroutineScope()
     val label = stringResource(R.string.hatch_hold)
     val a11y = stringResource(R.string.hatch_a11y)
-    val brand = LocalBrand.current
-    val shape = RoundedCornerShape(32.dp)
+    val shape = RoundedCornerShape(18.dp)
     val progress = hold.value
     Box(
         Modifier
             .fillMaxWidth()
-            .height(68.dp)
+            .height(62.dp)
             .clip(shape)
-            .background(if (enabled) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.surfaceVariant)
+            .background(if (enabled) Ink else MaterialTheme.colorScheme.surfaceVariant)
             .border(
-                BorderStroke(1.2.dp, if (enabled) brand.gradientEnd.copy(alpha = 0.8f) else MaterialTheme.colorScheme.outlineVariant),
+                BorderStroke(0.8.dp, if (enabled) Brass.copy(alpha = 0.8f) else MaterialTheme.colorScheme.outlineVariant),
                 shape,
             )
             .semantics { if (enabled) onClick(a11y) { onComplete(); true } }
@@ -293,155 +295,25 @@ private fun HoldToHatchButton(
             },
         contentAlignment = Alignment.Center,
     ) {
-        // Relleno de luz con borde brillante que avanza.
         Canvas(Modifier.fillMaxSize()) {
             val w = size.width * progress
             if (w > 0f) {
                 drawRect(
-                    Brush.horizontalGradient(listOf(brand.gradientStart, brand.gradientEnd), 0f, size.width),
+                    Brush.horizontalGradient(listOf(Champagne, Brass), 0f, size.width),
                     size = androidx.compose.ui.geometry.Size(w, size.height),
                 )
+                // Filo de luz en el borde de avance.
                 drawRect(
-                    Brush.horizontalGradient(
-                        listOf(Color.Transparent, Color.White.copy(alpha = 0.75f)),
-                        startX = (w - 70f).coerceAtLeast(0f),
-                        endX = w,
-                    ),
-                    size = androidx.compose.ui.geometry.Size(w, size.height),
-                )
-                drawRect(
-                    Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.35f), Color.Transparent), 0f, size.height * 0.6f),
-                    size = androidx.compose.ui.geometry.Size(w, size.height),
+                    Color.White.copy(alpha = 0.8f),
+                    topLeft = Offset(w - 1.5.dp.toPx(), 0f),
+                    size = androidx.compose.ui.geometry.Size(1.5.dp.toPx(), size.height),
                 )
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            val tint = if (!enabled) MaterialTheme.colorScheme.onSurfaceVariant else if (progress > 0.5f) OnBrand else MaterialTheme.colorScheme.onSurface
-            AppIcon(Glyph.Egg, size = 24.dp, tint = tint, strokeWidth = 2.1f)
+            val tint = if (!enabled) MaterialTheme.colorScheme.onSurfaceVariant else if (progress > 0.55f) OnBrand else Champagne
+            AppIcon(Glyph.Egg, size = 22.dp, tint = tint, strokeWidth = 2f)
             Text(label, style = MaterialTheme.typography.titleMedium, color = tint)
         }
-    }
-}
-
-/** Resplandor que invade la pantalla mientras se mantiene pulsado: rayos, chispas ascendentes, anillo de progreso y el huevo vibrando. */
-@Composable
-private fun HoldGlow(progress: Float) {
-    val brand = LocalBrand.current
-    val t = androidx.compose.animation.core.rememberInfiniteTransition(label = "holdGlow")
-    val time by t.animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = androidx.compose.animation.core.infiniteRepeatable(tween(7000, easing = LinearEasing)),
-        label = "time",
-    )
-    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Canvas(Modifier.fillMaxSize()) {
-            val center = Offset(size.width / 2f, size.height * 0.5f)
-            drawRect(brand.gradientEnd.copy(alpha = 0.60f * progress))
-            // Rayos giratorios.
-            val rayCount = 16
-            val len = size.maxDimension
-            repeat(rayCount) { i ->
-                val a = (i.toFloat() / rayCount + time * 0.25f) * 2f * PI.toFloat()
-                val half = 0.045f
-                val path = androidx.compose.ui.graphics.Path().apply {
-                    moveTo(center.x, center.y)
-                    lineTo(center.x + cos(a - half) * len, center.y + sin(a - half) * len)
-                    lineTo(center.x + cos(a + half) * len, center.y + sin(a + half) * len)
-                    close()
-                }
-                drawPath(path, Color.White.copy(alpha = 0.16f * progress))
-            }
-            drawCircle(
-                brush = Brush.radialGradient(
-                    listOf(Color.White.copy(alpha = 0.95f * progress), Color.White.copy(alpha = 0.0f)),
-                    center,
-                    size.maxDimension * (0.25f + 0.75f * progress),
-                ),
-                radius = size.maxDimension,
-                center = center,
-            )
-            // Chispas que ascienden.
-            repeat(28) { i ->
-                val seed = (i * 0.6180339f) % 1f
-                val rise = (seed + time * (1.5f + (i % 4) * 0.4f)) % 1f
-                val x = size.width * (0.08f + 0.84f * ((seed * 7.3f) % 1f)) + sin((rise + seed) * 12f) * 14f * density
-                val y = size.height * (1.02f - rise * 1.04f)
-                drawCircle(Color.White.copy(alpha = 0.85f * progress * (1f - rise)), radius = (1.5f + (i % 3)) * density, center = Offset(x, y))
-            }
-            // Anillo de progreso alrededor del huevo.
-            val ringR = 118.dp.toPx() * (0.8f + 0.2f * progress)
-            drawCircle(Color.White.copy(alpha = 0.30f * progress), radius = ringR, center = center, style = Stroke(width = 4.dp.toPx()))
-            drawArc(
-                color = Color.White,
-                startAngle = -90f,
-                sweepAngle = 360f * progress,
-                useCenter = false,
-                topLeft = Offset(center.x - ringR, center.y - ringR),
-                size = androidx.compose.ui.geometry.Size(ringR * 2f, ringR * 2f),
-                style = Stroke(width = 5.dp.toPx(), cap = StrokeCap.Round),
-            )
-        }
-        Box(Modifier.scale(0.6f + 0.5f * progress)) { EggView(intensity = progress) }
-    }
-}
-
-/** El huevo eclosiona: mitades que se separan, confeti y la mascota con su rareza. */
-@Composable
-private fun HatchCeremony(
-    species: es.ahorra.core.Species,
-    petName: String,
-    stage: Int,
-    onShown: () -> Unit,
-    onDone: () -> Unit,
-) {
-    val brand = LocalBrand.current
-    var confetti by remember { mutableStateOf(0) }
-    AnimatedBackdrop(brand.gradientStart, brand.gradientEnd, Modifier.fillMaxSize()) {
-        Column(
-            Modifier
-                .fillMaxSize()
-                .statusBarsPadding()
-                .navigationBarsPadding()
-                .padding(24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
-        ) {
-            HatchBurst(species, onShown = { onShown(); confetti++ })
-            Spacer(Modifier.height(16.dp))
-            if (stage >= 2) {
-                Text(stringResource(R.string.hatch_born), color = OnBrand, style = MaterialTheme.typography.headlineMedium)
-                Text(
-                    petName.ifBlank { species.stageName(0) },
-                    color = OnBrand,
-                    style = MaterialTheme.typography.displaySmall,
-                    textAlign = TextAlign.Center,
-                )
-                if (petName.isNotBlank()) {
-                    Text(species.stageName(0), color = OnBrand.copy(alpha = 0.8f), style = MaterialTheme.typography.titleMedium)
-                }
-                Spacer(Modifier.height(8.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    RarityChip(species.rarity)
-                    ElementChip(species.element)
-                }
-                Spacer(Modifier.height(12.dp))
-                Text(
-                    stringResource(R.string.hatch_evolves),
-                    color = OnBrand.copy(alpha = 0.85f),
-                    style = MaterialTheme.typography.bodyLarge,
-                    textAlign = TextAlign.Center,
-                )
-                Spacer(Modifier.height(24.dp))
-                Button(
-                    onClick = onDone,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(54.dp),
-                    colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = OnBrand, contentColor = brand.gradientStart),
-                ) { Text(stringResource(R.string.hatch_go), style = MaterialTheme.typography.titleMedium) }
-            }
-        }
-        ConfettiBurst(trigger = confetti, modifier = Modifier.fillMaxSize())
     }
 }

@@ -135,7 +135,7 @@ fun GoalDetailScreen(data: AppState, vm: AhorraViewModel, goalId: String, onBack
                     Column(
                         Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(30.dp))
+                            .clip(RoundedCornerShape(24.dp))
                             .background(brand.gradient)
                             .padding(22.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
@@ -223,7 +223,7 @@ fun GoalDetailScreen(data: AppState, vm: AhorraViewModel, goalId: String, onBack
                     item {
                         Card(
                             Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(26.dp),
+                            shape = RoundedCornerShape(20.dp),
                             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
                         ) {
                             Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {

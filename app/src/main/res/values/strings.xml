@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Ahorra</string>
+    <string name="app_name">GOMV</string>
 
     <!-- Acciones comunes -->
     <string name="action_back">Atrás</string>
@@ -15,7 +15,7 @@
     <!-- Inicio -->
     <string name="home_new_goal">Nuevo objetivo</string>
     <string name="home_empty_title">Empieza con tu primer objetivo</string>
-    <string name="home_empty_body">Elige cuánto quieres ahorrar, para qué y en cuánto tiempo. Ahorra calcula tu aportación mensual. Tus datos se quedan en este móvil.</string>
+    <string name="home_empty_body">Elige cuánto quieres ahorrar, para qué y en cuánto tiempo. GOMV calcula tu aportación mensual. Tus datos se quedan en este móvil.</string>
     <string name="home_progress">%1$d %% completado</string>
     <string name="home_of_target">de %1$s</string>
     <string name="home_status_completed">¡Objetivo cumplido!</string>
@@ -47,7 +47,7 @@
     <string name="field_day">Día del mes para aportar (1-31)</string>
     <string name="newgoal_preview_monthly">Aportación mensual: %1$s</string>
     <string name="newgoal_preview_end">Terminarías el %1$s</string>
-    <string name="newgoal_hint">Ahorra solo registra tu progreso. No mueve dinero ni hace cargos: tú haces las transferencias desde tu banco y las anotas aquí.</string>
+    <string name="newgoal_hint">GOMV solo registra tu progreso. No mueve dinero ni hace cargos: tú haces las transferencias desde tu banco y las anotas aquí.</string>
 
     <!-- Detalle del objetivo -->
     <string name="detail_remaining">Te faltan %1$s</string>
@@ -102,8 +102,8 @@
     <string name="settings_wipe_title">¿Borrar todos tus datos?</string>
     <string name="settings_wipe_body">Se eliminarán todos los objetivos, aportaciones, ajustes, el PIN y la clave de cifrado de este móvil. No se puede deshacer.</string>
     <string name="settings_wipe_confirm">Borrar todo</string>
-    <string name="settings_about">Acerca de Ahorra</string>
-    <string name="settings_about_body">Ahorra te ayuda a llevar el control de tus objetivos de ahorro. No es una entidad financiera, no custodia dinero ni hace cargos, y no incluye publicidad ni rastreadores.</string>
+    <string name="settings_about">Acerca de GOMV</string>
+    <string name="settings_about_body">GOMV te ayuda a llevar el control de tus objetivos de ahorro. No es una entidad financiera, no custodia dinero ni hace cargos, y no incluye publicidad ni rastreadores.</string>
 
     <!-- Datos ilegibles -->
     <string name="unreadable_title">No se pueden leer tus datos</string>
@@ -143,12 +143,12 @@
     <string name="autolock_30s">30 segundos</string>
     <string name="autolock_5m">5 minutos</string>
     <string name="badges_title">Insignias (%1$d de %2$d)</string>
-    <string name="biometric_title">Entrar en Ahorra</string>
+    <string name="biometric_title">Entrar en GOMV</string>
     <string name="biometric_subtitle">Usa tu huella o tu rostro</string>
     <string name="biometric_use">Usar huella o rostro</string>
     <string name="biometric_use_pin">Usar PIN</string>
     <string name="biometric_offer_title">¿Entrar con tu huella?</string>
-    <string name="biometric_offer_body">Puedes desbloquear Ahorra con la huella o el rostro. Tu PIN seguirá funcionando siempre como alternativa.</string>
+    <string name="biometric_offer_body">Puedes desbloquear GOMV con la huella o el rostro. Tu PIN seguirá funcionando siempre como alternativa.</string>
     <string name="biometric_enable">Activar huella</string>
     <string name="biometric_not_now">Ahora no</string>
     <string name="challenges_title">Retos del mes</string>
@@ -236,7 +236,7 @@
     <string name="settings_autolock">Bloquear la app al salir…</string>
     <string name="settings_lock_now">Bloquear ahora</string>
     <string name="settings_hide_content">Ocultar contenido</string>
-    <string name="settings_hide_content_note">Impide capturas de pantalla y oculta Ahorra en la vista de apps recientes.</string>
+    <string name="settings_hide_content_note">Impide capturas de pantalla y oculta GOMV en la vista de apps recientes.</string>
     <string name="settings_security_note">El PIN es una barrera para quien coja tu móvil desbloqueado. Tus datos además van cifrados con una clave del móvil.</string>
     <string name="settings_export_encrypted">Exportar copia con contraseña</string>
     <string name="settings_export_plain">Exportar copia sin cifrar</string>
@@ -273,15 +273,16 @@
     <string name="friends_remove_title">¿Quitar a %1$s?</string>
     <string name="friends_remove_body">Solo se borra su tarjeta de este móvil.</string>
     <string name="friends_privacy_note">La tarjeta solo incluye nombre, nivel, racha, logros y mascotas: nunca importes ni nombres de tus objetivos. No está verificada: cualquiera podría escribir una a su gusto.</string>
-    <string name="friends_share_text">%1$s te enseña su colección de mascotas en Ahorra 🐣. Copia el código de abajo y pégalo en Amigos → Añadir amigo.</string>
+    <string name="friends_share_text">%1$s te enseña su colección de mascotas en GOMV 🐣. Copia el código de abajo y pégalo en Amigos → Añadir amigo.</string>
     <string name="hatch_section">Tu compañero</string>
     <string name="hatch_section_body">Al crear el objetivo eclosiona una mascota: la especie depende de tu ahorro total (más ahorro, más rara). Después evoluciona con el avance de este objetivo.</string>
     <string name="hatch_hold">Mantén pulsado para incubar</string>
     <string name="hatch_a11y">Incubar el huevo y crear el objetivo</string>
     <string name="hatch_fill_first">Rellena el objetivo para poder incubar tu huevo.</string>
-    <string name="hatch_born">¡Ha nacido!</string>
+    <string name="hatch_born">Nuevo compañero</string>
     <string name="hatch_evolves">Evolucionará en 3 fases dentro de su propia línea a medida que avances en tu objetivo.</string>
-    <string name="hatch_go">¡Vamos!</string>
+    <string name="hatch_keep_holding">Sigue manteniendo</string>
+    <string name="hatch_go">Continuar</string>
     <string name="pet_rename_title">Nombre de tu mascota</string>
     <string name="pets_title">Mascotas</string>
     <string name="pets_collection_count">%1$d de %2$d descubiertas</string>
@@ -299,7 +300,7 @@
     <string name="rarity_how_legendary">Las más difíciles: solo con un ahorro total muy grande.</string>
     <string name="tab_pets">Mascotas</string>
     <string name="tab_friends">Amigos</string>
-    <string name="splash_tagline">Tu ahorro, a tu ritmo</string>
+    <string name="splash_tagline">Ahorro con criterio</string>
     <string name="contribution_hint">Elige un importe o escríbelo con el teclado</string>
     <string name="contribution_preview">Tu objetivo pasaría del %1$d %% al %2$d %%</string>
     <string name="contribution_quick_plan">Cuota · %1$s</string>

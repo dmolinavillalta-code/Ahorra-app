@@ -45,7 +45,12 @@ import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import es.ahorra.app.R
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import es.ahorra.core.GoalSeries
@@ -163,7 +168,10 @@ fun AnimatedMoney(
     Text(text = money(shown, currencyCode), style = style, color = color, modifier = modifier)
 }
 
-/** Logo de Ahorra: tres barras que crecen dentro de un círculo con degradado. */
+/**
+ * Monograma de GOMV: una "G" abierta cuyo hueco atraviesa una flecha ascendente, sobre una placa con degradado y un
+ * filete interior. Al aparecer, el aro se dibuja y la flecha sube; [animateGrowth] = false lo muestra ya completo.
+ */
 @Composable
 fun BrandMark(
     diameter: Dp,
@@ -171,29 +179,98 @@ fun BrandMark(
     endColor: Color,
     modifier: Modifier = Modifier,
     animateGrowth: Boolean = true,
+    glyphColor: Color = OnBrand,
 ) {
     val grow = remember { Animatable(if (animateGrowth) 0f else 1f) }
     LaunchedEffect(Unit) {
-        if (animateGrowth) grow.animateTo(1f, tween(1100, delayMillis = 250, easing = FastOutSlowInEasing))
+        if (animateGrowth) grow.animateTo(1f, tween(1200, delayMillis = 250, easing = EmphasizedDecelerate))
     }
     Canvas(modifier.size(diameter)) {
         val w = this.size.width
-        drawCircle(brush = Brush.linearGradient(listOf(startColor, endColor), Offset.Zero, Offset(w, w)))
-        val bar = w * 0.13f
-        val gap = w * 0.07f
-        val baseY = w * 0.70f
-        val heights = listOf(0.18f, 0.30f, 0.44f)
-        val left = w / 2f - (1.5f * bar + gap)
-        heights.forEachIndexed { i, hFraction ->
-            val h = w * hFraction * grow.value
-            drawRoundRect(
-                color = OnBrand,
-                topLeft = Offset(left + i * (bar + gap), baseY - h),
-                size = Size(bar, h.coerceAtLeast(0.1f)),
-                cornerRadius = CornerRadius(bar / 2f),
-            )
+        drawRoundRect(
+            brush = Brush.linearGradient(listOf(startColor, endColor), Offset.Zero, Offset(w, w)),
+            cornerRadius = CornerRadius(w * 0.30f),
+        )
+        // Filete interior, muy fino: el detalle que separa una placa "de sistema" de una de marca.
+        val inset = w * 0.05f
+        drawRoundRect(
+            color = Color.White.copy(alpha = 0.35f),
+            topLeft = Offset(inset, inset),
+            size = Size(w - 2 * inset, w - 2 * inset),
+            cornerRadius = CornerRadius(w * 0.26f),
+            style = Stroke(width = (w * 0.008f).coerceAtLeast(1f)),
+        )
+        drawGomvGlyph(w, glyphColor, grow.value)
+    }
+}
+
+/** Dibuja la "G" con flecha dentro de un cuadrado de lado [w]. [progress] 0..1 la va trazando. */
+private fun DrawScope.drawGomvGlyph(w: Float, color: Color, progress: Float) {
+    // Coordenadas de diseño en un cuadrado de 72: centro (36,36), radio 20.
+    val k = w / 72f
+    val stroke = Stroke(width = 5f * k, cap = StrokeCap.Round, join = StrokeJoin.Round)
+    val ring = (progress / 0.65f).coerceIn(0f, 1f)
+    if (ring > 0f) {
+        // Arco de 300° que empieza a -15° (a la derecha, algo por encima del centro) y gira en sentido horario.
+        drawArc(
+            color = color,
+            startAngle = -15f,
+            sweepAngle = 300f * ring,
+            useCenter = false,
+            topLeft = Offset(16f * k, 16f * k),
+            size = Size(40f * k, 40f * k),
+            style = stroke,
+        )
+    }
+    val rise = ((progress - 0.35f) / 0.65f).coerceIn(0f, 1f)
+    if (rise > 0f) {
+        val x0 = 30f; val y0 = 42f; val x1 = 62f; val y1 = 10f
+        val x = x0 + (x1 - x0) * rise
+        val y = y0 + (y1 - y0) * rise
+        val line = Path().apply { moveTo(x0 * k, y0 * k); lineTo(x * k, y * k) }
+        drawPath(line, color, style = stroke)
+        if (rise > 0.92f) {
+            val head = Path().apply { moveTo(53f * k, 10f * k); lineTo(62f * k, 10f * k); lineTo(62f * k, 19f * k) }
+            drawPath(head, color.copy(alpha = ((rise - 0.92f) / 0.08f).coerceIn(0f, 1f)), style = stroke)
         }
-        drawCircle(OnBrand.copy(alpha = 0.9f * grow.value), radius = w * 0.035f, center = Offset(w * 0.74f, w * 0.26f))
+    }
+}
+
+/** Rotulo "GOMV": serif con mucho espaciado entre letras, como un membrete. */
+@Composable
+fun GomvWordmark(
+    color: Color,
+    modifier: Modifier = Modifier,
+    size: androidx.compose.ui.unit.TextUnit = 40.sp,
+) {
+    Text(
+        text = stringResource(R.string.app_name),
+        color = color,
+        modifier = modifier,
+        style = TextStyle(
+            fontFamily = androidx.compose.ui.text.font.FontFamily.Serif,
+            fontWeight = FontWeight.Medium,
+            fontSize = size,
+            letterSpacing = size * 0.22f,
+        ),
+    )
+}
+
+/** Filete fino con un rombo central: separador de membrete. */
+@Composable
+fun HairlineDivider(color: Color, modifier: Modifier = Modifier, width: Dp = 120.dp) {
+    Canvas(modifier.size(width, 10.dp)) {
+        val y = size.height / 2f
+        val mid = size.width / 2f
+        val gap = 9.dp.toPx()
+        val sw = 1.dp.toPx()
+        drawLine(Brush.horizontalGradient(listOf(Color.Transparent, color), 0f, mid - gap), Offset(0f, y), Offset(mid - gap, y), strokeWidth = sw)
+        drawLine(Brush.horizontalGradient(listOf(color, Color.Transparent), mid + gap, size.width), Offset(mid + gap, y), Offset(size.width, y), strokeWidth = sw)
+        val d = 3.dp.toPx()
+        val diamond = Path().apply {
+            moveTo(mid, y - d); lineTo(mid + d, y); lineTo(mid, y + d); lineTo(mid - d, y); close()
+        }
+        drawPath(diamond, color)
     }
 }
 
@@ -244,8 +321,8 @@ private class Particle(
 )
 
 private val ConfettiColors = listOf(
-    Color(0xFFFFD27A), Color(0xFFFFFFFF), Color(0xFFF6A36B),
-    Color(0xFFFFE9D0), Color(0xFFEE8F4B), Color(0xFFF2C14E),
+    Color(0xFFF0DFB6), Color(0xFFFFFFFF), Color(0xFFC79F52),
+    Color(0xFFFFF4DA), Color(0xFFE3C98A), Color(0xFFB8883A),
 )
 private const val CONFETTI_SECONDS = 3.2f
 

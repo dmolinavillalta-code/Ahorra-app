@@ -93,7 +93,7 @@ fun FriendsScreen(data: AppState, vm: AhorraViewModel) {
                 Modifier
                     .fillMaxWidth()
                     .statusBarsPadding()
-                    .clip(RoundedCornerShape(30.dp))
+                    .clip(RoundedCornerShape(24.dp))
                     .background(brand.gradient)
                     .padding(22.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -130,7 +130,7 @@ fun FriendsScreen(data: AppState, vm: AhorraViewModel) {
             item {
                 Card(
                     Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(28.dp),
+                    shape = RoundedCornerShape(22.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
                 ) {
                     Column(
@@ -221,7 +221,7 @@ fun FriendsScreen(data: AppState, vm: AhorraViewModel) {
 private fun FriendProfile(card: FriendCard, onRemove: () -> Unit) {
     Card(
         Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(28.dp),
+        shape = RoundedCornerShape(22.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
     ) {
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
