@@ -263,12 +263,13 @@ private fun FriendProfile(card: FriendCard, onRemove: () -> Unit) {
                 }
             }
             Text(
-                stringResource(R.string.pets_collection_count, card.collection.size, Pets.all.size),
+                stringResource(R.string.pets_collection_count, card.collection.size, Pets.allForms.size),
                 style = MaterialTheme.typography.labelLarge,
             )
             LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 items(Pets.all) { sp ->
-                    PetAvatar(sp, 40.dp, animate = false, discovered = sp.id in card.collection)
+                    val stageFound = sp.forms.indexOfLast { it.id in card.collection }
+                    PetAvatar(sp, 40.dp, animate = false, discovered = stageFound >= 0, stage = stageFound.coerceAtLeast(0))
                 }
             }
             TextButton(onClick = onRemove, modifier = Modifier.fillMaxWidth()) {

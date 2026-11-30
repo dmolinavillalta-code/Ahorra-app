@@ -347,7 +347,7 @@ fun GoalDetailScreen(data: AppState, vm: AhorraViewModel, goalId: String, onBack
                                     val stageAfter = Pets.stageOf(result.state, goalAfter)
                                     if (stageAfter > stageBefore) evolvedTo = Pets.companionOf(result.state, goalAfter) to stageAfter
                                 }
-                                unlockedSpecies = result.state.collection.filter { it !in collectionBefore }.mapNotNull(Pets::species)
+                                unlockedSpecies = result.state.collection.filter { it !in collectionBefore && it.endsWith("-1") }.mapNotNull(Pets::familyOfForm)
                                 confetti++
                                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                             }

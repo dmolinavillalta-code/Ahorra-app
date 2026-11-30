@@ -1,85 +1,181 @@
 package es.ahorra.core
 
-/** Rarezas de las mascotas. Dependen SOLO de cuánto has ahorrado en total: nunca del azar ni de pagar. */
+/** Rarezas de las criaturas. Son solo coleccionismo y aspecto: nunca dan ventaja financiera de ningún tipo. */
 enum class Rarity { COMMON, RARE, EPIC, LEGENDARY }
 
-/** Elemento de cada especie (como en los juegos de criaturas: fuego, agua, planta…). */
+/**
+ * Afinidad de cada familia. El catálogo actual usa FIRE, EARTH, ELECTRIC y LIGHT (se mapean 1 a 1 por nombre);
+ * el resto se conserva para no romper copias ni tarjetas de amigos antiguas.
+ */
 enum class Element { FIRE, WATER, PLANT, EARTH, AIR, ELECTRIC, ICE, LIGHT, SHADOW }
 
-/**
- * Una especie del catálogo. [unlockMajor] es el ahorro total (en unidades enteras de moneda, sin convertir divisas)
- * a partir del cual la especie se desbloquea; cuanto mayor es, más rara es la especie.
- */
-data class Species(val id: String, val rarity: Rarity, val element: Element, val unlockMajor: Long)
+/** Una forma concreta (una de las 3 etapas de una familia). [id] es estable, p. ej. "E01-2". */
+data class Form(
+    val id: String,
+    val name: String,
+    val stageName: String,
+    val rarity: Rarity,
+    val animal: String,
+    val description: String,
+)
 
 /**
- * Mascotas coleccionables: 45 especies, cada una con su propia línea evolutiva de 3 fases (cría, joven, adulta).
+ * Una FAMILIA del catálogo (40) con sus 3 formas (cría, vigía, guardián): 120 especies en total. [id] es el de la
+ * familia ("E01"); [rarity] es la de su forma final. [unlockMajor] es el ahorro total (unidades enteras de moneda, sin
+ * convertir divisas) a partir del cual la familia entra en tu colección: cuanto más ahorras, más rara es.
+ */
+data class Species(
+    val id: String,
+    val familyName: String,
+    val rarity: Rarity,
+    val element: Element,
+    val unlockMajor: Long,
+    val forms: List<Form>,
+)
+
+/**
+ * Ecosistema de criaturas (catálogo v1: 40 familias x 3 etapas = 120 especies, ver docs/creatures/).
  *
- *  - La ESPECIE y su RAREZA dependen solo del ahorro total acumulado: al superar la cantidad de una especie, se
- *    desbloquea en tu colección. Un huevo nuevo eclosiona en la especie más rara desbloqueada que ningún otro
- *    objetivo tenga ya de compañera. No hay azar.
- *  - Cada compañera evoluciona dentro de SU propia línea según el avance de su objetivo (0 %, 1/3, 2/3);
- *    una especie nunca se convierte en otra.
+ *  - La FAMILIA que recibe un huevo nuevo depende solo del ahorro total acumulado (sin azar, sin pagos).
+ *  - Cada compañera evoluciona dentro de SU familia según el avance de su objetivo: cría al asignarla, vigía al 35 por
+ *    ciento y guardián al 75. Una evolución conseguida es PERMANENTE (se guarda en el objetivo): retirar dinero,
+ *    pausar o editar el objetivo no la deshace, y recalcularla es idempotente.
+ *  - La colección guarda ids de forma ("E01-1"): una familia desbloqueada aporta su cría; vigía y guardián se
+ *    descubren al evolucionar una compañera.
  */
 object Pets {
     const val STAGES = 3
 
-    private fun s(id: String, rarity: Rarity, element: Element, unlockMajor: Long) = Species(id, rarity, element, unlockMajor)
+    /** Avance (puntos básicos: 10 000 = 100 por ciento) a partir del cual se alcanza la etapa 2 y la 3. */
+    const val STAGE_2_BPS = 3_500
+    const val STAGE_3_BPS = 7_500
 
-    val all: List<Species> = listOf(
-        s("brotin", Rarity.COMMON, Element.PLANT, 0L),
-        s("gotin", Rarity.COMMON, Element.WATER, 15L),
-        s("chispin", Rarity.COMMON, Element.FIRE, 40L),
-        s("guijo", Rarity.COMMON, Element.EARTH, 80L),
-        s("plumin", Rarity.COMMON, Element.AIR, 130L),
-        s("chiti", Rarity.COMMON, Element.ELECTRIC, 200L),
-        s("copin", Rarity.COMMON, Element.ICE, 300L),
-        s("hojin", Rarity.COMMON, Element.PLANT, 420L),
-        s("burbi", Rarity.COMMON, Element.WATER, 560L),
-        s("ascuo", Rarity.COMMON, Element.FIRE, 720L),
-        s("terrin", Rarity.COMMON, Element.EARTH, 900L),
-        s("nubi", Rarity.COMMON, Element.AIR, 1100L),
-        s("lucin", Rarity.COMMON, Element.LIGHT, 1300L),
-        s("umbrin", Rarity.COMMON, Element.SHADOW, 1500L),
-        s("zapi", Rarity.COMMON, Element.ELECTRIC, 1800L),
-        s("nevin", Rarity.RARE, Element.ICE, 2100L),
-        s("espino", Rarity.RARE, Element.PLANT, 2500L),
-        s("coralin", Rarity.RARE, Element.WATER, 3000L),
-        s("magmin", Rarity.RARE, Element.FIRE, 3600L),
-        s("cuarzin", Rarity.RARE, Element.EARTH, 4300L),
-        s("cefirin", Rarity.RARE, Element.AIR, 5100L),
-        s("ampi", Rarity.RARE, Element.ELECTRIC, 6000L),
-        s("solin", Rarity.RARE, Element.LIGHT, 7000L),
-        s("noctin", Rarity.RARE, Element.SHADOW, 8200L),
-        s("gelin", Rarity.RARE, Element.ICE, 9500L),
-        s("rubin", Rarity.RARE, Element.FIRE, 11000L),
-        s("perlin", Rarity.RARE, Element.WATER, 12500L),
-        s("florin", Rarity.RARE, Element.PLANT, 14000L),
-        s("cenizo", Rarity.EPIC, Element.FIRE, 16000L),
-        s("nerin", Rarity.EPIC, Element.WATER, 19000L),
-        s("golin", Rarity.EPIC, Element.EARTH, 23000L),
-        s("tempi", Rarity.EPIC, Element.AIR, 27000L),
-        s("truenin", Rarity.EPIC, Element.ELECTRIC, 32000L),
-        s("borin", Rarity.EPIC, Element.ICE, 38000L),
-        s("sauzin", Rarity.EPIC, Element.PLANT, 45000L),
-        s("astrin", Rarity.EPIC, Element.LIGHT, 53000L),
-        s("eclipsin", Rarity.EPIC, Element.SHADOW, 62000L),
-        s("ignin", Rarity.EPIC, Element.FIRE, 72000L),
-        s("albor", Rarity.LEGENDARY, Element.LIGHT, 85000L),
-        s("vacuin", Rarity.LEGENDARY, Element.SHADOW, 100000L),
-        s("ignix", Rarity.LEGENDARY, Element.FIRE, 120000L),
-        s("levin", Rarity.LEGENDARY, Element.WATER, 145000L),
-        s("atlin", Rarity.LEGENDARY, Element.EARTH, 175000L),
-        s("eolin", Rarity.LEGENDARY, Element.AIR, 215000L),
-        s("fulmin", Rarity.LEGENDARY, Element.ELECTRIC, 260000L),
-    )
+    val catalogVersion: String = CATALOG_VERSION
+
+    val all: List<Species> = CATALOG_FAMILIES
+    val allForms: List<Form> = all.flatMap { it.forms }
 
     private val byId: Map<String, Species> = all.associateBy { it.id }
-    private val order: Map<String, Int> = all.withIndex().associate { it.value.id to it.index }
+    private val formById: Map<String, Form> = allForms.associateBy { it.id }
+    private val familyOfForm: Map<String, Species> = all.flatMap { sp -> sp.forms.map { it.id to sp } }.toMap()
+    private val order: Map<String, Int> = allForms.withIndex().associate { it.value.id to it.index }
 
-    fun isKnown(id: String): Boolean = id in byId
+    /** ¿Es un id de FORMA conocido (el que usan la colección y las tarjetas de amigos)? */
+    fun isKnown(id: String): Boolean = id in formById
+    fun form(id: String): Form? = formById[id]
+    fun familyOfForm(formId: String): Species? = familyOfForm[formId]
+
+    /** Familia por id ("E01"). */
     fun species(id: String): Species? = byId[id]
     fun ofRarity(rarity: Rarity): List<Species> = all.filter { it.rarity == rarity }
+
+    /** Forma de [species] en la etapa [stage] (0..2). */
+    fun formOf(species: Species, stage: Int): Form = species.forms[stage.coerceIn(0, STAGES - 1)]
+
+    // ---- Datos de versiones anteriores (45 especies de la fase 3) -----------------------------------------------------
+
+    private val LEGACY = listOf(
+        "brotin",
+        "gotin",
+        "chispin",
+        "guijo",
+        "plumin",
+        "chiti",
+        "copin",
+        "hojin",
+        "burbi",
+        "ascuo",
+        "terrin",
+        "nubi",
+        "lucin",
+        "umbrin",
+        "zapi",
+        "nevin",
+        "espino",
+        "coralin",
+        "magmin",
+        "cuarzin",
+        "cefirin",
+        "ampi",
+        "solin",
+        "noctin",
+        "gelin",
+        "rubin",
+        "perlin",
+        "florin",
+        "cenizo",
+        "nerin",
+        "golin",
+        "tempi",
+        "truenin",
+        "borin",
+        "sauzin",
+        "astrin",
+        "eclipsin",
+        "ignin",
+        "albor",
+        "vacuin",
+        "ignix",
+        "levin",
+        "atlin",
+        "eolin",
+        "fulmin"
+    )
+
+    /** Familia que hereda una especie antigua: la de posición equivalente en el nuevo orden de desbloqueo. */
+    fun migrateSpeciesId(id: String): String? {
+        if (id in byId) return id
+        val i = LEGACY.indexOf(id)
+        if (i < 0) return null
+        return all[i * all.size / LEGACY.size].id
+    }
+
+    /** Id de forma de la colección: los ids actuales se conservan y los antiguos pasan a la cría de su familia. */
+    fun migrateCollectionId(id: String): String? {
+        if (id in formById) return id
+        return migrateSpeciesId(id)?.let { byId[it]?.forms?.first()?.id }
+    }
+
+    // ---- Ahorro total y desbloqueos ---------------------------------------------------------------------------------
+
+    /** Ahorro total en unidades enteras de moneda (suma de todos los objetivos, sin convertir divisas). */
+    fun totalSavedMajor(state: AppState): Long = state.goals.sumOf { g ->
+        val digits = MoneyMath.fractionDigits(g.currencyCode)
+        var divisor = 1L
+        repeat(digits) { divisor *= 10L }
+        Ledger.savedMinor(state, g.id) / divisor
+    }
+
+    /** Familias que el ahorro total actual ya ha desbloqueado, de la más común a la más rara. */
+    fun unlocked(state: AppState): List<Species> {
+        val total = totalSavedMajor(state)
+        return all.filter { it.unlockMajor <= total }
+    }
+
+    /** La siguiente familia por desbloquear, o null si ya están todas. */
+    fun nextUnlock(state: AppState): Species? {
+        val total = totalSavedMajor(state)
+        return all.firstOrNull { it.unlockMajor > total }
+    }
+
+    /** Fracción (0..1) del camino entre la última familia desbloqueada y la siguiente. 1 si ya están todas. */
+    fun nextUnlockFraction(state: AppState): Float {
+        val total = totalSavedMajor(state)
+        val next = all.firstOrNull { it.unlockMajor > total } ?: return 1f
+        val previous = all.lastOrNull { it.unlockMajor <= total }?.unlockMajor ?: 0L
+        val span = (next.unlockMajor - previous).coerceAtLeast(1L)
+        return ((total - previous).toFloat() / span).coerceIn(0f, 1f)
+    }
+
+    /**
+     * Familia del huevo de un objetivo nuevo: la más rara desbloqueada que no sea ya compañera de otro objetivo
+     * (o, si todas lo son, la más rara desbloqueada). Es determinista: mismo ahorro, misma familia.
+     */
+    fun speciesForNewGoal(state: AppState): Species {
+        val available = unlocked(state)
+        val inUse = state.goals.map { it.petSpecies }.toSet()
+        return available.lastOrNull { it.id !in inUse } ?: available.last()
+    }
 
     /** Hash estable (FNV-1a) solo para dar compañera a objetivos antiguos creados antes de este sistema. */
     private fun stableHash(text: String): Int {
@@ -91,69 +187,51 @@ object Pets {
         return h and 0x7fffffff
     }
 
-    /** Ahorro total en unidades enteras de moneda (suma de todos los objetivos, sin convertir divisas). */
-    fun totalSavedMajor(state: AppState): Long = state.goals.sumOf { g ->
-        val digits = MoneyMath.fractionDigits(g.currencyCode)
-        var divisor = 1L
-        repeat(digits) { divisor *= 10L }
-        Ledger.savedMinor(state, g.id) / divisor
+    /** Compañera de un objetivo. Los objetivos antiguos (sin familia guardada) reciben una de las más comunes. */
+    fun companionOf(@Suppress("UNUSED_PARAMETER") state: AppState, goal: Goal): Species {
+        byId[goal.petSpecies]?.let { return it }
+        migrateSpeciesId(goal.petSpecies)?.let { id -> byId[id]?.let { return it } }
+        val starters = all.take(10)
+        return starters[stableHash(goal.id) % starters.size]
     }
 
-    /** Especies que el ahorro total actual ya ha desbloqueado, de la más común a la más rara. */
-    fun unlocked(state: AppState): List<Species> {
-        val total = totalSavedMajor(state)
-        return all.filter { it.unlockMajor <= total }
-    }
+    // ---- Evolución -------------------------------------------------------------------------------------------------
 
-    /** La siguiente especie por desbloquear, o null si ya están todas. */
-    fun nextUnlock(state: AppState): Species? {
-        val total = totalSavedMajor(state)
-        return all.firstOrNull { it.unlockMajor > total }
-    }
-
-    /** Fracción (0..1) del camino entre la última especie desbloqueada y la siguiente. 1 si ya están todas. */
-    fun nextUnlockFraction(state: AppState): Float {
-        val total = totalSavedMajor(state)
-        val next = all.firstOrNull { it.unlockMajor > total } ?: return 1f
-        val previous = all.lastOrNull { it.unlockMajor <= total }?.unlockMajor ?: 0L
-        val span = (next.unlockMajor - previous).coerceAtLeast(1L)
-        return ((total - previous).toFloat() / span).coerceIn(0f, 1f)
+    /** Etapa que corresponde al avance actual del objetivo (sin memoria): 0 cría, 1 vigía, 2 guardián. */
+    fun stageForProgress(basisPoints: Int, completed: Boolean = false): Int = when {
+        completed || basisPoints >= STAGE_3_BPS -> 2
+        basisPoints >= STAGE_2_BPS -> 1
+        else -> 0
     }
 
     /**
-     * Especie del huevo de un objetivo nuevo: la más rara desbloqueada que no sea ya compañera de otro objetivo
-     * (o, si todas lo son, la más rara desbloqueada). Es determinista: mismo ahorro, misma especie.
+     * Etapa de la compañera: la mayor entre la ya conseguida (guardada en el objetivo) y la del avance actual.
+     * Nunca retrocede aunque se retire dinero o se pause el objetivo.
      */
-    fun speciesForNewGoal(state: AppState): Species {
-        val available = unlocked(state)
-        val inUse = state.goals.map { it.petSpecies }.toSet()
-        return available.lastOrNull { it.id !in inUse } ?: available.last()
-    }
-
-    /** Compañera de un objetivo. Los objetivos antiguos (sin especie guardada) reciben una común estable. */
-    fun companionOf(@Suppress("UNUSED_PARAMETER") state: AppState, goal: Goal): Species {
-        byId[goal.petSpecies]?.let { return it }
-        val commons = ofRarity(Rarity.COMMON)
-        return commons[stableHash(goal.id) % commons.size]
-    }
-
-    /** Fase evolutiva (0 cría, 1 joven, 2 adulta) según el avance del objetivo. */
     fun stageOf(state: AppState, goal: Goal): Int {
-        if (goal.status == GoalStatus.COMPLETED) return STAGES - 1
         val bps = PlanCalculator.progressBasisPoints(Ledger.savedMinor(state, goal.id), goal.targetMinor)
-        return when {
-            bps >= 6_667 -> 2
-            bps >= 3_333 -> 1
-            else -> 0
-        }
+        val now = stageForProgress(bps, goal.status == GoalStatus.COMPLETED)
+        return maxOf(goal.petStage.coerceIn(0, STAGES - 1), now)
     }
 
-    /** Añade a la colección lo desbloqueado por el ahorro y las compañeras actuales; nunca quita nada. */
+    /**
+     * Fija en cada objetivo la etapa alcanzada y añade a la colección lo desbloqueado por el ahorro y las
+     * compañeras. Es idempotente y nunca quita nada.
+     */
     fun discover(state: AppState): AppState {
-        val ids = state.collection.filter(::isKnown).toMutableSet()
-        unlocked(state).forEach { ids += it.id }
-        state.goals.forEach { ids += companionOf(state, it).id }
+        val goals = state.goals.map { g ->
+            val stage = stageOf(state, g)
+            val species = companionOf(state, g)
+            if (stage == g.petStage && species.id == g.petSpecies) g else g.copy(petStage = stage, petSpecies = species.id)
+        }
+        val withGoals = if (goals == state.goals) state else state.copy(goals = goals)
+        val ids = withGoals.collection.mapNotNull(::migrateCollectionId).toMutableSet()
+        unlocked(withGoals).forEach { ids += it.forms.first().id }
+        withGoals.goals.forEach { g ->
+            val sp = companionOf(withGoals, g)
+            for (stage in 0..g.petStage.coerceIn(0, STAGES - 1)) ids += sp.forms[stage].id
+        }
         val merged = ids.sortedBy { order[it] ?: Int.MAX_VALUE }
-        return if (merged == state.collection) state else state.copy(collection = merged)
+        return if (merged == withGoals.collection) withGoals else withGoals.copy(collection = merged)
     }
 }

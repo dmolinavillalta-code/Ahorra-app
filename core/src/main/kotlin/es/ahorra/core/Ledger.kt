@@ -35,6 +35,7 @@ object Ledger {
             name = goal.name.trim(),
             petName = goal.petName.trim(),
             petSpecies = Pets.speciesForNewGoal(state).id,
+            petStage = 0,
             planBaseSavedMinor = 0,
             status = GoalStatus.ACTIVE,
             pausedSince = null,
@@ -229,15 +230,20 @@ object Ledger {
             if (runCatching { YearMonth.parse(ch.month) }.isFailure) return null
         }
         if (candidate.settings.profileId.length > Limits.MAX_PROFILE_ID) return null
-        // Copias de versiones anteriores traen especies que ya no existen: se descartan (la colección se recalcula).
-        if (candidate.collection.size > Pets.all.size + 64) return null
+        // Copias de versiones anteriores traen las 45 especies antiguas: pasan a la familia equivalente y la colección se recalcula.
+        if (candidate.collection.size > Pets.allForms.size + 64) return null
         if (candidate.friends.size > Limits.MAX_FRIENDS) return null
         val friends = candidate.friends.map { Friends.sanitize(Friends.migrate(it), today) ?: return null }
         if (friends.map { it.profileId }.toSet().size != friends.size) return null
         // El estado de cada objetivo se recalcula a partir de sus aportaciones, no se confía en el archivo.
         val migrated = candidate.copy(
-            collection = candidate.collection.filter(Pets::isKnown).distinct(),
-            goals = candidate.goals.map { g -> if (g.petSpecies.isEmpty() || Pets.isKnown(g.petSpecies)) g else g.copy(petSpecies = "") },
+            collection = candidate.collection.mapNotNull(Pets::migrateCollectionId).distinct(),
+            goals = candidate.goals.map { g ->
+                g.copy(
+                    petSpecies = if (g.petSpecies.isEmpty()) "" else Pets.migrateSpeciesId(g.petSpecies) ?: "",
+                    petStage = g.petStage.coerceIn(0, Pets.STAGES - 1),
+                )
+            },
         )
         return Pets.discover(migrated.copy(friends = friends).let { c -> c.goals.fold(c) { acc, g -> refreshStatus(acc, g.id) } })
     }

@@ -64,6 +64,8 @@ data class Goal(
     val petName: String = "",
     /** Especie de la compañera, fijada al crear el objetivo (vacía en objetivos antiguos). */
     val petSpecies: String = "",
+    /** Etapa evolutiva ya conseguida (0 cría, 1 vigía, 2 guardián). Solo sube: es permanente. */
+    val petStage: Int = 0,
 )
 
 /** Solo existen aportaciones CONFIRMADAS por la persona: lo pendiente o simulado nunca se guarda como ahorro. */

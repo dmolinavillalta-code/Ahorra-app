@@ -50,10 +50,10 @@ object Friends {
         )
     }
 
-    /** Quita de una tarjeta antigua las especies que ya no existen (el catálogo cambió de 18 a 45 especies). */
+    /** Adapta una tarjeta de una versión anterior: las especies antiguas pasan a la familia equivalente del catálogo actual. */
     fun migrate(card: FriendCard): FriendCard = card.copy(
-        collection = card.collection.filter(Pets::isKnown),
-        companions = card.companions.filter { Pets.isKnown(it.speciesId) },
+        collection = card.collection.mapNotNull(Pets::migrateCollectionId).distinct(),
+        companions = card.companions.mapNotNull { c -> Pets.migrateSpeciesId(c.speciesId)?.let { c.copy(speciesId = it) } },
     )
 
     /** Valida una tarjeta recibida (no fiable). Devuelve null si algo no cuadra; nunca la "arregla". */
@@ -63,10 +63,10 @@ object Friends {
         if (card.level !in 1..8) return null
         if (card.bestStreak !in 0..1200) return null
         if (card.achievements !in 0..Achievement.entries.size) return null
-        if (card.collection.size > Pets.all.size || card.collection.any { !Pets.isKnown(it) }) return null
+        if (card.collection.size > Pets.allForms.size || card.collection.any { !Pets.isKnown(it) }) return null
         if (card.companions.size > MAX_COMPANIONS) return null
         val companions = card.companions.map {
-            if (!Pets.isKnown(it.speciesId)) return null
+            if (Pets.species(it.speciesId) == null) return null
             if (it.stage !in 0 until Pets.STAGES) return null
             PetCompanion(it.speciesId, clean(it.petName, Limits.MAX_PET_NAME) ?: return null, it.stage)
         }

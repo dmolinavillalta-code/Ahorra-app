@@ -58,9 +58,19 @@ Fase 3: sistema de mascotas rehecho (45 especies, 9 elementos, líneas evolutiva
 
 - La app pasa a llamarse **GOMV**. El identificador interno (`es.ahorra`) y el prefijo del código de amigos
   (`AHORRA-AMIGO1:`) no cambian, para no romper datos ni códigos ya generados.
-- Nueva identidad visual: marfil/tinta con acentos champán y latón, títulos en serif del sistema, logotipo propio de
-  cuatro anillos entrelazados, uno por letra (G, O, M, V); fuentes en `docs/brand/`, tarjeta principal de tinta, filetes finos en lugar de sombras.
+- Nueva identidad visual: marfil/tinta con acentos champán y latón, títulos en serif del sistema, logotipo propio: la G y la O son dos anillos
+  entrelazados (la barra de la G pasa sobre la O y la O sobre la G) seguidas de M y V; fuentes en `docs/brand/`, tarjeta principal de tinta, filetes finos en lugar de sombras.
 - Nueva eclosión: escena de tinta con rayos finísimos, bisel de 60 marcas, huevo de porcelana con detalles dorados,
   destello breve y ficha de revelado con la rareza como acento. Sin confeti ni efectos infantiles.
 - Las mascotas no se han tocado (se sustituirán cuando haya un diseño nuevo).
 - Verificación: solo CI (compilación, lint, pruebas). No se ha visto la app en un dispositivo.
+
+## Fase 5: ecosistema de criaturas (catálogo v1)
+
+- 40 familias x 3 etapas = 120 especies, con sus nombres y afinidades (Tierra, Brasa, Chispa, Luz), tomadas de
+  `docs/creatures/ahorra_species_catalog_v1.json` (se genera `CreatureCatalogData.kt` con `tools/gen_catalog.py`).
+- La familia de cada huevo depende solo del ahorro total; la evolución depende del avance del objetivo (vigía al 35 %,
+  guardián al 75 %) y es permanente (se guarda en el objetivo).
+- Colección de 120 formas con filtros (afinidad, rareza, etapa, familia, descubiertas) y orden; ficha con línea evolutiva.
+- Las copias y tarjetas de amigos anteriores se migran: cada especie antigua pasa a la familia equivalente.
+- Las ilustraciones son PROVISIONALES (dibujadas por código según el animal de inspiración); las definitivas no existen aún.

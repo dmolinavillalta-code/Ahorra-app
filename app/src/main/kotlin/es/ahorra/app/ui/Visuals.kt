@@ -171,7 +171,7 @@ fun AnimatedMoney(
 }
 
 /**
- * Emblema compacto de GOMV: los cuatro anillos entrelazados sobre una placa con degradado y un filete interior.
+ * Emblema compacto de GOMV: la G y la O entrelazadas sobre una placa con degradado y un filete interior.
  * Es el mismo dibujo que el icono de la app. [animateGrowth] encadena los anillos al aparecer.
  */
 @Composable
@@ -204,13 +204,10 @@ fun BrandMark(
                 style = Stroke(width = (w * 0.008f).coerceAtLeast(1f)),
             )
         }
-        GomvRingsCanvas(
-            modifier = Modifier.fillMaxSize().padding(diameter * 0.22f),
-            layout = RingLayout.Square,
+        GomvMarkCanvas(
+            modifier = Modifier.fillMaxSize().padding(horizontal = diameter * 0.16f, vertical = diameter * 0.3f),
             brush = SolidColor(glyphColor),
-            strokeRatio = 0.2f,
-            letters = false,
-            letterBrushColor = glyphColor,
+            wordmark = false,
             progress = grow.value,
         )
     }

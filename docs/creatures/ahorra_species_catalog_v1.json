@@ -1,0 +1,2346 @@
+{
+  "catalogVersion": "1.0.0",
+  "product": "Ahorra",
+  "systemName": "Ecosistema de criaturas",
+  "language": "es-ES",
+  "speciesCount": 120,
+  "familyCount": 40,
+  "stagesPerFamily": 3,
+  "elements": [
+    {
+      "id": "EARTH",
+      "name": "Tierra",
+      "palette": [
+        "#7B8F62",
+        "#B6A27A",
+        "#E7D9B9"
+      ],
+      "personality": "constancia, paciencia y raíces"
+    },
+    {
+      "id": "FIRE",
+      "name": "Brasa",
+      "palette": [
+        "#E77B45",
+        "#F2B35E",
+        "#8E4B3D"
+      ],
+      "personality": "impulso, energía y determinación"
+    },
+    {
+      "id": "ELECTRIC",
+      "name": "Chispa",
+      "palette": [
+        "#5B8FD6",
+        "#7CC9D6",
+        "#E7C95B"
+      ],
+      "personality": "ritmo, curiosidad y movimiento"
+    },
+    {
+      "id": "LIGHT",
+      "name": "Luz",
+      "palette": [
+        "#E8DDAA",
+        "#B7A8D9",
+        "#F5F0DE"
+      ],
+      "personality": "claridad, calma y perspectiva"
+    }
+  ],
+  "evolutionRules": {
+    "stage1": "Se asigna una cría al crear o vincular una criatura a un objetivo de ahorro.",
+    "stage2": "Evoluciona al alcanzar el 35% del objetivo.",
+    "stage3": "Evoluciona al alcanzar el 75% del objetivo.",
+    "antiRegression": "Las evoluciones desbloqueadas son permanentes. Si el usuario retira dinero, no pierde etapas ni recibe mensajes culpabilizadores.",
+    "antiPressure": "No hay temporizadores, penalizaciones por pausas ni recompensas por ahorrar más de lo que el usuario puede permitirse."
+  },
+  "rarityPolicy": {
+    "COMMON": "Etapa inicial; frecuente y acogedora.",
+    "RARE": "Etapa intermedia; menos común en descubrimientos.",
+    "EPIC": "Etapa final avanzada.",
+    "LEGENDARY": "Etapa final de algunas familias; cosmética y coleccionismo, sin ventajas financieras."
+  },
+  "species": [
+    {
+      "speciesId": "E01-1",
+      "familyId": "E01",
+      "familyName": "Roedores del sotobosque",
+      "name": "Musguito",
+      "element": "EARTH",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "ratón de bosque",
+      "visualDescription": "Forma inicial inspirada en ratón de bosque; ratón de hojas y bellotas. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Musguito",
+        "Musgardo",
+        "Boscargante"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "E01-2",
+      "familyId": "E01",
+      "familyName": "Roedores del sotobosque",
+      "name": "Musgardo",
+      "element": "EARTH",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "ratón de bosque",
+      "visualDescription": "Forma intermedia de ratón de bosque; guardián roedor con manto de helechos. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Musguito",
+        "Musgardo",
+        "Boscargante"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "E01-3",
+      "familyId": "E01",
+      "familyName": "Roedores del sotobosque",
+      "name": "Boscargante",
+      "element": "EARTH",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "EPIC",
+      "inspirationAnimal": "ratón de bosque",
+      "visualDescription": "Forma final de ratón de bosque; guardián roedor con manto de helechos. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Musguito",
+        "Musgardo",
+        "Boscargante"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "E02-1",
+      "familyId": "E02",
+      "familyName": "Armaduras vivas",
+      "name": "Piquín",
+      "element": "EARTH",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "pangolín",
+      "visualDescription": "Forma inicial inspirada en pangolín; pangolín con placas de piedra. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Piquín",
+        "Lajapín",
+        "Bastióncarey"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "E02-2",
+      "familyId": "E02",
+      "familyName": "Armaduras vivas",
+      "name": "Lajapín",
+      "element": "EARTH",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "pangolín",
+      "visualDescription": "Forma intermedia de pangolín; bestia acorazada con placas de geoda. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Piquín",
+        "Lajapín",
+        "Bastióncarey"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "E02-3",
+      "familyId": "E02",
+      "familyName": "Armaduras vivas",
+      "name": "Bastióncarey",
+      "element": "EARTH",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "LEGENDARY",
+      "inspirationAnimal": "pangolín",
+      "visualDescription": "Forma final de pangolín; bestia acorazada con placas de geoda. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Piquín",
+        "Lajapín",
+        "Bastióncarey"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "E03-1",
+      "familyId": "E03",
+      "familyName": "Constructores subterráneos",
+      "name": "Topillo",
+      "element": "EARTH",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "topo",
+      "visualDescription": "Forma inicial inspirada en topo; topo excavador con garras pétreas. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Topillo",
+        "Tunelón",
+        "Núcleomadril"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "E03-2",
+      "familyId": "E03",
+      "familyName": "Constructores subterráneos",
+      "name": "Tunelón",
+      "element": "EARTH",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "topo",
+      "visualDescription": "Forma intermedia de topo; topo colosal con cristales en el lomo. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Topillo",
+        "Tunelón",
+        "Núcleomadril"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "E03-3",
+      "familyId": "E03",
+      "familyName": "Constructores subterráneos",
+      "name": "Núcleomadril",
+      "element": "EARTH",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "EPIC",
+      "inspirationAnimal": "topo",
+      "visualDescription": "Forma final de topo; topo colosal con cristales en el lomo. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Topillo",
+        "Tunelón",
+        "Núcleomadril"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "E04-1",
+      "familyId": "E04",
+      "familyName": "Tortugas jardín",
+      "name": "Brotuga",
+      "element": "EARTH",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "tortuga",
+      "visualDescription": "Forma inicial inspirada en tortuga; tortuga con caparazón de jardín. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Brotuga",
+        "Terracota",
+        "Serrabóveda"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "E04-2",
+      "familyId": "E04",
+      "familyName": "Tortugas jardín",
+      "name": "Terracota",
+      "element": "EARTH",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "tortuga",
+      "visualDescription": "Forma intermedia de tortuga; tortuga robusta con terraza rocosa y brotes. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Brotuga",
+        "Terracota",
+        "Serrabóveda"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "E04-3",
+      "familyId": "E04",
+      "familyName": "Tortugas jardín",
+      "name": "Serrabóveda",
+      "element": "EARTH",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "EPIC",
+      "inspirationAnimal": "tortuga",
+      "visualDescription": "Forma final de tortuga; tortuga robusta con terraza rocosa y brotes. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Brotuga",
+        "Terracota",
+        "Serrabóveda"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "E05-1",
+      "familyId": "E05",
+      "familyName": "Ciervos de raíz",
+      "name": "Belloto",
+      "element": "EARTH",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "cervatillo",
+      "visualDescription": "Forma inicial inspirada en cervatillo; ciervo joven con astas de ramas. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Belloto",
+        "Ramazul",
+        "Cornabosque"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "E05-2",
+      "familyId": "E05",
+      "familyName": "Ciervos de raíz",
+      "name": "Ramazul",
+      "element": "EARTH",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "cervatillo",
+      "visualDescription": "Forma intermedia de cervatillo; ciervo regio con cornamenta de raíces. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Belloto",
+        "Ramazul",
+        "Cornabosque"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "E05-3",
+      "familyId": "E05",
+      "familyName": "Ciervos de raíz",
+      "name": "Cornabosque",
+      "element": "EARTH",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "LEGENDARY",
+      "inspirationAnimal": "cervatillo",
+      "visualDescription": "Forma final de cervatillo; ciervo regio con cornamenta de raíces. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Belloto",
+        "Ramazul",
+        "Cornabosque"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "E06-1",
+      "familyId": "E06",
+      "familyName": "Lagartos de arcilla",
+      "name": "Gredín",
+      "element": "EARTH",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "lagartija",
+      "visualDescription": "Forma inicial inspirada en lagartija; lagarto de barro endurecido. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Gredín",
+        "Barrolomo",
+        "Cerrodragón"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "E06-2",
+      "familyId": "E06",
+      "familyName": "Lagartos de arcilla",
+      "name": "Barrolomo",
+      "element": "EARTH",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "lagartija",
+      "visualDescription": "Forma intermedia de lagartija; reptil pesado con crestas de arcilla. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Gredín",
+        "Barrolomo",
+        "Cerrodragón"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "E06-3",
+      "familyId": "E06",
+      "familyName": "Lagartos de arcilla",
+      "name": "Cerrodragón",
+      "element": "EARTH",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "EPIC",
+      "inspirationAnimal": "lagartija",
+      "visualDescription": "Forma final de lagartija; reptil pesado con crestas de arcilla. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Gredín",
+        "Barrolomo",
+        "Cerrodragón"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "E07-1",
+      "familyId": "E07",
+      "familyName": "Osos de líquen",
+      "name": "Liquín",
+      "element": "EARTH",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "osezno",
+      "visualDescription": "Forma inicial inspirada en osezno; oso joven con líquenes en los hombros. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Liquín",
+        "Musgoso",
+        "Montelíquen"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "E07-2",
+      "familyId": "E07",
+      "familyName": "Osos de líquen",
+      "name": "Musgoso",
+      "element": "EARTH",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "osezno",
+      "visualDescription": "Forma intermedia de osezno; oso guardián cubierto de musgo y roca. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Liquín",
+        "Musgoso",
+        "Montelíquen"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "E07-3",
+      "familyId": "E07",
+      "familyName": "Osos de líquen",
+      "name": "Montelíquen",
+      "element": "EARTH",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "LEGENDARY",
+      "inspirationAnimal": "osezno",
+      "visualDescription": "Forma final de osezno; oso guardián cubierto de musgo y roca. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Liquín",
+        "Musgoso",
+        "Montelíquen"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "E08-1",
+      "familyId": "E08",
+      "familyName": "Caracoles minerales",
+      "name": "Cuarcín",
+      "element": "EARTH",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "caracol",
+      "visualDescription": "Forma inicial inspirada en caracol; caracol con concha de cuarzo. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Cuarcín",
+        "Drusilo",
+        "Geodraco"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "E08-2",
+      "familyId": "E08",
+      "familyName": "Caracoles minerales",
+      "name": "Drusilo",
+      "element": "EARTH",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "caracol",
+      "visualDescription": "Forma intermedia de caracol; caracol majestuoso con geoda abierta. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Cuarcín",
+        "Drusilo",
+        "Geodraco"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "E08-3",
+      "familyId": "E08",
+      "familyName": "Caracoles minerales",
+      "name": "Geodraco",
+      "element": "EARTH",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "EPIC",
+      "inspirationAnimal": "caracol",
+      "visualDescription": "Forma final de caracol; caracol majestuoso con geoda abierta. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Cuarcín",
+        "Drusilo",
+        "Geodraco"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "E09-1",
+      "familyId": "E09",
+      "familyName": "Jabalíes de granito",
+      "name": "Granín",
+      "element": "EARTH",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "jabato",
+      "visualDescription": "Forma inicial inspirada en jabato; jabalí con colmillos de sílex. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Granín",
+        "Pedernal",
+        "Sismocerdo"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "E09-2",
+      "familyId": "E09",
+      "familyName": "Jabalíes de granito",
+      "name": "Pedernal",
+      "element": "EARTH",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "jabato",
+      "visualDescription": "Forma intermedia de jabato; jabalí acorazado con lomo de granito. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Granín",
+        "Pedernal",
+        "Sismocerdo"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "E09-3",
+      "familyId": "E09",
+      "familyName": "Jabalíes de granito",
+      "name": "Sismocerdo",
+      "element": "EARTH",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "EPIC",
+      "inspirationAnimal": "jabato",
+      "visualDescription": "Forma final de jabato; jabalí acorazado con lomo de granito. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Granín",
+        "Pedernal",
+        "Sismocerdo"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "E10-1",
+      "familyId": "E10",
+      "familyName": "Polillas de corteza",
+      "name": "Cortez",
+      "element": "EARTH",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "polilla",
+      "visualDescription": "Forma inicial inspirada en polilla; polilla con alas de corteza. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Cortez",
+        "Lignaria",
+        "Arborala"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "E10-2",
+      "familyId": "E10",
+      "familyName": "Polillas de corteza",
+      "name": "Lignaria",
+      "element": "EARTH",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "polilla",
+      "visualDescription": "Forma intermedia de polilla; polilla guardiana con alas de anillos arbóreos. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Cortez",
+        "Lignaria",
+        "Arborala"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "E10-3",
+      "familyId": "E10",
+      "familyName": "Polillas de corteza",
+      "name": "Arborala",
+      "element": "EARTH",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "LEGENDARY",
+      "inspirationAnimal": "polilla",
+      "visualDescription": "Forma final de polilla; polilla guardiana con alas de anillos arbóreos. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Cortez",
+        "Lignaria",
+        "Arborala"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "F01-1",
+      "familyId": "F01",
+      "familyName": "Salamandras de brasa",
+      "name": "Brizal",
+      "element": "FIRE",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "salamandra",
+      "visualDescription": "Forma inicial inspirada en salamandra; salamandra con crestas de carbón. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Brizal",
+        "Fogarín",
+        "Cendalumbre"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "F01-2",
+      "familyId": "F01",
+      "familyName": "Salamandras de brasa",
+      "name": "Fogarín",
+      "element": "FIRE",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "salamandra",
+      "visualDescription": "Forma intermedia de salamandra; salamandra de fuego con cola de llama sedosa. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Brizal",
+        "Fogarín",
+        "Cendalumbre"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "F01-3",
+      "familyId": "F01",
+      "familyName": "Salamandras de brasa",
+      "name": "Cendalumbre",
+      "element": "FIRE",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "EPIC",
+      "inspirationAnimal": "salamandra",
+      "visualDescription": "Forma final de salamandra; salamandra de fuego con cola de llama sedosa. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Brizal",
+        "Fogarín",
+        "Cendalumbre"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "F02-1",
+      "familyId": "F02",
+      "familyName": "Zorros cenicientos",
+      "name": "Cenizo",
+      "element": "FIRE",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "zorro",
+      "visualDescription": "Forma inicial inspirada en zorro; zorro con patas tiznadas y orejas encendidas. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Cenizo",
+        "Ascuafox",
+        "Vulcérvido"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "F02-2",
+      "familyId": "F02",
+      "familyName": "Zorros cenicientos",
+      "name": "Ascuafox",
+      "element": "FIRE",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "zorro",
+      "visualDescription": "Forma intermedia de zorro; zorro ígneo con cola de ceniza luminosa. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Cenizo",
+        "Ascuafox",
+        "Vulcérvido"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "F02-3",
+      "familyId": "F02",
+      "familyName": "Zorros cenicientos",
+      "name": "Vulcérvido",
+      "element": "FIRE",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "LEGENDARY",
+      "inspirationAnimal": "zorro",
+      "visualDescription": "Forma final de zorro; zorro ígneo con cola de ceniza luminosa. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Cenizo",
+        "Ascuafox",
+        "Vulcérvido"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "F03-1",
+      "familyId": "F03",
+      "familyName": "Escarabajos horno",
+      "name": "Tiznajo",
+      "element": "FIRE",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "escarabajo",
+      "visualDescription": "Forma inicial inspirada en escarabajo; escarabajo con élitros de brasa. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Tiznajo",
+        "Brasacero",
+        "Forjalisco"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "F03-2",
+      "familyId": "F03",
+      "familyName": "Escarabajos horno",
+      "name": "Brasacero",
+      "element": "FIRE",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "escarabajo",
+      "visualDescription": "Forma intermedia de escarabajo; escarabajo herrero con caparazón incandescente. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Tiznajo",
+        "Brasacero",
+        "Forjalisco"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "F03-3",
+      "familyId": "F03",
+      "familyName": "Escarabajos horno",
+      "name": "Forjalisco",
+      "element": "FIRE",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "EPIC",
+      "inspirationAnimal": "escarabajo",
+      "visualDescription": "Forma final de escarabajo; escarabajo herrero con caparazón incandescente. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Tiznajo",
+        "Brasacero",
+        "Forjalisco"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "F04-1",
+      "familyId": "F04",
+      "familyName": "Aves de rescoldo",
+      "name": "Chispluma",
+      "element": "FIRE",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "polluelo",
+      "visualDescription": "Forma inicial inspirada en polluelo; ave joven con plumas de carbón rojo. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Chispluma",
+        "Candefénix",
+        "Auroraptor"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "F04-2",
+      "familyId": "F04",
+      "familyName": "Aves de rescoldo",
+      "name": "Candefénix",
+      "element": "FIRE",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "polluelo",
+      "visualDescription": "Forma intermedia de polluelo; ave solar con abanico de plumas llameantes. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Chispluma",
+        "Candefénix",
+        "Auroraptor"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "F04-3",
+      "familyId": "F04",
+      "familyName": "Aves de rescoldo",
+      "name": "Auroraptor",
+      "element": "FIRE",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "LEGENDARY",
+      "inspirationAnimal": "polluelo",
+      "visualDescription": "Forma final de polluelo; ave solar con abanico de plumas llameantes. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Chispluma",
+        "Candefénix",
+        "Auroraptor"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "F05-1",
+      "familyId": "F05",
+      "familyName": "Erizos volcánicos",
+      "name": "Púzcal",
+      "element": "FIRE",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "erizo",
+      "visualDescription": "Forma inicial inspirada en erizo; erizo con púas de obsidiana templada. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Púzcal",
+        "Magmizo",
+        "Obsidierizo"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "F05-2",
+      "familyId": "F05",
+      "familyName": "Erizos volcánicos",
+      "name": "Magmizo",
+      "element": "FIRE",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "erizo",
+      "visualDescription": "Forma intermedia de erizo; erizo volcánico con púas de magma solidificado. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Púzcal",
+        "Magmizo",
+        "Obsidierizo"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "F05-3",
+      "familyId": "F05",
+      "familyName": "Erizos volcánicos",
+      "name": "Obsidierizo",
+      "element": "FIRE",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "EPIC",
+      "inspirationAnimal": "erizo",
+      "visualDescription": "Forma final de erizo; erizo volcánico con púas de magma solidificado. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Púzcal",
+        "Magmizo",
+        "Obsidierizo"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "F06-1",
+      "familyId": "F06",
+      "familyName": "Felinos del sol",
+      "name": "Rayato",
+      "element": "FIRE",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "gatito",
+      "visualDescription": "Forma inicial inspirada en gatito; felino ágil con marcas solares. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Rayato",
+        "Solgato",
+        "Leóncendra"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "F06-2",
+      "familyId": "F06",
+      "familyName": "Felinos del sol",
+      "name": "Solgato",
+      "element": "FIRE",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "gatito",
+      "visualDescription": "Forma intermedia de gatito; gran felino con melena de brasas doradas. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Rayato",
+        "Solgato",
+        "Leóncendra"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "F06-3",
+      "familyId": "F06",
+      "familyName": "Felinos del sol",
+      "name": "Leóncendra",
+      "element": "FIRE",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "LEGENDARY",
+      "inspirationAnimal": "gatito",
+      "visualDescription": "Forma final de gatito; gran felino con melena de brasas doradas. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Rayato",
+        "Solgato",
+        "Leóncendra"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "F07-1",
+      "familyId": "F07",
+      "familyName": "Carneros de horno",
+      "name": "Borrego",
+      "element": "FIRE",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "cordero",
+      "visualDescription": "Forma inicial inspirada en cordero; carnero joven con cuernos tibios. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Borrego",
+        "Braseñal",
+        "Cimeram"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "F07-2",
+      "familyId": "F07",
+      "familyName": "Carneros de horno",
+      "name": "Braseñal",
+      "element": "FIRE",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "cordero",
+      "visualDescription": "Forma intermedia de cordero; carnero robusto con cuernos de roca fundida. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Borrego",
+        "Braseñal",
+        "Cimeram"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "F07-3",
+      "familyId": "F07",
+      "familyName": "Carneros de horno",
+      "name": "Cimeram",
+      "element": "FIRE",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "EPIC",
+      "inspirationAnimal": "cordero",
+      "visualDescription": "Forma final de cordero; carnero robusto con cuernos de roca fundida. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Borrego",
+        "Braseñal",
+        "Cimeram"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "F08-1",
+      "familyId": "F08",
+      "familyName": "Geckos de lava",
+      "name": "Llamija",
+      "element": "FIRE",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "gecko",
+      "visualDescription": "Forma inicial inspirada en gecko; gecko anaranjado con manchas de lava. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Llamija",
+        "Lavasco",
+        "Calderón"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "F08-2",
+      "familyId": "F08",
+      "familyName": "Geckos de lava",
+      "name": "Lavasco",
+      "element": "FIRE",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "gecko",
+      "visualDescription": "Forma intermedia de gecko; gecko de gran tamaño con placas volcánicas. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Llamija",
+        "Lavasco",
+        "Calderón"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "F08-3",
+      "familyId": "F08",
+      "familyName": "Geckos de lava",
+      "name": "Calderón",
+      "element": "FIRE",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "EPIC",
+      "inspirationAnimal": "gecko",
+      "visualDescription": "Forma final de gecko; gecko de gran tamaño con placas volcánicas. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Llamija",
+        "Lavasco",
+        "Calderón"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "F09-1",
+      "familyId": "F09",
+      "familyName": "Conejos de chispa",
+      "name": "Chispón",
+      "element": "FIRE",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "conejo",
+      "visualDescription": "Forma inicial inspirada en conejo; conejo veloz con mechones cálidos. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Chispón",
+        "Fogalí",
+        "Brincaflama"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "F09-2",
+      "familyId": "F09",
+      "familyName": "Conejos de chispa",
+      "name": "Fogalí",
+      "element": "FIRE",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "conejo",
+      "visualDescription": "Forma intermedia de conejo; conejo corredor con estela de chispas. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Chispón",
+        "Fogalí",
+        "Brincaflama"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "F09-3",
+      "familyId": "F09",
+      "familyName": "Conejos de chispa",
+      "name": "Brincaflama",
+      "element": "FIRE",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "EPIC",
+      "inspirationAnimal": "conejo",
+      "visualDescription": "Forma final de conejo; conejo corredor con estela de chispas. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Chispón",
+        "Fogalí",
+        "Brincaflama"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "F10-1",
+      "familyId": "F10",
+      "familyName": "Dragones de horno",
+      "name": "Dracín",
+      "element": "FIRE",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "cría de dragón",
+      "visualDescription": "Forma inicial inspirada en cría de dragón; dragón joven con alas pequeñas de carbón. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Dracín",
+        "Humeral",
+        "Pirocumbre"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "F10-2",
+      "familyId": "F10",
+      "familyName": "Dragones de horno",
+      "name": "Humeral",
+      "element": "FIRE",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "cría de dragón",
+      "visualDescription": "Forma intermedia de cría de dragón; dragón alado con placas de basalto y aliento de brasa. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Dracín",
+        "Humeral",
+        "Pirocumbre"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "F10-3",
+      "familyId": "F10",
+      "familyName": "Dragones de horno",
+      "name": "Pirocumbre",
+      "element": "FIRE",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "LEGENDARY",
+      "inspirationAnimal": "cría de dragón",
+      "visualDescription": "Forma final de cría de dragón; dragón alado con placas de basalto y aliento de brasa. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Dracín",
+        "Humeral",
+        "Pirocumbre"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "C01-1",
+      "familyId": "C01",
+      "familyName": "Ratones de tormenta",
+      "name": "Chispín",
+      "element": "ELECTRIC",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "ratón",
+      "visualDescription": "Forma inicial inspirada en ratón; roedor con mejillas luminiscentes. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Chispín",
+        "Voltaris",
+        "Centellón"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "C01-2",
+      "familyId": "C01",
+      "familyName": "Ratones de tormenta",
+      "name": "Voltaris",
+      "element": "ELECTRIC",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "ratón",
+      "visualDescription": "Forma intermedia de ratón; roedor ágil con cola de rayo bifurcada. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Chispín",
+        "Voltaris",
+        "Centellón"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "C01-3",
+      "familyId": "C01",
+      "familyName": "Ratones de tormenta",
+      "name": "Centellón",
+      "element": "ELECTRIC",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "EPIC",
+      "inspirationAnimal": "ratón",
+      "visualDescription": "Forma final de ratón; roedor ágil con cola de rayo bifurcada. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Chispín",
+        "Voltaris",
+        "Centellón"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "C02-1",
+      "familyId": "C02",
+      "familyName": "Búhos de bobina",
+      "name": "Bujú",
+      "element": "ELECTRIC",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "búho",
+      "visualDescription": "Forma inicial inspirada en búho; búho con plumas en espiral. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Bujú",
+        "Bobúho",
+        "Noctivatio"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "C02-2",
+      "familyId": "C02",
+      "familyName": "Búhos de bobina",
+      "name": "Bobúho",
+      "element": "ELECTRIC",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "búho",
+      "visualDescription": "Forma intermedia de búho; búho nocturno con alas de filamentos eléctricos. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Bujú",
+        "Bobúho",
+        "Noctivatio"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "C02-3",
+      "familyId": "C02",
+      "familyName": "Búhos de bobina",
+      "name": "Noctivatio",
+      "element": "ELECTRIC",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "LEGENDARY",
+      "inspirationAnimal": "búho",
+      "visualDescription": "Forma final de búho; búho nocturno con alas de filamentos eléctricos. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Bujú",
+        "Bobúho",
+        "Noctivatio"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "C03-1",
+      "familyId": "C03",
+      "familyName": "Anguilas de nube",
+      "name": "Nubria",
+      "element": "ELECTRIC",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "anguila",
+      "visualDescription": "Forma inicial inspirada en anguila; anguila flotante con aletas nubosas. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Nubria",
+        "Relámpida",
+        "Truenal"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "C03-2",
+      "familyId": "C03",
+      "familyName": "Anguilas de nube",
+      "name": "Relámpida",
+      "element": "ELECTRIC",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "anguila",
+      "visualDescription": "Forma intermedia de anguila; serpiente celeste que dibuja relámpagos suaves. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Nubria",
+        "Relámpida",
+        "Truenal"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "C03-3",
+      "familyId": "C03",
+      "familyName": "Anguilas de nube",
+      "name": "Truenal",
+      "element": "ELECTRIC",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "EPIC",
+      "inspirationAnimal": "anguila",
+      "visualDescription": "Forma final de anguila; serpiente celeste que dibuja relámpagos suaves. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Nubria",
+        "Relámpida",
+        "Truenal"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "C04-1",
+      "familyId": "C04",
+      "familyName": "Colibríes de pulso",
+      "name": "Zumbí",
+      "element": "ELECTRIC",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "colibrí",
+      "visualDescription": "Forma inicial inspirada en colibrí; colibrí con pecho brillante. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Zumbí",
+        "Pulsario",
+        "Aleteón"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "C04-2",
+      "familyId": "C04",
+      "familyName": "Colibríes de pulso",
+      "name": "Pulsario",
+      "element": "ELECTRIC",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "colibrí",
+      "visualDescription": "Forma intermedia de colibrí; ave veloz con alas que dejan trazos de luz. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Zumbí",
+        "Pulsario",
+        "Aleteón"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "C04-3",
+      "familyId": "C04",
+      "familyName": "Colibríes de pulso",
+      "name": "Aleteón",
+      "element": "ELECTRIC",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "EPIC",
+      "inspirationAnimal": "colibrí",
+      "visualDescription": "Forma final de colibrí; ave veloz con alas que dejan trazos de luz. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Zumbí",
+        "Pulsario",
+        "Aleteón"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "C05-1",
+      "familyId": "C05",
+      "familyName": "Linces de estática",
+      "name": "Erizco",
+      "element": "ELECTRIC",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "lince",
+      "visualDescription": "Forma inicial inspirada en lince; felino joven con mechones erizados. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Erizco",
+        "Estalince",
+        "Arcofelino"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "C05-2",
+      "familyId": "C05",
+      "familyName": "Linces de estática",
+      "name": "Estalince",
+      "element": "ELECTRIC",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "lince",
+      "visualDescription": "Forma intermedia de lince; lince elegante con bigotes de electricidad estática. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Erizco",
+        "Estalince",
+        "Arcofelino"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "C05-3",
+      "familyId": "C05",
+      "familyName": "Linces de estática",
+      "name": "Arcofelino",
+      "element": "ELECTRIC",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "LEGENDARY",
+      "inspirationAnimal": "lince",
+      "visualDescription": "Forma final de lince; lince elegante con bigotes de electricidad estática. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Erizco",
+        "Estalince",
+        "Arcofelino"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "C06-1",
+      "familyId": "C06",
+      "familyName": "Ranas de circuito",
+      "name": "Croacín",
+      "element": "ELECTRIC",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "rana",
+      "visualDescription": "Forma inicial inspirada en rana; rana con marcas geométricas luminosas. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Croacín",
+        "Circuitón",
+        "Saltarco"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "C06-2",
+      "familyId": "C06",
+      "familyName": "Ranas de circuito",
+      "name": "Circuitón",
+      "element": "ELECTRIC",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "rana",
+      "visualDescription": "Forma intermedia de rana; rana saltadora con patrones de circuito en la piel. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Croacín",
+        "Circuitón",
+        "Saltarco"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "C06-3",
+      "familyId": "C06",
+      "familyName": "Ranas de circuito",
+      "name": "Saltarco",
+      "element": "ELECTRIC",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "EPIC",
+      "inspirationAnimal": "rana",
+      "visualDescription": "Forma final de rana; rana saltadora con patrones de circuito en la piel. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Croacín",
+        "Circuitón",
+        "Saltarco"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "C07-1",
+      "familyId": "C07",
+      "familyName": "Mariposas de neón",
+      "name": "Neoneta",
+      "element": "ELECTRIC",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "mariposa",
+      "visualDescription": "Forma inicial inspirada en mariposa; mariposa de antenas luminosas. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Neoneta",
+        "Lúmifera",
+        "Prismáxima"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "C07-2",
+      "familyId": "C07",
+      "familyName": "Mariposas de neón",
+      "name": "Lúmifera",
+      "element": "ELECTRIC",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "mariposa",
+      "visualDescription": "Forma intermedia de mariposa; mariposa con alas de neón y patrones simétricos. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Neoneta",
+        "Lúmifera",
+        "Prismáxima"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "C07-3",
+      "familyId": "C07",
+      "familyName": "Mariposas de neón",
+      "name": "Prismáxima",
+      "element": "ELECTRIC",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "LEGENDARY",
+      "inspirationAnimal": "mariposa",
+      "visualDescription": "Forma final de mariposa; mariposa con alas de neón y patrones simétricos. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Neoneta",
+        "Lúmifera",
+        "Prismáxima"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "C08-1",
+      "familyId": "C08",
+      "familyName": "Caracales de arco",
+      "name": "Arquito",
+      "element": "ELECTRIC",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "caracal",
+      "visualDescription": "Forma inicial inspirada en caracal; felino de orejas largas con puntas brillantes. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Arquito",
+        "Arcalince",
+        "Voltacara"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "C08-2",
+      "familyId": "C08",
+      "familyName": "Caracales de arco",
+      "name": "Arcalince",
+      "element": "ELECTRIC",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "caracal",
+      "visualDescription": "Forma intermedia de caracal; caracal veloz con arcos eléctricos entre sus orejas. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Arquito",
+        "Arcalince",
+        "Voltacara"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "C08-3",
+      "familyId": "C08",
+      "familyName": "Caracales de arco",
+      "name": "Voltacara",
+      "element": "ELECTRIC",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "EPIC",
+      "inspirationAnimal": "caracal",
+      "visualDescription": "Forma final de caracal; caracal veloz con arcos eléctricos entre sus orejas. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Arquito",
+        "Arcalince",
+        "Voltacara"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "C09-1",
+      "familyId": "C09",
+      "familyName": "Medusas de energía",
+      "name": "Medusol",
+      "element": "ELECTRIC",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "medusa",
+      "visualDescription": "Forma inicial inspirada en medusa; medusa pequeña con filamentos azules. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Medusol",
+        "Ondavolt",
+        "Cúpuluz"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "C09-2",
+      "familyId": "C09",
+      "familyName": "Medusas de energía",
+      "name": "Ondavolt",
+      "element": "ELECTRIC",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "medusa",
+      "visualDescription": "Forma intermedia de medusa; medusa flotante con campana de energía pulsante. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Medusol",
+        "Ondavolt",
+        "Cúpuluz"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "C09-3",
+      "familyId": "C09",
+      "familyName": "Medusas de energía",
+      "name": "Cúpuluz",
+      "element": "ELECTRIC",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "EPIC",
+      "inspirationAnimal": "medusa",
+      "visualDescription": "Forma final de medusa; medusa flotante con campana de energía pulsante. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Medusol",
+        "Ondavolt",
+        "Cúpuluz"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "C10-1",
+      "familyId": "C10",
+      "familyName": "Cabras de tormenta",
+      "name": "Cabrispa",
+      "element": "ELECTRIC",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "cabrito",
+      "visualDescription": "Forma inicial inspirada en cabrito; cabra joven con pequeños cuernos cargados. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Cabrispa",
+        "Riscayo",
+        "Tempestara"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "C10-2",
+      "familyId": "C10",
+      "familyName": "Cabras de tormenta",
+      "name": "Riscayo",
+      "element": "ELECTRIC",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "cabrito",
+      "visualDescription": "Forma intermedia de cabrito; cabra montés con cornamenta que atrae rayos. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Cabrispa",
+        "Riscayo",
+        "Tempestara"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "C10-3",
+      "familyId": "C10",
+      "familyName": "Cabras de tormenta",
+      "name": "Tempestara",
+      "element": "ELECTRIC",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "LEGENDARY",
+      "inspirationAnimal": "cabrito",
+      "visualDescription": "Forma final de cabrito; cabra montés con cornamenta que atrae rayos. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Cabrispa",
+        "Riscayo",
+        "Tempestara"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "L01-1",
+      "familyId": "L01",
+      "familyName": "Liebres del alba",
+      "name": "Albil",
+      "element": "LIGHT",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "liebre",
+      "visualDescription": "Forma inicial inspirada en liebre; liebre de pelaje crema con marcas de amanecer. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Albil",
+        "Aurorín",
+        "Alboral"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "L01-2",
+      "familyId": "L01",
+      "familyName": "Liebres del alba",
+      "name": "Aurorín",
+      "element": "LIGHT",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "liebre",
+      "visualDescription": "Forma intermedia de liebre; liebre elegante con orejas que reflejan la aurora. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Albil",
+        "Aurorín",
+        "Alboral"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "L01-3",
+      "familyId": "L01",
+      "familyName": "Liebres del alba",
+      "name": "Alboral",
+      "element": "LIGHT",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "EPIC",
+      "inspirationAnimal": "liebre",
+      "visualDescription": "Forma final de liebre; liebre elegante con orejas que reflejan la aurora. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Albil",
+        "Aurorín",
+        "Alboral"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "L02-1",
+      "familyId": "L02",
+      "familyName": "Ciervos lunares",
+      "name": "Lunato",
+      "element": "LIGHT",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "cervatillo",
+      "visualDescription": "Forma inicial inspirada en cervatillo; ciervo con pequeñas astas plateadas. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Lunato",
+        "Crecél",
+        "Solunario"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "L02-2",
+      "familyId": "L02",
+      "familyName": "Ciervos lunares",
+      "name": "Crecél",
+      "element": "LIGHT",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "cervatillo",
+      "visualDescription": "Forma intermedia de cervatillo; ciervo de astas crecientes con brillo lunar. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Lunato",
+        "Crecél",
+        "Solunario"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "L02-3",
+      "familyId": "L02",
+      "familyName": "Ciervos lunares",
+      "name": "Solunario",
+      "element": "LIGHT",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "LEGENDARY",
+      "inspirationAnimal": "cervatillo",
+      "visualDescription": "Forma final de cervatillo; ciervo de astas crecientes con brillo lunar. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Lunato",
+        "Crecél",
+        "Solunario"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "L03-1",
+      "familyId": "L03",
+      "familyName": "Polillas faro",
+      "name": "Farolín",
+      "element": "LIGHT",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "polilla",
+      "visualDescription": "Forma inicial inspirada en polilla; polilla con antenas como pequeñas lámparas. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Farolín",
+        "Luciérnaga",
+        "Fanaluz"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "L03-2",
+      "familyId": "L03",
+      "familyName": "Polillas faro",
+      "name": "Luciérnaga",
+      "element": "LIGHT",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "polilla",
+      "visualDescription": "Forma intermedia de polilla; polilla grande con alas translúcidas y halos suaves. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Farolín",
+        "Luciérnaga",
+        "Fanaluz"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "L03-3",
+      "familyId": "L03",
+      "familyName": "Polillas faro",
+      "name": "Fanaluz",
+      "element": "LIGHT",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "EPIC",
+      "inspirationAnimal": "polilla",
+      "visualDescription": "Forma final de polilla; polilla grande con alas translúcidas y halos suaves. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Farolín",
+        "Luciérnaga",
+        "Fanaluz"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "L04-1",
+      "familyId": "L04",
+      "familyName": "Nutrias de perla",
+      "name": "Perlín",
+      "element": "LIGHT",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "nutria",
+      "visualDescription": "Forma inicial inspirada en nutria; nutria con una perla en el pecho. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Perlín",
+        "Nacarina",
+        "Marealba"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "L04-2",
+      "familyId": "L04",
+      "familyName": "Nutrias de perla",
+      "name": "Nacarina",
+      "element": "LIGHT",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "nutria",
+      "visualDescription": "Forma intermedia de nutria; nutria luminosa con collar natural de nácar. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Perlín",
+        "Nacarina",
+        "Marealba"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "L04-3",
+      "familyId": "L04",
+      "familyName": "Nutrias de perla",
+      "name": "Marealba",
+      "element": "LIGHT",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "EPIC",
+      "inspirationAnimal": "nutria",
+      "visualDescription": "Forma final de nutria; nutria luminosa con collar natural de nácar. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Perlín",
+        "Nacarina",
+        "Marealba"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "L05-1",
+      "familyId": "L05",
+      "familyName": "Grullas de cristal",
+      "name": "Cristalí",
+      "element": "LIGHT",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "grulla",
+      "visualDescription": "Forma inicial inspirada en grulla; ave zancuda con plumas iridiscentes. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Cristalí",
+        "Vitruria",
+        "Clarabórea"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "L05-2",
+      "familyId": "L05",
+      "familyName": "Grullas de cristal",
+      "name": "Vitruria",
+      "element": "LIGHT",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "grulla",
+      "visualDescription": "Forma intermedia de grulla; grulla de alas cristalinas que refractan luz. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Cristalí",
+        "Vitruria",
+        "Clarabórea"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "L05-3",
+      "familyId": "L05",
+      "familyName": "Grullas de cristal",
+      "name": "Clarabórea",
+      "element": "LIGHT",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "LEGENDARY",
+      "inspirationAnimal": "grulla",
+      "visualDescription": "Forma final de grulla; grulla de alas cristalinas que refractan luz. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Cristalí",
+        "Vitruria",
+        "Clarabórea"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "L06-1",
+      "familyId": "L06",
+      "familyName": "Gatos de cometa",
+      "name": "Cometín",
+      "element": "LIGHT",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "gatito",
+      "visualDescription": "Forma inicial inspirada en gatito; gato con cola en forma de estrella fugaz. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Cometín",
+        "Estelgato",
+        "Astralión"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "L06-2",
+      "familyId": "L06",
+      "familyName": "Gatos de cometa",
+      "name": "Estelgato",
+      "element": "LIGHT",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "gatito",
+      "visualDescription": "Forma intermedia de gatito; felino celeste con motas estelares en el pelaje. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Cometín",
+        "Estelgato",
+        "Astralión"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "L06-3",
+      "familyId": "L06",
+      "familyName": "Gatos de cometa",
+      "name": "Astralión",
+      "element": "LIGHT",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "EPIC",
+      "inspirationAnimal": "gatito",
+      "visualDescription": "Forma final de gatito; felino celeste con motas estelares en el pelaje. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Cometín",
+        "Estelgato",
+        "Astralión"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "L07-1",
+      "familyId": "L07",
+      "familyName": "Mariposas de vidrio",
+      "name": "Vidriola",
+      "element": "LIGHT",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "mariposa",
+      "visualDescription": "Forma inicial inspirada en mariposa; mariposa con alas de vidrio opalino. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Vidriola",
+        "Irisalia",
+        "Prismaluz"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "L07-2",
+      "familyId": "L07",
+      "familyName": "Mariposas de vidrio",
+      "name": "Irisalia",
+      "element": "LIGHT",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "mariposa",
+      "visualDescription": "Forma intermedia de mariposa; mariposa majestuosa con alas prismáticas. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Vidriola",
+        "Irisalia",
+        "Prismaluz"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "L07-3",
+      "familyId": "L07",
+      "familyName": "Mariposas de vidrio",
+      "name": "Prismaluz",
+      "element": "LIGHT",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "LEGENDARY",
+      "inspirationAnimal": "mariposa",
+      "visualDescription": "Forma final de mariposa; mariposa majestuosa con alas prismáticas. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Vidriola",
+        "Irisalia",
+        "Prismaluz"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "L08-1",
+      "familyId": "L08",
+      "familyName": "Lobos del halo",
+      "name": "Halín",
+      "element": "LIGHT",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "lobezno",
+      "visualDescription": "Forma inicial inspirada en lobezno; lobo joven con una marca circular en la frente. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Halín",
+        "Clarobo",
+        "Celestauro"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "L08-2",
+      "familyId": "L08",
+      "familyName": "Lobos del halo",
+      "name": "Clarobo",
+      "element": "LIGHT",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "lobezno",
+      "visualDescription": "Forma intermedia de lobezno; lobo guardián con halo flotante y manto claro. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Halín",
+        "Clarobo",
+        "Celestauro"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "L08-3",
+      "familyId": "L08",
+      "familyName": "Lobos del halo",
+      "name": "Celestauro",
+      "element": "LIGHT",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "LEGENDARY",
+      "inspirationAnimal": "lobezno",
+      "visualDescription": "Forma final de lobezno; lobo guardián con halo flotante y manto claro. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Halín",
+        "Clarobo",
+        "Celestauro"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "L09-1",
+      "familyId": "L09",
+      "familyName": "Peces cometa",
+      "name": "Comel",
+      "element": "LIGHT",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "pez",
+      "visualDescription": "Forma inicial inspirada en pez; pez pequeño con cola luminosa. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Comel",
+        "Estelagua",
+        "Asteraleta"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "L09-2",
+      "familyId": "L09",
+      "familyName": "Peces cometa",
+      "name": "Estelagua",
+      "element": "LIGHT",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "pez",
+      "visualDescription": "Forma intermedia de pez; pez de cielo con aletas en forma de cometa. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Comel",
+        "Estelagua",
+        "Asteraleta"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "L09-3",
+      "familyId": "L09",
+      "familyName": "Peces cometa",
+      "name": "Asteraleta",
+      "element": "LIGHT",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "EPIC",
+      "inspirationAnimal": "pez",
+      "visualDescription": "Forma final de pez; pez de cielo con aletas en forma de cometa. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Comel",
+        "Estelagua",
+        "Asteraleta"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "L10-1",
+      "familyId": "L10",
+      "familyName": "Carpinchos del alba",
+      "name": "Alborí",
+      "element": "LIGHT",
+      "stage": 1,
+      "stageName": "Cría",
+      "rarity": "COMMON",
+      "inspirationAnimal": "carpincho",
+      "visualDescription": "Forma inicial inspirada en carpincho; capibara con una flor luminosa tras la oreja. Silueta compacta, expresión curiosa y pocos detalles ornamentales.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Alborí",
+        "Doralba",
+        "Solcapibara"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "L10-2",
+      "familyId": "L10",
+      "familyName": "Carpinchos del alba",
+      "name": "Doralba",
+      "element": "LIGHT",
+      "stage": 2,
+      "stageName": "Vigía",
+      "rarity": "RARE",
+      "inspirationAnimal": "carpincho",
+      "visualDescription": "Forma intermedia de carpincho; capibara sereno con manto dorado de luz suave. Gana volumen, una característica anatómica nueva y marcas propias de su afinidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Alborí",
+        "Doralba",
+        "Solcapibara"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    },
+    {
+      "speciesId": "L10-3",
+      "familyId": "L10",
+      "familyName": "Carpinchos del alba",
+      "name": "Solcapibara",
+      "element": "LIGHT",
+      "stage": 3,
+      "stageName": "Guardián",
+      "rarity": "EPIC",
+      "inspirationAnimal": "carpincho",
+      "visualDescription": "Forma final de carpincho; capibara sereno con manto dorado de luz suave. Silueta más poderosa y elegante, con rasgos distintivos que culminan la línea sin perder su identidad.",
+      "evolutionRule": "Forma inicial: al asignar la criatura a un objetivo. Forma intermedia: al alcanzar el 35% del objetivo. Forma final: al alcanzar el 75% del objetivo.",
+      "familyEvolution": [
+        "Alborí",
+        "Doralba",
+        "Solcapibara"
+      ],
+      "designNotes": "Diseño original; no reutilizar siluetas, nombres, paletas ni rasgos identificables de franquicias existentes."
+    }
+  ]
+}
