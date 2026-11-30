@@ -277,7 +277,7 @@
     <string name="pet_rename_title">Your pet’s name</string>
     <string name="pets_title">Pets</string>
     <string name="pets_collection_count">%1$d of %2$d discovered</string>
-    <string name="pets_intro">Each companion's family and rarity depend only on how much you have saved in total. They evolve as their goal progresses and, once earned, an evolution is never lost. No chance, no payments.</string>
+    <string name="pets_intro">Each companion\'s family and rarity depend only on how much you have saved in total. They evolve as their goal progresses and, once earned, an evolution is never lost. No chance, no payments.</string>
     <string name="pets_companions">Your companions</string>
     <string name="pets_next_form">Next form: %1$s</string>
     <string name="pets_unknown">?</string>
