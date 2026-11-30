@@ -117,172 +117,172 @@ private fun DrawScope.drawMammal(species: Species, st: Int, silhouette: Boolean,
     val hr = when (st) { 0 -> 24f; 1 -> 21f; else -> 20f }
     val hy = cy - ry + hr * 0.30f
 
-        // Sombra de contacto.
-        oval(Color(0xFF3A1C0C).copy(alpha = 0.16f), 50f, 91f, rx * 1.05f, 3.6f)
+    // Sombra de contacto.
+    oval(Color(0xFF3A1C0C).copy(alpha = 0.16f), 50f, 91f, rx * 1.05f, 3.6f)
 
-        // Alas (crías: sin alas; jóvenes: brotes; adultas: completas).
-        val ws = when (st) { 0 -> 0f; 1 -> 0.55f; else -> 1f }
-        if (ws > 0f && wings != 3) {
-            for (side in listOf(-1f, 1f)) {
-                val wc = if (silhouette) pal.base else pal.accent.copy(alpha = 0.78f)
-                when (wings) {
-                    0 -> for (k in 0..2) {
-                        rotate(side * (28f + k * 17f), Offset(50f + side * 12f, cy - ry * 0.2f)) {
-                            oval(wc, 50f + side * 12f, cy - ry * 0.2f - 14f * ws, 4.6f, 14f * ws)
-                        }
+    // Alas (crías: sin alas; jóvenes: brotes; adultas: completas).
+    val ws = when (st) { 0 -> 0f; 1 -> 0.55f; else -> 1f }
+    if (ws > 0f && wings != 3) {
+        for (side in listOf(-1f, 1f)) {
+            val wc = if (silhouette) pal.base else pal.accent.copy(alpha = 0.78f)
+            when (wings) {
+                0 -> for (k in 0..2) {
+                    rotate(side * (28f + k * 17f), Offset(50f + side * 12f, cy - ry * 0.2f)) {
+                        oval(wc, 50f + side * 12f, cy - ry * 0.2f - 14f * ws, 4.6f, 14f * ws)
                     }
-                    1 -> {
-                        val bat = Path().apply {
-                            moveTo(50f + side * 12f, cy - ry * 0.3f)
-                            lineTo(50f + side * 44f * ws, cy - ry * 0.3f - 26f * ws)
-                            lineTo(50f + side * 37f * ws, cy - ry * 0.3f - 8f * ws)
-                            lineTo(50f + side * 33f * ws, cy - ry * 0.3f - 12f * ws)
-                            lineTo(50f + side * 27f * ws, cy + ry * 0.1f)
-                            close()
-                        }
-                        drawPath(bat, if (silhouette) pal.base else pal.dark.copy(alpha = 0.92f))
+                }
+                1 -> {
+                    val bat = Path().apply {
+                        moveTo(50f + side * 12f, cy - ry * 0.3f)
+                        lineTo(50f + side * 44f * ws, cy - ry * 0.3f - 26f * ws)
+                        lineTo(50f + side * 37f * ws, cy - ry * 0.3f - 8f * ws)
+                        lineTo(50f + side * 33f * ws, cy - ry * 0.3f - 12f * ws)
+                        lineTo(50f + side * 27f * ws, cy + ry * 0.1f)
+                        close()
                     }
-                    else -> {
-                        oval(wc, 50f + side * 27f * ws, cy - ry * 0.55f - 8f * ws, 10f * ws, 17f * ws)
-                        oval(wc, 50f + side * 22f * ws, cy + ry * 0.05f, 7f * ws, 11f * ws)
-                    }
+                    drawPath(bat, if (silhouette) pal.base else pal.dark.copy(alpha = 0.92f))
+                }
+                else -> {
+                    oval(wc, 50f + side * 27f * ws, cy - ry * 0.55f - 8f * ws, 10f * ws, 17f * ws)
+                    oval(wc, 50f + side * 22f * ws, cy + ry * 0.05f, 7f * ws, 11f * ws)
                 }
             }
         }
+    }
 
-        // Cola.
-        val tx = 50f + rx * 0.85f
-        val ty = cy + ry * 0.35f
-        when (tail) {
-            0 -> {
-                val curl = Path().apply {
-                    moveTo(tx - 6f, ty)
-                    cubicTo(tx + 16f, ty + 6f, tx + 22f, ty - 14f, tx + 10f, ty - 24f)
-                }
-                drawPath(curl, pal.base, style = Stroke(width = 7f * grow, cap = StrokeCap.Round))
-                if (st >= 1) drawCircle(pal.accent, 4.4f, Offset(tx + 10f, ty - 24f))
+    // Cola.
+    val tx = 50f + rx * 0.85f
+    val ty = cy + ry * 0.35f
+    when (tail) {
+        0 -> {
+            val curl = Path().apply {
+                moveTo(tx - 6f, ty)
+                cubicTo(tx + 16f, ty + 6f, tx + 22f, ty - 14f, tx + 10f, ty - 24f)
             }
-            1 -> oval(volume(pal, tx + 8f, ty - 2f, 12f * grow), tx + 8f, ty - 2f, 11f * grow, 11f * grow)
-            2 -> drawPath(
-                Path().apply { moveTo(tx - 6f, ty - 6f); lineTo(tx + 24f, ty - 16f); lineTo(tx + 2f, ty + 10f); close() },
+            drawPath(curl, pal.base, style = Stroke(width = 7f * grow, cap = StrokeCap.Round))
+            if (st >= 1) drawCircle(pal.accent, 4.4f, Offset(tx + 10f, ty - 24f))
+        }
+        1 -> oval(volume(pal, tx + 8f, ty - 2f, 12f * grow), tx + 8f, ty - 2f, 11f * grow, 11f * grow)
+        2 -> drawPath(
+            Path().apply { moveTo(tx - 6f, ty - 6f); lineTo(tx + 24f, ty - 16f); lineTo(tx + 2f, ty + 10f); close() },
+            pal.dark,
+        )
+        else -> drawPath(
+            Path().apply {
+                moveTo(tx - 6f, ty + 2f)
+                quadraticTo(tx + 24f, ty - 14f, tx + 20f, ty + 14f)
+                quadraticTo(tx + 6f, ty + 14f, tx - 6f, ty + 6f)
+                close()
+            },
+            pal.base,
+        )
+    }
+
+    // Cuerpo, vientre y dibujo de la piel.
+    oval(volume(pal, 50f, cy, rx), 50f, cy, rx, ry)
+    if (!silhouette) oval(pal.light.copy(alpha = 0.85f), 50f, cy + ry * 0.22f, rx * 0.58f, ry * 0.62f)
+    if (!silhouette && pattern == 3) {
+        for (k in -3..3) {
+            val px = 50f + k * rx * 0.28f
+            drawPath(
+                Path().apply { moveTo(px - 3.2f, cy - ry * 0.80f); lineTo(px + 1f, cy - ry - 8f * grow); lineTo(px + 4.2f, cy - ry * 0.78f); close() },
                 pal.dark,
             )
-            else -> drawPath(
-                Path().apply {
-                    moveTo(tx - 6f, ty + 2f)
-                    quadraticTo(tx + 24f, ty - 14f, tx + 20f, ty + 14f)
-                    quadraticTo(tx + 6f, ty + 14f, tx - 6f, ty + 6f)
-                    close()
-                },
-                pal.base,
-            )
         }
+    }
+    if (!silhouette && pattern >= 3) {
+        val clip = Path().apply { addOval(Rect(50f - rx, cy - ry, 50f + rx, cy + ry)) }
+        clipPath(clip) {
+            if (pattern == 4) {
+                for (row in 0..2) for (col in -2..2) {
+                    val px = 50f + col * rx * 0.36f + (if (row % 2 == 0) 0f else rx * 0.18f)
+                    val py = cy - ry * 0.55f + row * ry * 0.5f
+                    drawArc(pal.dark.copy(alpha = 0.55f), 190f, 160f, false, Offset(px - 5f, py - 4f), Size(10f, 9f), style = Stroke(1.6f, cap = StrokeCap.Round))
+                }
+            }
+        }
+    }
+    if (!silhouette && pattern in 1..2) {
+        val clip = Path().apply { addOval(Rect(50f - rx, cy - ry, 50f + rx, cy + ry)) }
+        clipPath(clip) {
+            if (pattern == 1) {
+                for (k in 0..2) {
+                    val x = 50f - rx * 0.62f + k * rx * 0.62f
+                    drawLine(pal.dark.copy(alpha = 0.34f), Offset(x, cy - ry), Offset(x + 5f, cy + ry * 0.15f), strokeWidth = 4.5f, cap = StrokeCap.Round)
+                }
+            } else {
+                listOf(-0.55f to -0.25f, 0.5f to -0.35f, 0.7f to 0.15f, -0.7f to 0.2f).forEach { (dx, dy) ->
+                    drawCircle(pal.dark.copy(alpha = 0.30f), 3.8f, Offset(50f + rx * dx, cy + ry * dy))
+                }
+            }
+        }
+    }
+    // Patas.
+    oval(pal.dark, 50f - rx * 0.50f, 89f, 8.4f * grow, 4.6f)
+    oval(pal.dark, 50f + rx * 0.50f, 89f, 8.4f * grow, 4.6f)
 
-        // Cuerpo, vientre y dibujo de la piel.
-        oval(volume(pal, 50f, cy, rx), 50f, cy, rx, ry)
-        if (!silhouette) oval(pal.light.copy(alpha = 0.85f), 50f, cy + ry * 0.22f, rx * 0.58f, ry * 0.62f)
-        if (!silhouette && pattern == 3) {
-            for (k in -3..3) {
-                val px = 50f + k * rx * 0.28f
-                drawPath(
-                    Path().apply { moveTo(px - 3.2f, cy - ry * 0.80f); lineTo(px + 1f, cy - ry - 8f * grow); lineTo(px + 4.2f, cy - ry * 0.78f); close() },
-                    pal.dark,
+    // Orejas / cuernos (detrás de la cabeza).
+    val es = when (st) { 0 -> 0.65f; 1 -> 0.95f; else -> 1.2f }
+    if (ears != 0) {
+        for (side in listOf(-1f, 1f)) {
+            val ex = 50f + side * hr * 0.72f
+            val ey = hy - hr * 0.62f
+            when (ears) {
+                1 -> drawPath(
+                    Path().apply {
+                        moveTo(50f + side * hr * 0.30f, hy - hr * 0.85f)
+                        lineTo(50f + side * hr * 0.80f, hy - hr * 1.38f * es)
+                        lineTo(50f + side * hr * 1.0f, hy - hr * 0.30f)
+                        close()
+                    },
+                    pal.base,
+                )
+                2 -> {
+                    drawCircle(pal.base, hr * 0.31f * es + 1f, Offset(ex, ey))
+                    if (!silhouette) drawCircle(pal.light, hr * 0.17f * es + 0.5f, Offset(ex, ey))
+                }
+                3 -> rotate(side * 16f, Offset(ex, ey + 4f)) {
+                    oval(pal.base, ex, ey - 8f * es, 5.2f, 15f * es)
+                    if (!silhouette) oval(pal.light, ex, ey - 8f * es, 2.4f, 10f * es)
+                }
+                else -> drawPath(
+                    Path().apply {
+                        moveTo(50f + side * hr * 0.28f, hy - hr * 0.80f)
+                        quadraticTo(50f + side * hr * 1.05f, hy - hr * 1.0f * es, 50f + side * hr * 0.78f, hy - hr * 1.62f * es)
+                        quadraticTo(50f + side * hr * 0.62f, hy - hr * 1.0f, 50f + side * hr * 0.58f, hy - hr * 0.62f)
+                        close()
+                    },
+                    pal.accent,
                 )
             }
         }
-        if (!silhouette && pattern >= 3) {
-            val clip = Path().apply { addOval(Rect(50f - rx, cy - ry, 50f + rx, cy + ry)) }
-            clipPath(clip) {
-                if (pattern == 4) {
-                    for (row in 0..2) for (col in -2..2) {
-                        val px = 50f + col * rx * 0.36f + (if (row % 2 == 0) 0f else rx * 0.18f)
-                        val py = cy - ry * 0.55f + row * ry * 0.5f
-                        drawArc(pal.dark.copy(alpha = 0.55f), 190f, 160f, false, Offset(px - 5f, py - 4f), Size(10f, 9f), style = Stroke(1.6f, cap = StrokeCap.Round))
-                    }
-                }
-            }
-        }
-        if (!silhouette && pattern in 1..2) {
-            val clip = Path().apply { addOval(Rect(50f - rx, cy - ry, 50f + rx, cy + ry)) }
-            clipPath(clip) {
-                if (pattern == 1) {
-                    for (k in 0..2) {
-                        val x = 50f - rx * 0.62f + k * rx * 0.62f
-                        drawLine(pal.dark.copy(alpha = 0.34f), Offset(x, cy - ry), Offset(x + 5f, cy + ry * 0.15f), strokeWidth = 4.5f, cap = StrokeCap.Round)
-                    }
-                } else {
-                    listOf(-0.55f to -0.25f, 0.5f to -0.35f, 0.7f to 0.15f, -0.7f to 0.2f).forEach { (dx, dy) ->
-                        drawCircle(pal.dark.copy(alpha = 0.30f), 3.8f, Offset(50f + rx * dx, cy + ry * dy))
-                    }
-                }
-            }
-        }
-        // Patas.
-        oval(pal.dark, 50f - rx * 0.50f, 89f, 8.4f * grow, 4.6f)
-        oval(pal.dark, 50f + rx * 0.50f, 89f, 8.4f * grow, 4.6f)
+    }
 
-        // Orejas / cuernos (detrás de la cabeza).
-        val es = when (st) { 0 -> 0.65f; 1 -> 0.95f; else -> 1.2f }
-        if (ears != 0) {
-            for (side in listOf(-1f, 1f)) {
-                val ex = 50f + side * hr * 0.72f
-                val ey = hy - hr * 0.62f
-                when (ears) {
-                    1 -> drawPath(
-                        Path().apply {
-                            moveTo(50f + side * hr * 0.30f, hy - hr * 0.85f)
-                            lineTo(50f + side * hr * 0.80f, hy - hr * 1.38f * es)
-                            lineTo(50f + side * hr * 1.0f, hy - hr * 0.30f)
-                            close()
-                        },
-                        pal.base,
-                    )
-                    2 -> {
-                        drawCircle(pal.base, hr * 0.31f * es + 1f, Offset(ex, ey))
-                        if (!silhouette) drawCircle(pal.light, hr * 0.17f * es + 0.5f, Offset(ex, ey))
-                    }
-                    3 -> rotate(side * 16f, Offset(ex, ey + 4f)) {
-                        oval(pal.base, ex, ey - 8f * es, 5.2f, 15f * es)
-                        if (!silhouette) oval(pal.light, ex, ey - 8f * es, 2.4f, 10f * es)
-                    }
-                    else -> drawPath(
-                        Path().apply {
-                            moveTo(50f + side * hr * 0.28f, hy - hr * 0.80f)
-                            quadraticTo(50f + side * hr * 1.05f, hy - hr * 1.0f * es, 50f + side * hr * 0.78f, hy - hr * 1.62f * es)
-                            quadraticTo(50f + side * hr * 0.62f, hy - hr * 1.0f, 50f + side * hr * 0.58f, hy - hr * 0.62f)
-                            close()
-                        },
-                        pal.accent,
-                    )
-                }
+    // Cabeza.
+    oval(volume(pal, 50f, hy, hr), 50f, hy, hr, hr * 0.94f)
+
+    // Cara.
+    if (!silhouette) {
+        val eyeR = hr * (if (st == 0) 0.20f else 0.17f)
+        val glowing = species.element == Element.SHADOW || species.element == Element.ELECTRIC
+        for (side in listOf(-1f, 1f)) {
+            val ex = 50f + side * hr * 0.40f
+            val ey = hy + hr * 0.06f
+            oval(Color.White, ex, ey, eyeR, eyeR * 1.15f)
+            drawCircle(if (glowing) pal.dark else Ink, eyeR * 0.68f, Offset(ex + side * -0.4f, ey + 0.4f))
+            drawCircle(Color.White, eyeR * 0.26f, Offset(ex - 1.1f, ey - eyeR * 0.45f))
+            drawCircle(Color(0xFFFF8A80).copy(alpha = 0.42f), hr * 0.13f, Offset(50f + side * hr * 0.66f, hy + hr * 0.46f))
+            if (st == 2) {
+                drawLine(Ink, Offset(ex - side * eyeR * 1.1f, ey - eyeR * 1.7f), Offset(ex + side * eyeR * 1.1f, ey - eyeR * 1.15f), strokeWidth = 1.9f, cap = StrokeCap.Round)
             }
         }
-
-        // Cabeza.
-        oval(volume(pal, 50f, hy, hr), 50f, hy, hr, hr * 0.94f)
-
-        // Cara.
-        if (!silhouette) {
-            val eyeR = hr * (if (st == 0) 0.20f else 0.17f)
-            val glowing = species.element == Element.SHADOW || species.element == Element.ELECTRIC
-            for (side in listOf(-1f, 1f)) {
-                val ex = 50f + side * hr * 0.40f
-                val ey = hy + hr * 0.06f
-                oval(Color.White, ex, ey, eyeR, eyeR * 1.15f)
-                drawCircle(if (glowing) pal.dark else Ink, eyeR * 0.68f, Offset(ex + side * -0.4f, ey + 0.4f))
-                drawCircle(Color.White, eyeR * 0.26f, Offset(ex - 1.1f, ey - eyeR * 0.45f))
-                drawCircle(Color(0xFFFF8A80).copy(alpha = 0.42f), hr * 0.13f, Offset(50f + side * hr * 0.66f, hy + hr * 0.46f))
-                if (st == 2) {
-                    drawLine(Ink, Offset(ex - side * eyeR * 1.1f, ey - eyeR * 1.7f), Offset(ex + side * eyeR * 1.1f, ey - eyeR * 1.15f), strokeWidth = 1.9f, cap = StrokeCap.Round)
-                }
-            }
-            drawArc(
-                Ink, 25f, 130f, false,
-                Offset(50f - hr * 0.14f, hy + hr * 0.26f), Size(hr * 0.28f, hr * 0.18f),
-                style = Stroke(width = 1.7f, cap = StrokeCap.Round),
-            )
-        }
-        ornament(species.element, 50f, hy - hr * 0.98f, st, pal, silhouette)
+        drawArc(
+            Ink, 25f, 130f, false,
+            Offset(50f - hr * 0.14f, hy + hr * 0.26f), Size(hr * 0.28f, hr * 0.18f),
+            style = Stroke(width = 1.7f, cap = StrokeCap.Round),
+        )
+    }
+    ornament(species.element, 50f, hy - hr * 0.98f, st, pal, silhouette)
 }
 
 /** Adorno del elemento (llama, rayo, hojas, destello…) sobre un punto [ox],[oy], con el tamaño de la etapa. */
