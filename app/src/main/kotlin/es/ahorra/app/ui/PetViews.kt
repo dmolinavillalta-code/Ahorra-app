@@ -176,7 +176,7 @@ fun RarityChip(rarity: Rarity, modifier: Modifier = Modifier) {
 
 private val EggIvory = Color(0xFFFFFCF4)
 private val EggGold = Color(0xFFD9B66B)
-private val EggGoldDeep = Color(0xFFB8883A)
+private val EggGoldDeep = Color(0xFF168568)
 
 private fun eggPath(w: Float, h: Float): Path = Path().apply {
     // Silueta de huevo: más ancha abajo que arriba.
@@ -256,15 +256,15 @@ private fun DrawScope.drawEggBody(w: Float, h: Float, crack: Float) {
         val k = crack.coerceIn(0f, 1f)
         clipPath(path) {
             // Luz que se cuela: halo suave y núcleo fino casi blanco.
-            drawPath(line, Color(0xFFF0DFB6).copy(alpha = 0.50f * k), style = Stroke(width = hair * 6f, cap = StrokeCap.Round, join = StrokeJoin.Round))
-            drawPath(line, Color(0xFFE3C98A).copy(alpha = 0.95f), style = Stroke(width = hair * 2.6f, cap = StrokeCap.Round, join = StrokeJoin.Round))
+            drawPath(line, Color(0xFFBFE6D6).copy(alpha = 0.50f * k), style = Stroke(width = hair * 6f, cap = StrokeCap.Round, join = StrokeJoin.Round))
+            drawPath(line, Color(0xFF6FD1B0).copy(alpha = 0.95f), style = Stroke(width = hair * 2.6f, cap = StrokeCap.Round, join = StrokeJoin.Round))
             drawPath(line, Color(0xFFFFFBEF), style = Stroke(width = hair * 1.1f, cap = StrokeCap.Round, join = StrokeJoin.Round))
             if (k > 0.6f) {
                 val branch = Path().apply {
                     moveTo(w * 0.40f, h * 0.57f); lineTo(w * 0.34f, h * 0.70f); lineTo(w * 0.42f, h * 0.80f)
                     moveTo(w * 0.68f, h * 0.56f); lineTo(w * 0.74f, h * 0.66f); lineTo(w * 0.66f, h * 0.76f)
                 }
-                drawPath(branch, Color(0xFFE3C98A).copy(alpha = 0.8f), style = Stroke(width = hair * 2.2f, cap = StrokeCap.Round, join = StrokeJoin.Round))
+                drawPath(branch, Color(0xFF6FD1B0).copy(alpha = 0.8f), style = Stroke(width = hair * 2.2f, cap = StrokeCap.Round, join = StrokeJoin.Round))
                 drawPath(branch, Color(0xFFFFFBEF), style = Stroke(width = hair * 0.9f, cap = StrokeCap.Round, join = StrokeJoin.Round))
             }
         }
@@ -299,7 +299,7 @@ fun EggView(intensity: Float, modifier: Modifier = Modifier, width: Dp = 150.dp)
         // Halo champán que crece con la intensidad y late.
         val auraR = eggW * (0.75f + 0.55f * intensity + 0.04f * pulse)
         drawCircle(
-            Brush.radialGradient(listOf(Color(0xFFF0DFB6).copy(alpha = 0.18f + 0.50f * intensity), Color.Transparent), Offset(cx, cy), auraR),
+            Brush.radialGradient(listOf(Color(0xFFBFE6D6).copy(alpha = 0.18f + 0.50f * intensity), Color.Transparent), Offset(cx, cy), auraR),
             radius = auraR,
             center = Offset(cx, cy),
         )
@@ -311,7 +311,7 @@ fun EggView(intensity: Float, modifier: Modifier = Modifier, width: Dp = 150.dp)
                 val ry = eggH * 0.52f
                 val p = Offset(cx + cos(a) * rx, cy + sin(a) * ry)
                 drawCircle(Color(0xFFFFFBEF).copy(alpha = 0.9f * intensity), radius = (1.2f + (i % 2) * 0.6f) * density, center = p)
-                drawCircle(Color(0xFFE3C98A).copy(alpha = 0.22f * intensity), radius = 4.5f * density, center = p)
+                drawCircle(Color(0xFF6FD1B0).copy(alpha = 0.22f * intensity), radius = 4.5f * density, center = p)
             }
         }
         // Sombra de contacto.
@@ -355,7 +355,7 @@ fun HatchBurst(species: Species, onShown: () -> Unit, modifier: Modifier = Modif
                 for (i in 0 until 2) {
                     val k = (o - i * 0.12f).coerceIn(0f, 1f)
                     drawCircle(
-                        Color(0xFFF0DFB6).copy(alpha = 0.7f * (1f - k)),
+                        Color(0xFFBFE6D6).copy(alpha = 0.7f * (1f - k)),
                         radius = size.minDimension * (0.12f + 0.52f * k),
                         center = c,
                         style = Stroke(width = 1.4f * density),

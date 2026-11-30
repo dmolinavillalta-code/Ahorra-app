@@ -73,8 +73,6 @@
     <string name="delete_contribution_title">¿Eliminar esta aportación?</string>
     <string name="delete_contribution_body">Se quitarán %1$s de tu progreso.</string>
     <string name="edit_plan_hint">El plan se recalculará desde hoy sobre lo que aún te falta. Lo que ya has ahorrado no cambia.</string>
-    <string name="celebration_title">¡Lo has conseguido!</string>
-    <string name="celebration_body">Has completado «%1$s». Enhorabuena por tu constancia.</string>
 
     <!-- Ajustes -->
     <string name="settings_title">Ajustes</string>
@@ -201,7 +199,7 @@
     <string name="onboarding_next">Siguiente</string>
     <string name="onboarding_start">Empezar</string>
     <string name="onboarding_protect">Proteger con PIN o huella</string>
-    <string name="onboarding_welcome">Te damos la bienvenida a</string>
+    <string name="onboarding_welcome">Te damos la bienvenida a GOMV Financial</string>
     <string name="onboarding_tagline">Pequeños pasos, grandes metas. Ahorra a tu ritmo, sin presión y con todo bajo tu control.</string>
     <string name="onboarding_how_title">Así funciona</string>
     <string name="onboarding_f1_title">Elige una meta</string>
@@ -300,7 +298,7 @@
     <string name="rarity_how_legendary">Formas finales de las familias más difíciles: exigen un ahorro total muy grande.</string>
     <string name="tab_pets">Mascotas</string>
     <string name="tab_friends">Amigos</string>
-    <string name="splash_tagline">Ahorro con criterio</string>
+    <string name="splash_tagline">Financial</string>
     <string name="contribution_hint">Elige un importe o escríbelo con el teclado</string>
     <string name="contribution_preview">Tu objetivo pasaría del %1$d %% al %2$d %%</string>
     <string name="contribution_quick_plan">Cuota · %1$s</string>
@@ -357,4 +355,9 @@
     <string name="pets_stage_start">%1$s · al asignarla</string>
     <string name="pets_art_note">Ilustraciones provisionales: las definitivas llegarán en una próxima versión.</string>
     <string name="pets_sort">Orden</string>
+    <string name="final_kicker">Evolución final</string>
+    <string name="final_goal_progress">Objetivo en marcha</string>
+    <string name="final_goal_done">Objetivo completado</string>
+    <string name="final_saved">Ahorrado: %1$s</string>
+    <string name="final_continue">Continuar</string>
 </resources>

@@ -225,7 +225,7 @@ fun GomvWordmark(
         color = color,
         modifier = modifier,
         style = TextStyle(
-            fontFamily = androidx.compose.ui.text.font.FontFamily.Serif,
+            fontFamily = androidx.compose.ui.text.font.FontFamily.SansSerif,
             fontWeight = FontWeight.Medium,
             fontSize = size,
             letterSpacing = size * 0.22f,
@@ -298,8 +298,8 @@ private class Particle(
 )
 
 private val ConfettiColors = listOf(
-    Color(0xFFF0DFB6), Color(0xFFFFFFFF), Color(0xFFC79F52),
-    Color(0xFFFFF4DA), Color(0xFFE3C98A), Color(0xFFB8883A),
+    Color(0xFFBFE6D6), Color(0xFFFFFFFF), Color(0xFF3FB08B),
+    Color(0xFFEAF8F2), Color(0xFF6FD1B0), Color(0xFF168568),
 )
 private const val CONFETTI_SECONDS = 3.2f
 

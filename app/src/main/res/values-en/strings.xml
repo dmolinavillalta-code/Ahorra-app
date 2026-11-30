@@ -68,8 +68,6 @@
     <string name="delete_contribution_title">Delete this contribution?</string>
     <string name="delete_contribution_body">%1$s will be removed from your progress.</string>
     <string name="edit_plan_hint">The plan will be recalculated from today over what you still need. What you have already saved does not change.</string>
-    <string name="celebration_title">You did it!</string>
-    <string name="celebration_body">You completed “%1$s”. Well done for staying consistent.</string>
 
     <string name="settings_title">Settings</string>
     <string name="settings_reminders">Reminders</string>
@@ -192,7 +190,7 @@
     <string name="onboarding_next">Next</string>
     <string name="onboarding_start">Get started</string>
     <string name="onboarding_protect">Protect with PIN or fingerprint</string>
-    <string name="onboarding_welcome">Welcome to</string>
+    <string name="onboarding_welcome">Welcome to GOMV Financial</string>
     <string name="onboarding_tagline">Small steps, big goals. Save at your own pace, without pressure and fully in control.</string>
     <string name="onboarding_how_title">How it works</string>
     <string name="onboarding_f1_title">Pick a goal</string>
@@ -291,7 +289,7 @@
     <string name="rarity_how_legendary">Final forms of the hardest families: they need very large total savings.</string>
     <string name="tab_pets">Pets</string>
     <string name="tab_friends">Friends</string>
-    <string name="splash_tagline">Considered saving</string>
+    <string name="splash_tagline">Financial</string>
     <string name="contribution_hint">Pick an amount or type it with the keypad</string>
     <string name="contribution_preview">Your goal would go from %1$d %% to %2$d %%</string>
     <string name="contribution_quick_plan">Instalment · %1$s</string>
@@ -348,4 +346,9 @@
     <string name="pets_stage_start">%1$s · when assigned</string>
     <string name="pets_art_note">Provisional artwork: the final illustrations will arrive in a future version.</string>
     <string name="pets_sort">Sort</string>
+    <string name="final_kicker">Final evolution</string>
+    <string name="final_goal_progress">Goal in progress</string>
+    <string name="final_goal_done">Goal completed</string>
+    <string name="final_saved">Saved: %1$s</string>
+    <string name="final_continue">Continue</string>
 </resources>

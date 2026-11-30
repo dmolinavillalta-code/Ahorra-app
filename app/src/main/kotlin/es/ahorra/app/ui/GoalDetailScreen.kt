@@ -395,10 +395,27 @@ fun GoalDetailScreen(data: AppState, vm: AhorraViewModel, goalId: String, onBack
         )
     }
     val evolved = evolvedTo
-    if (evolved != null) {
+    if (showCelebration) {
+        FinalCeremony(
+            species = pet,
+            petName = goal.petName,
+            goalName = goal.name,
+            savedText = money(saved, goal.currencyCode),
+            completed = true,
+        ) {
+            showCelebration = false
+            evolvedTo = null
+        }
+    } else if (evolved != null && evolved.second >= 2) {
+        FinalCeremony(
+            species = evolved.first,
+            petName = goal.petName,
+            goalName = goal.name,
+            savedText = money(saved, goal.currencyCode),
+            completed = false,
+        ) { evolvedTo = null }
+    } else if (evolved != null) {
         EvolutionDialog(evolved.first, evolved.second, goal.petName) { evolvedTo = null }
-    } else if (showCelebration) {
-        CelebrationDialog(goal.name) { showCelebration = false }
     } else if (unlockedSpecies.isNotEmpty()) {
         SpeciesUnlockedDialog(unlockedSpecies) { unlockedSpecies = emptyList() }
     } else if (newAchievements.isNotEmpty()) {
@@ -473,29 +490,6 @@ private fun EditPlanDialog(
             }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
-    )
-}
-
-/** Celebración sin presión: una animación breve y un mensaje de logro. */
-@Composable
-private fun CelebrationDialog(goalName: String, onDismiss: () -> Unit) {
-    var visible by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) { visible = true }
-    val scale by animateFloatAsState(
-        targetValue = if (visible) 1f else 0.3f,
-        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessLow),
-        label = "celebration",
-    )
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.celebration_title)) },
-        text = {
-            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                AppIcon(Glyph.Sparkle, size = 64.dp, tint = LocalBrand.current.gradientEnd, modifier = Modifier.scale(scale))
-                Text(stringResource(R.string.celebration_body, goalName), textAlign = TextAlign.Center)
-            }
-        },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_ok)) } },
     )
 }
 

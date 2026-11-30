@@ -42,7 +42,7 @@ private fun paletteOf(species: Species): Palette {
         Element.FIRE -> listOf(0xFFE77B45, 0xFFF2B35E, 0xFFC95D3A, 0xFFE8935A)
         Element.ELECTRIC -> listOf(0xFF5B8FD6, 0xFF7CC9D6, 0xFFE7C95B, 0xFF6B7FD0)
         Element.LIGHT -> listOf(0xFFE8DDAA, 0xFFB7A8D9, 0xFFF0E6C8, 0xFFC9BFE6)
-        else -> return legacyPalette(species.element)
+        else -> listOf(0xFF8C8F7A) // el catálogo v1 solo usa cuatro afinidades
     }
     val accent = when (species.element) {
         Element.EARTH -> 0xFF8DBB5E
@@ -58,18 +58,6 @@ private fun paletteOf(species: Species): Palette {
         dark = lerp(base, Color(0xFF2B1A10), 0.38f),
         accent = Color(accent),
     )
-}
-
-private fun legacyPalette(element: Element): Palette = when (element) {
-    Element.FIRE -> Palette(Color(0xFFF2784B), Color(0xFFFFB690), Color(0xFFC24A22), Color(0xFFFFD166))
-    Element.WATER -> Palette(Color(0xFF4DA8E8), Color(0xFFA4D8FA), Color(0xFF2A71B8), Color(0xFFC9F2FF))
-    Element.PLANT -> Palette(Color(0xFF6CC070), Color(0xFFBDEBA6), Color(0xFF3C8D4A), Color(0xFFF6E27A))
-    Element.EARTH -> Palette(Color(0xFFB98A5E), Color(0xFFE5C49C), Color(0xFF84603B), Color(0xFFEBD27A))
-    Element.AIR -> Palette(Color(0xFFA8B8F0), Color(0xFFDDE4FF), Color(0xFF6F7FC4), Color(0xFFFFFFFF))
-    Element.ELECTRIC -> Palette(Color(0xFFF5C84B), Color(0xFFFFEBA8), Color(0xFFC9962A), Color(0xFFFFF7CF))
-    Element.ICE -> Palette(Color(0xFF9BDDF2), Color(0xFFE8F9FF), Color(0xFF5FB0D0), Color(0xFFFFFFFF))
-    Element.LIGHT -> Palette(Color(0xFFFFE08A), Color(0xFFFFF7DA), Color(0xFFE0B040), Color(0xFFFFFFFF))
-    Element.SHADOW -> Palette(Color(0xFF7A63B8), Color(0xFFB9A9E4), Color(0xFF4A3A82), Color(0xFFE98BFF))
 }
 
 private val Ink = Color(0xFF2B1A10)
