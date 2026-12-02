@@ -1,13 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Emblema GOMV: la G y la O como dos anillos entrelazados. Misma geometría que Rings.kt y docs/brand/. -->
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <path
-        android:pathData="M58.12,54.00 A16.5,16.5 0 0 1 55.37,63.13 M52.40,66.50 A16.5,16.5 0 1 1 49.88,39.71 M50.03,51.76 A16.5,16.5 0 1 1 50.03,56.24 M43.61,54.00 L59.45,54.00"
-        android:strokeColor="#FF6FD1B0"
-        android:strokeWidth="2.64"
-        android:strokeLineCap="butt" />
+<!-- Logotipo oficial GOMV (misma geometría que Rings.kt y docs/brand/). Generado por tools/gen_logo.py -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M26.63,54.00 A10.43,10.43 0 1 1 47.50,54.00 A10.43,10.43 0 1 1 26.63,54.00 M60.54,54.00 A10.43,10.43 0 1 1 81.41,54.00 A10.43,10.43 0 1 1 60.54,54.00" android:strokeColor="#FFF4F6F2" android:strokeWidth="1.23" android:strokeLineCap="butt" />
+    <path android:pathData="M35.66,54.00 L47.50,54.00" android:strokeColor="#FFF4F6F2" android:strokeWidth="1.23" android:strokeLineCap="round" />
+    <path android:pathData="M54.00,63.78 L44.05,44.36 L54.00,50.15 L63.95,44.36 Z" android:strokeColor="#FFF4F6F2" android:strokeWidth="1.23" android:strokeLineJoin="miter" android:strokeMiterLimit="10" />
 </vector>

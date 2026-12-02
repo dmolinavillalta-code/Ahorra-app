@@ -233,8 +233,7 @@ fun BrandedSplash() {
             Spacer(Modifier.height(0.dp))
             GomvLogo(
                 width = 300.dp,
-                color = Champagne,
-                brush = Brush.linearGradient(listOf(Champagne, Brass), Offset.Zero, Offset(900f, 300f)),
+                color = Color(0xFFF4F6F2),
                 modifier = Modifier.graphicsLayer {
                     val sc = 1f + 0.012f * breathe
                     scaleX = sc

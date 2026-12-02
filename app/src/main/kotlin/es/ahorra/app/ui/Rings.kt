@@ -10,100 +10,96 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.Dp
-import kotlin.math.acos
-import kotlin.math.sin
-import kotlin.math.sqrt
 
 /**
- * Logotipo de GOMV. La G y la O son dos anillos entrelazados: la barra de la G pasa por encima de la O y la O pasa por
- * encima del arco inferior de la G, como dos eslabones. La M y la V se trazan con el mismo grosor de línea.
+ * Logotipo oficial de GOMV: una G de línea fina (círculo con barra), el emblema central de la M y la V (un chevrón
+ * con la muesca de la M arriba y la punta de la V abajo) y una O. Todo con el mismo grosor de línea, sin relleno.
  *
- * Geometría en unidades de radio (R = 1), idéntica a la del icono vectorial y a los SVG de docs/brand/.
+ * Geometría medida sobre el archivo oficial (lienzo de 1024 × 1024) y ajustada por comparación de píxeles; es la misma
+ * que usan el icono vectorial y los SVG de docs/brand/. No se deforma: solo se escala.
  */
-private const val STROKE = 0.16f      // grosor de línea
-private const val SPACING = 1.5f      // distancia entre los centros de la G y la O
-private const val WORD_RIGHT = 6.7f   // borde derecho de la V (centro de la línea)
+private const val SW = 15.5f
+private const val R = 131.5f
+private const val CY = 512f
+private const val GX = 298f
+private const val OX = 725.5f
+private const val BAR_X = 280.25f
+private const val CX = 511.5f
+private const val PEAK_L = 386f
+private const val PEAK_R = 637f
+private const val PEAK_Y = 390.5f
+private const val VALLEY_Y = 463.5f
+private const val TIP_Y = 635.25f
 
-private val gapAlpha = acos((1f - (SPACING / 2f) * (SPACING / 2f)) - (SPACING / 2f) * (SPACING / 2f))
-private val crossingDeg = Math.toDegrees(acos((SPACING / 2f).toDouble())).toFloat()
-private val halfGapG = Math.toDegrees(((STROKE / sin(gapAlpha) + 0.7f * STROKE) / 2f).toDouble()).toFloat()
-private val halfGapBar = Math.toDegrees(((STROKE + 0.7f * STROKE) / 2f).toDouble()).toFloat()
+// Caja que ocupa el logotipo (borde exterior de los trazos).
+private const val MIN_X = GX - R - SW / 2f
+private const val MAX_X = OX + R + SW / 2f
+private const val MIN_Y = CY - R - SW / 2f
+private const val MAX_Y = CY + R + SW / 2f
 
-/** Proporción ancho/alto del logotipo completo o solo del emblema (G y O). */
-internal fun logoAspect(wordmark: Boolean): Float {
-    val right = if (wordmark) WORD_RIGHT else SPACING + 1f
-    return (right + 1f + STROKE) / (2f + STROKE)
-}
+/** Proporción ancho/alto del logotipo. [wordmark] se conserva por compatibilidad: el logotipo oficial es uno solo. */
+@Suppress("UNUSED_PARAMETER")
+internal fun logoAspect(wordmark: Boolean): Float = (MAX_X - MIN_X) / (MAX_Y - MIN_Y)
 
-/** Dibuja el logotipo centrado en el área. [progress] (0..1) lo va trazando letra a letra. */
+/** Dibuja el logotipo centrado en el área. [progress] (0..1) lo va apareciendo por partes: G, centro y O. */
+@Suppress("UNUSED_PARAMETER")
 @Composable
 internal fun GomvMarkCanvas(modifier: Modifier, brush: Brush, wordmark: Boolean, progress: Float) {
     Canvas(modifier) {
-        val minX = -1f - STROKE / 2f
-        val right = if (wordmark) WORD_RIGHT else SPACING + 1f
-        val extW = right + 1f + STROKE
-        val extH = 2f + STROKE
+        val extW = MAX_X - MIN_X
+        val extH = MAX_Y - MIN_Y
         val k = minOf(size.width / extW, size.height / extH)
-        val ox = (size.width - extW * k) / 2f - minX * k
-        val oy = size.height / 2f
+        val ox = (size.width - extW * k) / 2f - MIN_X * k
+        val oy = (size.height - extH * k) / 2f - MIN_Y * k
         fun x(u: Float) = ox + u * k
         fun y(u: Float) = oy + u * k
-        val butt = Stroke(width = STROKE * k, cap = StrokeCap.Butt)
-        val round = Stroke(width = STROKE * k, cap = StrokeCap.Round, join = StrokeJoin.Round)
-        fun alphaOf(index: Int) = (progress * 1.8f - index * 0.25f).coerceIn(0f, 1f)
+        fun alphaOf(index: Int) = (progress * 1.8f - index * 0.3f).coerceIn(0f, 1f)
 
-        // G: dos tramos de arco (el hueco deja pasar la O por encima) y la barra, que pasa por encima de la O.
+        val line = Stroke(width = SW * k, cap = StrokeCap.Round, join = StrokeJoin.Round)
+        val miter = Stroke(width = SW * k, cap = StrokeCap.Butt, join = StrokeJoin.Miter, miter = 10f)
+
+        // G: círculo y barra.
         val aG = alphaOf(0)
         if (aG > 0f) {
-            val topLeft = Offset(x(-1f), y(-1f))
-            val box = Size(2f * k, 2f * k)
-            drawArc(brush, 0f, crossingDeg - halfGapG, false, topLeft, box, alpha = aG, style = butt)
-            drawArc(brush, crossingDeg + halfGapG, 300f - crossingDeg - halfGapG, false, topLeft, box, alpha = aG, style = butt)
-            drawLine(brush, Offset(x(0.12f), y(0f)), Offset(x(1f + STROKE / 2f), y(0f)), strokeWidth = STROKE * k, alpha = aG)
+            drawCircle(brush, radius = R * k, center = Offset(x(GX), y(CY)), alpha = aG, style = line)
+            val bar = Path().apply {
+                moveTo(x(BAR_X), y(CY))
+                lineTo(x(GX + R), y(CY))
+            }
+            drawPath(bar, brush, alpha = aG, style = line)
         }
-        // O: circunferencia con un hueco donde pasa la barra de la G.
-        val aO = alphaOf(1)
+        // Centro: chevrón cerrado (muesca de la M y punta de la V).
+        val aC = alphaOf(1)
+        if (aC > 0f) {
+            val kite = Path().apply {
+                moveTo(x(CX), y(TIP_Y))
+                lineTo(x(PEAK_L), y(PEAK_Y))
+                lineTo(x(CX), y(VALLEY_Y))
+                lineTo(x(PEAK_R), y(PEAK_Y))
+                close()
+            }
+            drawPath(kite, brush, alpha = aC, style = miter)
+        }
+        // O.
+        val aO = alphaOf(2)
         if (aO > 0f) {
-            drawArc(
-                brush, 180f + halfGapBar, 360f - 2f * halfGapBar, false,
-                Offset(x(SPACING - 1f), y(-1f)), Size(2f * k, 2f * k), alpha = aO, style = butt,
-            )
-        }
-        if (wordmark) {
-            val aM = alphaOf(2)
-            if (aM > 0f) {
-                val m = Path().apply {
-                    moveTo(x(2.95f), y(1f)); lineTo(x(2.95f), y(-1f)); lineTo(x(3.75f), y(0.2f))
-                    lineTo(x(4.55f), y(-1f)); lineTo(x(4.55f), y(1f))
-                }
-                drawPath(m, brush, alpha = aM, style = round)
-            }
-            val aV = alphaOf(3)
-            if (aV > 0f) {
-                val v = Path().apply { moveTo(x(5.1f), y(-1f)); lineTo(x(5.9f), y(1f)); lineTo(x(WORD_RIGHT), y(-1f)) }
-                drawPath(v, brush, alpha = aV, style = round)
-            }
+            drawCircle(brush, radius = R * k, center = Offset(x(OX), y(CY)), alpha = aO, style = line)
         }
     }
 }
 
-/**
- * Logotipo horizontal "GOMV" o, con [letters] = false, solo el emblema de los dos anillos (G y O).
- * [animate] lo traza al aparecer.
- */
+/** Logotipo de GOMV con la animación de entrada. [letters] se ignora: solo existe la versión completa. */
 @Composable
 fun GomvLogo(
     width: Dp,
-    color: Color,
+    color: androidx.compose.ui.graphics.Color,
     modifier: Modifier = Modifier,
     brush: Brush? = null,
     letters: Boolean = true,
