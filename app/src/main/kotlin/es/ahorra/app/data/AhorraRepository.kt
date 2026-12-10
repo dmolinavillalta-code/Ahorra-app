@@ -3,6 +3,7 @@ package es.ahorra.app.data
 import es.ahorra.core.AppState
 import es.ahorra.core.Ledger
 import es.ahorra.core.LedgerResult
+import es.ahorra.core.Migrations
 import es.ahorra.core.Reason
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -36,10 +37,30 @@ class AhorraRepository(
             val loaded = withContext(Dispatchers.IO) { store.load() }
             _state.value = when (loaded) {
                 is LoadResult.Empty -> RepoState.Ready(AppState())
-                is LoadResult.Data -> RepoState.Ready(loaded.state)
+                is LoadResult.Data -> upgradeIfNeeded(loaded.state)
                 is LoadResult.Unreadable -> RepoState.Unreadable
             }
         }
+    }
+
+    /**
+     * Si el archivo es de un formato anterior: copia previa del archivo, migración pura y guardado atómico.
+     * Si la migración no es posible (versión desconocida) se trata como no legible y NO se sobrescribe nada.
+     * Si solo falla la copia o el guardado, la app sigue con los datos migrados en memoria (el archivo original
+     * queda intacto y se reintenta al abrir de nuevo).
+     */
+    private suspend fun upgradeIfNeeded(state: AppState): RepoState {
+        if (!Migrations.needsUpgrade(state)) return RepoState.Ready(state)
+        val upgraded = Migrations.upgrade(state, LocalDate.now()) ?: return RepoState.Unreadable
+        try {
+            withContext(Dispatchers.IO) {
+                store.backup("pre-v${state.version}")
+                store.save(upgraded)
+            }
+        } catch (e: Exception) {
+            // Sin consecuencias: el archivo original sigue intacto.
+        }
+        return RepoState.Ready(upgraded)
     }
 
     suspend fun mutate(block: (AppState) -> LedgerResult): LedgerResult = mutex.withLock {

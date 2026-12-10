@@ -1,7 +1,13 @@
 package es.ahorra.app.data
 
 import es.ahorra.core.Accent
+import es.ahorra.core.AchievementRecord
 import es.ahorra.core.ActiveChallenge
+import es.ahorra.core.GoalCategory
+import es.ahorra.core.GoalPriority
+import es.ahorra.core.MilestoneRecord
+import es.ahorra.core.Purchase
+import es.ahorra.core.RewardState
 import es.ahorra.core.GoalIcons
 import es.ahorra.core.AppState
 import es.ahorra.core.Contribution
@@ -36,6 +42,13 @@ data class GoalDto(
     val petName: String = "",
     val petSpecies: String = "",
     val petStage: Int = 0,
+    // Formato v2 (todos con valor por defecto: los archivos v1 siguen leyéndose igual).
+    val category: String = "OTHER",
+    val priority: String = "NORMAL",
+    val description: String = "",
+    val notes: String = "",
+    val archived: Boolean = false,
+    val milestonesBps: List<Int> = emptyList(),
 )
 
 @Serializable
@@ -77,6 +90,24 @@ data class FriendDto(
 data class ChallengeDto(val challengeId: String, val month: String)
 
 @Serializable
+data class AchievementRecordDto(val id: String, val date: String)
+
+@Serializable
+data class MilestoneRecordDto(val goalId: String, val bps: Int, val date: String)
+
+@Serializable
+data class PurchaseDto(val transactionId: String, val itemId: String, val cost: Int, val date: String)
+
+@Serializable
+data class RewardsDto(
+    val pointsEarned: Long = 0,
+    val achievements: List<AchievementRecordDto> = emptyList(),
+    val milestones: List<MilestoneRecordDto> = emptyList(),
+    val purchases: List<PurchaseDto> = emptyList(),
+    val equipped: List<String> = emptyList(),
+)
+
+@Serializable
 data class StateDto(
     val version: Int = AppState.CURRENT_VERSION,
     val goals: List<GoalDto> = emptyList(),
@@ -85,6 +116,7 @@ data class StateDto(
     val challenges: List<ChallengeDto> = emptyList(),
     val collection: List<String> = emptyList(),
     val friends: List<FriendDto> = emptyList(),
+    val rewards: RewardsDto = RewardsDto(),
 )
 
 object StorageFormat {
@@ -116,6 +148,8 @@ internal fun AppState.toDto() = StateDto(
             startDate = it.startDate.toString(), months = it.months, paymentDay = it.paymentDay,
             planBaseSavedMinor = it.planBaseSavedMinor, status = it.status.name,
             pausedSince = it.pausedSince?.toString(), pausedMonths = it.pausedMonths, icon = it.icon, petName = it.petName, petSpecies = it.petSpecies, petStage = it.petStage,
+            category = it.category.name, priority = it.priority.name, description = it.description, notes = it.notes,
+            archived = it.archived, milestonesBps = it.milestonesBps,
         )
     },
     contributions = contributions.map {
@@ -131,6 +165,23 @@ internal fun AppState.toDto() = StateDto(
     challenges = challenges.map { ChallengeDto(it.challengeId, it.month) },
     collection = collection,
     friends = friends.map { it.toDto() },
+    rewards = rewards.toDto(),
+)
+
+internal fun RewardState.toDto() = RewardsDto(
+    pointsEarned = pointsEarned,
+    achievements = achievements.map { AchievementRecordDto(it.id, it.date.toString()) },
+    milestones = milestones.map { MilestoneRecordDto(it.goalId, it.bps, it.date.toString()) },
+    purchases = purchases.map { PurchaseDto(it.transactionId, it.itemId, it.cost, it.date.toString()) },
+    equipped = equipped,
+)
+
+internal fun RewardsDto.toDomain() = RewardState(
+    pointsEarned = pointsEarned,
+    achievements = achievements.map { AchievementRecord(it.id, LocalDate.parse(it.date)) },
+    milestones = milestones.map { MilestoneRecord(it.goalId, it.bps, LocalDate.parse(it.date)) },
+    purchases = purchases.map { Purchase(it.transactionId, it.itemId, it.cost, LocalDate.parse(it.date)) },
+    equipped = equipped,
 )
 
 internal fun FriendCard.toDto() = FriendDto(
@@ -151,6 +202,8 @@ internal fun StateDto.toDomain() = AppState(
             startDate = LocalDate.parse(it.startDate), months = it.months, paymentDay = it.paymentDay,
             planBaseSavedMinor = it.planBaseSavedMinor, status = GoalStatus.valueOf(it.status),
             pausedSince = it.pausedSince?.let(LocalDate::parse), pausedMonths = it.pausedMonths, icon = it.icon, petName = it.petName, petSpecies = it.petSpecies, petStage = it.petStage,
+            category = GoalCategory.fromName(it.category), priority = GoalPriority.fromName(it.priority),
+            description = it.description, notes = it.notes, archived = it.archived, milestonesBps = it.milestonesBps,
         )
     },
     contributions = contributions.map {
@@ -166,4 +219,5 @@ internal fun StateDto.toDomain() = AppState(
     challenges = challenges.map { ActiveChallenge(it.challengeId, it.month) },
     collection = collection,
     friends = friends.map { it.toDomain() },
+    rewards = rewards.toDomain(),
 )

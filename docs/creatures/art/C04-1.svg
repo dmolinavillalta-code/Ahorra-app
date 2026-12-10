@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Zumbí, cría de colibrí de pulso"><title>C04-1 Zumbí (Cría)</title><desc>Boceto vectorial v0, diseño original GOMV. No es arte final.</desc><defs><radialGradient id="chest" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#FFF3B8"/><stop offset="1" stop-color="#E7C95B"/></radialGradient><linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7CC9D6"/><stop offset="1" stop-color="#5B8FD6"/></linearGradient></defs><ellipse cx="128" cy="228" rx="52" ry="8" fill="#101925" opacity=".25"/>
+<ellipse cx="62" cy="150" rx="22" ry="12" fill="#7CC9D6" transform="rotate(-25 62 150)"/>
+<ellipse cx="194" cy="150" rx="22" ry="12" fill="#7CC9D6" transform="rotate(25 194 150)"/>
+<circle cx="128" cy="148" r="66" fill="url(#body)"/>
+<ellipse cx="128" cy="170" rx="36" ry="32" fill="url(#chest)"/>
+<path d="M118 172 l6-10 l6 14 l6-10" fill="none" stroke="#B8872B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="102" cy="128" r="17" fill="#fff"/><circle cx="154" cy="128" r="17" fill="#fff"/>
+<circle cx="105" cy="131" r="9" fill="#101925"/><circle cx="151" cy="131" r="9" fill="#101925"/>
+<circle cx="108" cy="127" r="3" fill="#fff"/><circle cx="154" cy="127" r="3" fill="#fff"/>
+<path d="M120 146 L128 168 L136 146 Z" fill="#E7C95B" stroke="#B8872B" stroke-width="2" stroke-linejoin="round" transform="translate(0 -8) scale(1 .7) translate(0 62)"/>
+<path d="M112 88 q16-20 32 0" fill="none" stroke="#E7C95B" stroke-width="6" stroke-linecap="round"/>
+<ellipse cx="110" cy="216" rx="10" ry="6" fill="#E7C95B"/><ellipse cx="146" cy="216" rx="10" ry="6" fill="#E7C95B"/>
+</svg>

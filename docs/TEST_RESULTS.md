@@ -36,3 +36,8 @@ argumentos de formato coherentes, XML bien formado, el manifiesto no declara `IN
 | `StorageFormat`, `EncryptedStateStore`, `AhorraRepository`, `ReminderWorker` | Sin pruebas escritas todavía (dependen de kotlinx.serialization/coroutines/Android) | Pendiente (ver `LAUNCH_CHECKLIST.md`) |
 | Pruebas manuales en dispositivos, accesibilidad, rendimiento | Requieren dispositivos | Pendiente |
 | Pruebas de penetración | Requieren la app compilada y un especialista | Pendiente |
+
+## Ejecutado (fase GOMV v2): 121 pruebas del núcleo, 0 fallos
+Incluye 29 nuevas en `GomvV2Test` (migración v1→v2, hitos, logros, recompensas idempotentes, análisis, centro de progreso, importación). Comando: `./tools/run_jvm_tests.sh` (mini-ejecutor, no JUnit).
+`python3 tools/check_resources.py` → OK (ES/EN coherentes con `strings_v2.xml`).
+**NO ejecutado:** compilación `:app`, plugin kotlinx-serialization, lint, pruebas de interfaz/instrumentadas, pruebas manuales. Hay que lanzar GitHub Actions (`ci.yml`) y revisar el log.

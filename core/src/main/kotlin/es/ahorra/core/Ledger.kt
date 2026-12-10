@@ -7,6 +7,7 @@ enum class Reason {
     INVALID_NAME, INVALID_TARGET, INVALID_MONTHS, INVALID_DAY, INVALID_CURRENCY,
     INVALID_AMOUNT, INVALID_DATE, INVALID_SETTINGS, UNKNOWN_GOAL, GOAL_COMPLETED,
     LIMIT_REACHED, NOT_READY, STORAGE_ERROR, INVALID_ICON, INVALID_CHALLENGE, INVALID_PET_NAME, INVALID_FRIEND,
+    UNKNOWN_ITEM, ALREADY_OWNED, NOT_OWNED, INSUFFICIENT_POINTS, INVALID_MILESTONES, INVALID_DETAILS,
 }
 
 sealed interface LedgerResult {
@@ -24,13 +25,15 @@ object Ledger {
     fun savedMinor(state: AppState, goalId: String): Long =
         state.contributions.asSequence().filter { it.goalId == goalId }.sumOf { it.amountMinor }
 
-    fun createGoal(state: AppState, goal: Goal): LedgerResult {
+    fun createGoal(state: AppState, goal: Goal, today: LocalDate = LocalDate.now()): LedgerResult {
         if (state.goals.any { it.id == goal.id }) return LedgerResult.Ok(state, changed = false)
         if (state.goals.size >= Limits.MAX_GOALS) return LedgerResult.Rejected(Reason.LIMIT_REACHED)
         validateGoalFields(goal.name, goal.targetMinor, goal.currencyCode, goal.months, goal.paymentDay)
             ?.let { return LedgerResult.Rejected(it) }
         if (!GoalIcons.isValid(goal.icon)) return LedgerResult.Rejected(Reason.INVALID_ICON)
         if (!validPetName(goal.petName)) return LedgerResult.Rejected(Reason.INVALID_PET_NAME)
+        if (!validDetails(goal.description, goal.notes)) return LedgerResult.Rejected(Reason.INVALID_DETAILS)
+        if (!Milestones.isValid(goal.milestonesBps)) return LedgerResult.Rejected(Reason.INVALID_MILESTONES)
         val clean = goal.copy(
             name = goal.name.trim(),
             petName = goal.petName.trim(),
@@ -40,8 +43,12 @@ object Ledger {
             status = GoalStatus.ACTIVE,
             pausedSince = null,
             pausedMonths = emptyList(),
+            description = goal.description.trim(),
+            notes = goal.notes.trim(),
+            archived = false,
+            milestonesBps = goal.milestonesBps.sorted(),
         )
-        return LedgerResult.Ok(Pets.discover(state.copy(goals = state.goals + clean)))
+        return LedgerResult.Ok(Rewards.sync(Pets.discover(state.copy(goals = state.goals + clean)), today))
     }
 
     fun addContribution(state: AppState, contribution: Contribution, today: LocalDate): LedgerResult {
@@ -58,13 +65,16 @@ object Ledger {
         }
         if (state.contributions.size >= Limits.MAX_CONTRIBUTIONS) return LedgerResult.Rejected(Reason.LIMIT_REACHED)
         val stored = contribution.copy(note = contribution.note.trim().take(Limits.MAX_NOTE))
-        return LedgerResult.Ok(Pets.discover(refreshStatus(state.copy(contributions = state.contributions + stored), goal.id)))
+        val next = Pets.discover(refreshStatus(state.copy(contributions = state.contributions + stored), goal.id))
+        return LedgerResult.Ok(Rewards.sync(next, today))
     }
 
-    fun removeContribution(state: AppState, contributionId: String): LedgerResult {
+    fun removeContribution(state: AppState, contributionId: String, today: LocalDate = LocalDate.now()): LedgerResult {
         val existing = state.contributions.firstOrNull { it.id == contributionId }
             ?: return LedgerResult.Ok(state, changed = false)
-        val next = state.copy(contributions = state.contributions.filterNot { it.id == contributionId })
+        // Se registran antes los hitos, logros y puntos ya ganados: borrar una aportación nunca los quita.
+        val synced = Rewards.sync(state, today)
+        val next = synced.copy(contributions = synced.contributions.filterNot { it.id == contributionId })
         return LedgerResult.Ok(refreshStatus(next, existing.goalId))
     }
 
@@ -133,15 +143,53 @@ object Ledger {
         return LedgerResult.Ok(replaceGoal(state, resumed))
     }
 
-    fun deleteGoal(state: AppState, goalId: String): LedgerResult {
+    fun deleteGoal(state: AppState, goalId: String, today: LocalDate = LocalDate.now()): LedgerResult {
         if (state.goals.none { it.id == goalId }) return LedgerResult.Ok(state, changed = false)
+        // Lo ganado (puntos, logros, hitos) se registra antes de borrar: eliminar un objetivo no quita recompensas.
+        val synced = Rewards.sync(state, today)
         return LedgerResult.Ok(
-            state.copy(
-                goals = state.goals.filterNot { it.id == goalId },
-                contributions = state.contributions.filterNot { it.goalId == goalId },
+            synced.copy(
+                goals = synced.goals.filterNot { it.id == goalId },
+                contributions = synced.contributions.filterNot { it.goalId == goalId },
             ),
         )
     }
+
+    /**
+     * Cambia los datos descriptivos de un objetivo (v2). NO toca importe, fechas, plan ni aportaciones:
+     * el historial queda exactamente igual.
+     */
+    fun updateDetails(
+        state: AppState,
+        goalId: String,
+        category: GoalCategory,
+        priority: GoalPriority,
+        description: String,
+        notes: String,
+        milestonesBps: List<Int>,
+        today: LocalDate = LocalDate.now(),
+    ): LedgerResult {
+        val goal = state.goals.firstOrNull { it.id == goalId } ?: return LedgerResult.Rejected(Reason.UNKNOWN_GOAL)
+        if (!validDetails(description, notes)) return LedgerResult.Rejected(Reason.INVALID_DETAILS)
+        if (!Milestones.isValid(milestonesBps)) return LedgerResult.Rejected(Reason.INVALID_MILESTONES)
+        val updated = goal.copy(
+            category = category, priority = priority, description = description.trim(), notes = notes.trim(),
+            milestonesBps = milestonesBps.sorted(),
+        )
+        if (updated == goal) return LedgerResult.Ok(state, changed = false)
+        return LedgerResult.Ok(Rewards.sync(replaceGoal(state, updated), today))
+    }
+
+    /** Archiva o desarchiva un objetivo: solo cambia la visibilidad. Aportaciones, criatura e historial se conservan. */
+    fun setArchived(state: AppState, goalId: String, archived: Boolean, today: LocalDate = LocalDate.now()): LedgerResult {
+        val goal = state.goals.firstOrNull { it.id == goalId } ?: return LedgerResult.Rejected(Reason.UNKNOWN_GOAL)
+        if (goal.archived == archived) return LedgerResult.Ok(state, changed = false)
+        return LedgerResult.Ok(Rewards.sync(replaceGoal(state, goal.copy(archived = archived)), today))
+    }
+
+    private fun validDetails(description: String, notes: String): Boolean =
+        description.trim().length <= Limits.MAX_DESCRIPTION && notes.trim().length <= Limits.MAX_GOAL_NOTES &&
+            description.none { it.isISOControl() && it != '\n' } && notes.none { it.isISOControl() && it != '\n' }
 
     fun renamePet(state: AppState, goalId: String, petName: String): LedgerResult {
         val goal = state.goals.firstOrNull { it.id == goalId } ?: return LedgerResult.Rejected(Reason.UNKNOWN_GOAL)
@@ -202,8 +250,9 @@ object Ledger {
      * Valida un estado importado desde un archivo (que puede venir de otra app, estar corrupto o manipulado).
      * Devuelve null si algo no cuadra; nunca "arregla" datos en silencio.
      */
-    fun sanitizeImport(candidate: AppState, today: LocalDate): AppState? {
-        if (candidate.version != AppState.CURRENT_VERSION) return null
+    fun sanitizeImport(rawCandidate: AppState, today: LocalDate): AppState? {
+        // Copias de formato anterior se actualizan con migraciones versionadas; versiones futuras o inválidas se rechazan.
+        val candidate = Migrations.upgrade(rawCandidate, today, sync = false) ?: return null
         if (candidate.goals.size > Limits.MAX_GOALS || candidate.contributions.size > Limits.MAX_CONTRIBUTIONS) return null
         if (candidate.goals.map { it.id }.toSet().size != candidate.goals.size) return null
         if (candidate.contributions.map { it.id }.toSet().size != candidate.contributions.size) return null
@@ -213,6 +262,7 @@ object Ledger {
             if (g.planBaseSavedMinor < 0 || g.planBaseSavedMinor > Limits.MAX_TARGET_MINOR) return null
             if (!GoalIcons.isValid(g.icon)) return null
             if (!validPetName(g.petName)) return null
+            if (!validDetails(g.description, g.notes) || !Milestones.isValid(g.milestonesBps)) return null
         }
         val goalIds = candidate.goals.map { it.id }.toSet()
         for (c in candidate.contributions) {
@@ -230,6 +280,7 @@ object Ledger {
             if (runCatching { YearMonth.parse(ch.month) }.isFailure) return null
         }
         if (candidate.settings.profileId.length > Limits.MAX_PROFILE_ID) return null
+        if (!Rewards.validate(candidate.rewards, today)) return null
         // Copias de versiones anteriores traen las 45 especies antiguas: pasan a la familia equivalente y la colección se recalcula.
         if (candidate.collection.size > Pets.allForms.size + 64) return null
         if (candidate.friends.size > Limits.MAX_FRIENDS) return null
@@ -245,7 +296,8 @@ object Ledger {
                 )
             },
         )
-        return Pets.discover(migrated.copy(friends = friends).let { c -> c.goals.fold(c) { acc, g -> refreshStatus(acc, g.id) } })
+        val discovered = Pets.discover(migrated.copy(friends = friends).let { c -> c.goals.fold(c) { acc, g -> refreshStatus(acc, g.id) } })
+        return Rewards.sync(discovered, today)
     }
 
     private fun validateGoalFields(name: String, targetMinor: Long, currency: String, months: Int, day: Int): Reason? =

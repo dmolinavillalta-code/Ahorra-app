@@ -6,6 +6,24 @@ enum class GoalStatus { ACTIVE, PAUSED, COMPLETED }
 
 enum class ContributionKind { REGULAR, EXTRA }
 
+/** Categoría de un objetivo (v2). Solo organiza y filtra: no cambia ningún cálculo. */
+enum class GoalCategory {
+    TECH, TRAVEL, STUDIES, HOUSING, EMERGENCY, TRANSPORT, HEALTH, LEISURE, FAMILY, PERSONAL, OTHER;
+
+    companion object {
+        /** Lectura tolerante: un valor desconocido (p. ej. de una versión futura) nunca invalida el archivo. */
+        fun fromName(name: String): GoalCategory = entries.firstOrNull { it.name == name } ?: OTHER
+    }
+}
+
+enum class GoalPriority {
+    LOW, NORMAL, HIGH;
+
+    companion object {
+        fun fromName(name: String): GoalPriority = entries.firstOrNull { it.name == name } ?: NORMAL
+    }
+}
+
 /** Colores de acento. Los desbloqueables son solo cosméticos y se obtienen por constancia (nivel). */
 enum class Accent(val unlockLevel: Int) {
     TEAL(1), INDIGO(2), AMBER(3), ROSE(4), EMERALD(5), VIOLET(6);
@@ -38,6 +56,10 @@ object Limits {
     const val MAX_CHALLENGES = 240
     const val MAX_PET_NAME = 20
     const val MAX_FRIENDS = 50
+    const val MAX_DESCRIPTION = 200
+    const val MAX_GOAL_NOTES = 500
+    const val MAX_MILESTONES = 12
+    const val MAX_PURCHASES = 500
     const val MAX_PROFILE_ID = 40
     val MIN_DATE: LocalDate = LocalDate.of(2000, 1, 1)
 }
@@ -66,6 +88,18 @@ data class Goal(
     val petSpecies: String = "",
     /** Etapa evolutiva ya conseguida (0 cría, 1 vigía, 2 guardián). Solo sube: es permanente. */
     val petStage: Int = 0,
+    // ---- Campos de la versión 2 del formato (todos opcionales: los objetivos antiguos usan los valores por defecto) ----
+    val category: GoalCategory = GoalCategory.OTHER,
+    val priority: GoalPriority = GoalPriority.NORMAL,
+    val description: String = "",
+    val notes: String = "",
+    /** Archivado: se oculta de las listas activas, pero se conserva todo (aportaciones, criatura, historial). */
+    val archived: Boolean = false,
+    /**
+     * Hitos de progreso en centésimas de porcentaje (500 = 5 %). Vacío = hitos estándar ([Milestones.DEFAULT]).
+     * El 100 % siempre cuenta como hito, esté o no en la lista.
+     */
+    val milestonesBps: List<Int> = emptyList(),
 )
 
 /** Solo existen aportaciones CONFIRMADAS por la persona: lo pendiente o simulado nunca se guarda como ahorro. */
@@ -89,6 +123,27 @@ data class Settings(
     val profileId: String = "",
 )
 
+/** Un logro desbloqueado (se conserva aunque cambien los datos que lo originaron). */
+data class AchievementRecord(val id: String, val date: LocalDate)
+
+/** Un hito de progreso alcanzado en un objetivo. */
+data class MilestoneRecord(val goalId: String, val bps: Int, val date: LocalDate)
+
+/** Un canje de la tienda. [transactionId] garantiza que reintentos o dobles toques no duplican el canje. */
+data class Purchase(val transactionId: String, val itemId: String, val cost: Int, val date: LocalDate)
+
+/**
+ * Estado de recompensas (v2). Los puntos son VIRTUALES: no son dinero, no se retiran y no se convierten.
+ * [pointsEarned] es una marca de agua que solo sube: borrar un objetivo o una aportación nunca quita lo ya ganado.
+ */
+data class RewardState(
+    val pointsEarned: Long = 0,
+    val achievements: List<AchievementRecord> = emptyList(),
+    val milestones: List<MilestoneRecord> = emptyList(),
+    val purchases: List<Purchase> = emptyList(),
+    val equipped: List<String> = emptyList(),
+)
+
 /** Reto personal voluntario aceptado para un mes concreto (formato yyyy-MM). */
 data class ActiveChallenge(val challengeId: String, val month: String)
 
@@ -102,8 +157,10 @@ data class AppState(
     val collection: List<String> = emptyList(),
     /** Tarjetas de amigos importadas a mano: no hay servidor ni cuentas. */
     val friends: List<FriendCard> = emptyList(),
+    val rewards: RewardState = RewardState(),
 ) {
     companion object {
-        const val CURRENT_VERSION = 1
+        /** 1 = formato de la APK debug-10. 2 = categorías, hitos y recompensas (migración aditiva: ver [Migrations]). */
+        const val CURRENT_VERSION = 2
     }
 }

@@ -1,6 +1,5 @@
 package es.ahorra.app.ui.theme
 
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
@@ -20,16 +19,43 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
+/**
+ * GOMV Financial — paleta "Dark Premium" (fase 2 del rediseño). Tokens con nombre propio:
+ * Obsidian #080D14 · Midnight #101925 · Slate #192536 · Emerald #35C99A · Mint #8CE8C4 · White #F4F7FA · Steel #91A0B1 · Danger #F07178.
+ * El esmeralda se reserva para progreso y acciones positivas.
+ */
+val Obsidian = Color(0xFF080D14)
+val Midnight = Color(0xFF101925)
+val Slate = Color(0xFF192536)
+val Emerald = Color(0xFF35C99A)
+val Mint = Color(0xFF8CE8C4)
+val SoftWhite = Color(0xFFF4F7FA)
+val Steel = Color(0xFF91A0B1)
+val Danger = Color(0xFFF07178)
+
+/** Espaciado: múltiplos de 4 dp. */
+object Space {
+    val xs = 4.dp
+    val sm = 8.dp
+    val md = 12.dp
+    val lg = 16.dp
+    val xl = 24.dp
+    val xxl = 32.dp
+}
+
+/** Números tabulares para indicadores financieros (las cifras no "bailan" al cambiar). */
+val TabularNumbers = TextStyle(fontFeatureSettings = "tnum")
+
 /** Tinta cálida: texto y trazos sobre las superficies con degradado champán (contraste alto). */
-val OnBrand = Color(0xFF0B1A16)
+val OnBrand = Color(0xFF080D14)
 
 /** Tinta profunda de las superficies oscuras (tarjeta principal, pantalla de carga, eclosión). */
-val Ink = Color(0xFF101C19)
-val InkRaised = Color(0xFF1A2A26)
+val Ink = Color(0xFF101925)
+val InkRaised = Color(0xFF192536)
 
 /** Champán claro y latón: los dos extremos del degradado de marca. */
-val Champagne = Color(0xFFBFE6D6)
-val Brass = Color(0xFF3FB08B)
+val Champagne = Color(0xFF8CE8C4)
+val Brass = Color(0xFF35C99A)
 
 /** Degradado de marca para superficies destacadas y pantallas de bienvenida. [accentText] sirve para texto de énfasis sobre el fondo normal. */
 @Immutable
@@ -68,28 +94,31 @@ private fun lightScheme(): ColorScheme = lightColorScheme(
 )
 
 private fun darkScheme(): ColorScheme = darkColorScheme(
-    primary = PrimaryDark,
-    onPrimary = OnBrand,
-    primaryContainer = Color(0xFF14463A),
-    onPrimaryContainer = Color(0xFFCDEEE1),
-    secondary = Color(0xFFAAB5B0),
-    onSecondary = OnBrand,
-    secondaryContainer = Color(0xFF22302C),
-    onSecondaryContainer = Color(0xFFDDE8E2),
-    tertiary = Color(0xFF6FD1B0),
-    background = Color(0xFF0C1614),
-    onBackground = Color(0xFFE6ECE8),
-    surface = Color(0xFF0C1614),
-    onSurface = Color(0xFFE6ECE8),
-    surfaceVariant = Color(0xFF22302C),
-    onSurfaceVariant = Color(0xFFAAB5B0),
-    outline = Color(0xFF6B7873),
-    outlineVariant = Color(0xFF2A3A35),
-    surfaceContainerLowest = Color(0xFF111C19),
-    surfaceContainerLow = Color(0xFF15211E),
-    surfaceContainer = Color(0xFF192622),
-    surfaceContainerHigh = Color(0xFF1F2D29),
-    surfaceContainerHighest = Color(0xFF263631),
+    primary = Emerald,
+    onPrimary = Obsidian,
+    primaryContainer = Color(0xFF123C34),
+    onPrimaryContainer = Mint,
+    secondary = Steel,
+    onSecondary = Obsidian,
+    secondaryContainer = Slate,
+    onSecondaryContainer = SoftWhite,
+    tertiary = Mint,
+    onTertiary = Obsidian,
+    error = Danger,
+    onError = Obsidian,
+    background = Obsidian,
+    onBackground = SoftWhite,
+    surface = Obsidian,
+    onSurface = SoftWhite,
+    surfaceVariant = Slate,
+    onSurfaceVariant = Steel,
+    outline = Color(0xFF5E6E80),
+    outlineVariant = Color(0xFF243246),
+    surfaceContainerLowest = Midnight,
+    surfaceContainerLow = Color(0xFF141F2E),
+    surfaceContainer = Color(0xFF172233),
+    surfaceContainerHigh = Slate,
+    surfaceContainerHighest = Color(0xFF223147),
 )
 
 /**
@@ -124,10 +153,11 @@ private val AhorraShapes = Shapes(
 /** Tema claro/oscuro del sistema: marfil o tinta con acentos champán y latón. */
 @Composable
 fun AhorraTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
+    // GOMV Financial es "Dark Premium": el oscuro es el aspecto por defecto. El claro se conserva para una opción futura de apariencia.
+    darkTheme: Boolean = true,
     content: @Composable () -> Unit,
 ) {
-    val brand = AhorraBrand(Champagne, Brass, if (darkTheme) Color(0xFF6FD1B0) else Color(0xFF0F6B53))
+    val brand = AhorraBrand(Champagne, Brass, if (darkTheme) Mint else Color(0xFF0F6B53))
     CompositionLocalProvider(LocalBrand provides brand) {
         MaterialTheme(
             colorScheme = if (darkTheme) darkScheme() else lightScheme(),

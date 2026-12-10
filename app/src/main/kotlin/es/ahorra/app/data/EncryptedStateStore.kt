@@ -38,8 +38,26 @@ class EncryptedStateStore(private val file: File, private val cipher: PayloadCip
         Files.move(tmp.toPath(), file.toPath(), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
     }
 
+    /**
+     * Copia el archivo cifrado actual junto a él (`ahorra.dat.<etiqueta>`) ANTES de migrarlo. Nunca sobrescribe una
+     * copia anterior: si el nombre existe, añade un sufijo numérico. Devuelve false si no hay archivo que copiar.
+     */
+    fun backup(tag: String): Boolean {
+        if (!file.exists()) return false
+        var target = File(file.parentFile, file.name + "." + tag)
+        var n = 1
+        while (target.exists()) {
+            target = File(file.parentFile, file.name + "." + tag + "." + n)
+            n++
+        }
+        file.copyTo(target)
+        return true
+    }
+
     fun delete() {
         file.delete()
         tmp.delete()
+        // Copias previas a una migración (p. ej. ahorra.dat.pre-v1): también forman parte de los datos del usuario.
+        file.parentFile?.listFiles { f -> f.name.startsWith(file.name + ".pre-") }?.forEach { it.delete() }
     }
 }

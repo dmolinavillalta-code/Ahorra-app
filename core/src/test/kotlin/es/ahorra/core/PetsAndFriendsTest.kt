@@ -14,7 +14,7 @@ class PetsAndFriendsTest {
     private fun contribution(id: String, amount: Long, date: LocalDate, goalId: String = "g1") =
         Contribution(id, goalId, amount, date)
 
-    private fun withGoal(): AppState = Ledger.createGoal(AppState(), goal()).okState()
+    private fun withGoal(): AppState = Ledger.createGoal(AppState(), goal(), today).okState()
 
     private fun add(s: AppState, id: String, amount: Long, date: LocalDate): AppState =
         Ledger.addContribution(s, contribution(id, amount, date), today).okState()

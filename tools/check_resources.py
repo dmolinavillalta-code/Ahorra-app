@@ -13,8 +13,9 @@ def strings(path):
         out[el.get("name")] = "".join(el.itertext())
     return out
 
-es = strings(res / "values/strings.xml")
-en = strings(res / "values-en/strings.xml")
+es, en = {}, {}
+for f in sorted((res / "values").glob("strings*.xml")): es.update(strings(f))
+for f in sorted((res / "values-en").glob("strings*.xml")): en.update(strings(f))
 
 for name in sorted(set(es) ^ set(en)):
     errors.append(f"string '{name}' solo existe en un idioma")

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Aleteón, guardián de colibrí de pulso"><title>C04-3 Aleteón (Guardián)</title><desc>Boceto vectorial v0, diseño original GOMV. No es arte final.</desc><defs><radialGradient id="chest" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#FFF3B8"/><stop offset="1" stop-color="#E7C95B"/></radialGradient><linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7CC9D6"/><stop offset="1" stop-color="#5B8FD6"/></linearGradient></defs><ellipse cx="128" cy="244" rx="40" ry="6" fill="#101925" opacity=".25"/>
+<g fill="#7CC9D6"><path d="M96 112 C60 40 20 46 8 86 C34 80 56 94 80 122 Z"/><path d="M92 126 C54 96 22 112 14 140 C40 130 60 140 84 152 Z" fill="#5B8FD6"/><path d="M90 146 C60 140 36 156 32 178 C54 168 70 172 88 170 Z" fill="#7CC9D6" opacity=".8"/></g>
+<g fill="#7CC9D6"><path d="M160 112 C196 40 236 46 248 86 C222 80 200 94 176 122 Z"/><path d="M164 126 C202 96 234 112 242 140 C216 130 196 140 172 152 Z" fill="#5B8FD6"/><path d="M166 146 C196 140 220 156 224 178 C202 168 186 172 168 170 Z" fill="#7CC9D6" opacity=".8"/></g>
+<path d="M10 92 C30 96 52 110 78 134 M246 92 C226 96 204 110 178 134" fill="none" stroke="#E7C95B" stroke-width="3" stroke-linecap="round"/>
+<path d="M114 196 L104 244 L128 220 L152 244 L142 196 Z" fill="#5B8FD6"/>
+<path d="M120 200 L128 252 L136 200 Z" fill="#7CC9D6"/>
+<ellipse cx="128" cy="150" rx="34" ry="62" fill="url(#body)"/>
+<circle cx="128" cy="164" r="22" fill="url(#chest)"/>
+<circle cx="128" cy="164" r="12" fill="none" stroke="#B8872B" stroke-width="3"/><circle cx="128" cy="164" r="3" fill="#B8872B"/>
+<circle cx="128" cy="78" r="30" fill="url(#body)"/>
+<circle cx="116" cy="76" r="8" fill="#fff"/><circle cx="140" cy="76" r="8" fill="#fff"/>
+<circle cx="117" cy="78" r="4.5" fill="#101925"/><circle cx="139" cy="78" r="4.5" fill="#101925"/>
+<circle cx="119" cy="76" r="1.6" fill="#fff"/><circle cx="141" cy="76" r="1.6" fill="#fff"/>
+<path d="M125 84 L128 126 L131 84 Z" fill="#E7C95B" stroke="#B8872B" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M104 54 C100 30 112 18 120 14 C118 28 122 40 128 52 C134 40 138 28 136 14 C144 18 156 30 152 54" fill="#E7C95B"/>
+</svg>

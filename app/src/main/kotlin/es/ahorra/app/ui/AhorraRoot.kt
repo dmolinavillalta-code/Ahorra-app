@@ -184,10 +184,10 @@ private fun MainTabs(
     val tabs = remember {
         listOf(
             TabSpec(Glyph.Home, R.string.tab_today),
-            TabSpec(Glyph.Paw, R.string.tab_pets),
-            TabSpec(Glyph.People, R.string.tab_friends),
-            TabSpec(Glyph.Trophy, R.string.tab_achievements),
-            TabSpec(Glyph.Sliders, R.string.tab_settings),
+            TabSpec(Glyph.Target, R.string.tab_goals),
+            TabSpec(Glyph.Bolt, R.string.tab_insights),
+            TabSpec(Glyph.Paw, R.string.tab_collection),
+            TabSpec(Glyph.User, R.string.tab_profile),
         )
     }
     androidx.compose.material3.Scaffold(
@@ -208,10 +208,10 @@ private fun MainTabs(
             ) { current ->
                 when (current) {
                     0 -> HomeScreen(data, onOpenGoal, onNewGoal)
-                    1 -> PetsScreen(data, vm)
-                    2 -> FriendsScreen(data, vm)
-                    3 -> AchievementsScreen(data, vm)
-                    else -> SettingsScreen(data, vm, onPinMode, onWiped = { tab = 0 })
+                    1 -> GoalsScreen(data, vm, onOpenGoal, onNewGoal)
+                    2 -> InsightsScreen(data)
+                    3 -> PetsScreen(data, vm)
+                    else -> ProfileScreen(data, vm, onPinMode, onWiped = { tab = 0 })
                 }
             }
         }

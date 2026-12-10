@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Pulsario, vigía de colibrí de pulso"><title>C04-2 Pulsario (Vigía)</title><desc>Boceto vectorial v0, diseño original GOMV. No es arte final.</desc><defs><radialGradient id="chest" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#FFF3B8"/><stop offset="1" stop-color="#E7C95B"/></radialGradient><linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7CC9D6"/><stop offset="1" stop-color="#5B8FD6"/></linearGradient></defs><ellipse cx="128" cy="236" rx="46" ry="7" fill="#101925" opacity=".25"/>
+<path d="M92 120 C40 70 26 96 18 118 C44 112 66 124 92 142 Z" fill="#7CC9D6"/>
+<path d="M164 120 C216 70 230 96 238 118 C212 112 190 124 164 142 Z" fill="#7CC9D6"/>
+<path d="M20 126 C46 122 70 134 94 150" fill="none" stroke="#E7C95B" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+<path d="M236 126 C210 122 186 134 162 150" fill="none" stroke="#E7C95B" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+<path d="M112 196 L100 240 L128 214 L156 240 L144 196 Z" fill="#5B8FD6"/>
+<ellipse cx="128" cy="160" rx="44" ry="58" fill="url(#body)"/>
+<ellipse cx="128" cy="176" rx="26" ry="34" fill="url(#chest)"/>
+<path d="M112 178 l8-12 l8 16 l8-12 l6 8" fill="none" stroke="#B8872B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="128" cy="94" r="36" fill="url(#body)"/>
+<circle cx="114" cy="90" r="11" fill="#fff"/><circle cx="142" cy="90" r="11" fill="#fff"/>
+<circle cx="116" cy="92" r="6" fill="#101925"/><circle cx="140" cy="92" r="6" fill="#101925"/>
+<circle cx="118" cy="89" r="2" fill="#fff"/><circle cx="142" cy="89" r="2" fill="#fff"/>
+<path d="M124 100 L128 134 L132 100 Z" fill="#E7C95B" stroke="#B8872B" stroke-width="2" stroke-linejoin="round"/>
+<path d="M108 62 L114 44 L124 58 L128 38 L134 58 L146 44 L148 62" fill="#E7C95B"/>
+</svg>
