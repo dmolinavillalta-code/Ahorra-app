@@ -37,7 +37,6 @@ import es.ahorra.core.Trend
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.format.TextStyle
-import java.util.Locale
 
 /**
  * Pestaña "Análisis". Todo sale de lo que la persona registró: no hay estimaciones presentadas como hechos y cada
@@ -78,7 +77,7 @@ fun InsightsScreen(data: AppState) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                         monthly.forEach {
                             Text(
-                                it.month.month.getDisplayName(TextStyle.SHORT, Locale.getDefault()),
+                                it.month.month.getDisplayName(TextStyle.SHORT, androidx.compose.ui.text.intl.Locale.current.platformLocale),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
