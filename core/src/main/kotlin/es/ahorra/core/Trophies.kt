@@ -37,5 +37,5 @@ object Trophies {
     fun inCategory(category: TrophyCategory): List<AchievementDef> = AchievementCatalog.all.filter { category(it) == category }
 
     /** Experiencia total: los puntos ganados (marca máxima, nunca baja). Ya no se gastan: la tienda se retiró de la interfaz. */
-    fun xp(state: AppState): Int = state.rewards.pointsEarned
+    fun xp(state: AppState): Int = state.rewards.pointsEarned.coerceIn(0L, Int.MAX_VALUE.toLong()).toInt()
 }

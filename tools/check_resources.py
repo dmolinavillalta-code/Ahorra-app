@@ -58,7 +58,7 @@ for f in list(res.rglob("*.xml")) + [root / "app/src/main/AndroidManifest.xml"]:
 
 for f in (root / "app/src/main").rglob("*.kt"):
     for ref in re.findall(r"R\.drawable\.(\w+)", f.read_text(encoding="utf-8")):
-        if not any(res.glob(f"drawable*/{ref}.xml")): errors.append(f"R.drawable.{ref} inexistente ({f.name})")
+        if not any(p for ext in ("xml", "webp", "png") for p in res.glob(f"drawable*/{ref}.{ext}")): errors.append(f"R.drawable.{ref} inexistente ({f.name})")
 
 print("permisos declarados:", declared)
 print(f"strings es={len(es)} en={len(en)} usados={len(used)} sin_usar={unused}")
