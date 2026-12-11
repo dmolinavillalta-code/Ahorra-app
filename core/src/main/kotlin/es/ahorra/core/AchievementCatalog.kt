@@ -131,6 +131,15 @@ object AchievementCatalog {
             sorted.zipWithNext().any { (x, y) -> x.plusMonths(2).isBefore(y) || x.plusMonths(2) == y }
         },
         a("tidy_up", cat("SECRET"), AchievementRarity.UNCOMMON, secret = true) { c -> c.state.goals.any { it.archived } },
+        // 12. Trofeos insignia de Prestige (siempre alcanzables; ninguno exige un importe ni premia conductas de riesgo)
+        a("first_milestone", cat("FIRST_STEPS"), AchievementRarity.COMMON) { it.maxProgressBps >= 500 },
+        a("discipline", cat("DISCIPLINE"), AchievementRarity.UNCOMMON) { it.contributions.size >= 25 && it.months.size >= 3 },
+        a("achievement", cat("BIG_GOALS"), AchievementRarity.RARE) { it.completedGoals >= 2 },
+        a("growth", cat("PERSONAL_MILESTONES"), AchievementRarity.UNCOMMON) { it.months.size >= 6 },
+        a("consistency", cat("CONSISTENCY"), AchievementRarity.RARE) { it.bestStreak >= 4 && it.contributions.size >= 12 },
+        a("prestige", cat("PERSONAL_MILESTONES"), AchievementRarity.LEGENDARY) {
+            it.level >= 8 && it.completedGoals >= 3 && it.bestStreak >= 12
+        },
     )
 
     private val byId: Map<String, AchievementDef> = all.associateBy { it.id }

@@ -212,6 +212,13 @@ fun SettingsScreen(data: AppState, vm: AhorraViewModel, onPinMode: (PinMode) -> 
         }
 
         // ---- Recordatorios ----
+        SettingsCard(stringResource(R.string.settings_feedback), Glyph.Sparkle) {
+            ToggleRow(stringResource(R.string.settings_sound), Feedback.soundEnabled) { Feedback.setSound(context, it) }
+            ToggleRow(stringResource(R.string.settings_haptics), Feedback.hapticsEnabled) { Feedback.setHaptics(context, it) }
+            ToggleRow(stringResource(R.string.settings_reduced_motion), Feedback.reducedMotion) { Feedback.setReducedMotion(context, it) }
+            Text(stringResource(R.string.settings_feedback_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+
         SettingsCard(stringResource(R.string.settings_reminders), Glyph.Bell) {
             ToggleRow(stringResource(R.string.settings_reminders_toggle), settings.remindersEnabled) { on ->
                 if (on && Build.VERSION.SDK_INT >= 33) {

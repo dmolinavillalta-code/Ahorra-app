@@ -1,6 +1,6 @@
 # Catálogo de logros GOMV (v2)
 
-52 logros en 11 categorías. Generado por `tools/gen_v2_text.py`; las condiciones están en `core/.../AchievementCatalog.kt` y se prueban en `GomvV2Test`.
+58 logros en 11 categorías internas (agrupadas en 8 categorías visibles, ver `Trophies.kt`). Generado por `tools/gen_v2_text.py`; las condiciones están en `core/.../AchievementCatalog.kt` y se prueban en `GomvV2Test`.
 Reglas: ninguna condición exige una cantidad de dinero concreta, ninguna penaliza descansos y ninguna depende de una compra. Los secretos no se muestran hasta desbloquearlos.
 
 ## Primeros pasos
@@ -11,6 +11,7 @@ Reglas: ninguna condición exige una cantidad de dinero concreta, ninguna penali
 | `first_contribution` | Primera aportación | Registraste tu primera aportación. | Común | 10 |
 | `name_your_pet` | Un nombre propio | Pusiste nombre a una compañera. | Común | 10 |
 | `say_your_name` | Encantados | Le dijiste a GOMV cómo llamarte. | Común | 10 |
+| `first_milestone` | Primer hito | Un objetivo alcanzó su primer hito del 5 por ciento. | Común | 10 |
 
 ## Constancia
 
@@ -21,6 +22,7 @@ Reglas: ninguna condición exige una cantidad de dinero concreta, ninguna penali
 | `streak_6` | Medio año constante | Seis meses seguidos de seguimiento. | Raro | 40 |
 | `streak_12` | Un año constante | Doce meses seguidos de seguimiento. | Épico | 80 |
 | `streak_24` | Dos años de constancia | Veinticuatro meses seguidos. Los descansos no restan. | Legendario | 150 |
+| `consistency` | Constancia | Cuatro meses seguidos y al menos 12 aportaciones. | Raro | 40 |
 
 ## Disciplina
 
@@ -30,6 +32,7 @@ Reglas: ninguna condición exige una cantidad de dinero concreta, ninguna penali
 | `contribs_50` | Cincuenta registros | Anotaste 50 aportaciones. | Poco común | 20 |
 | `contribs_100` | Cien registros | Anotaste 100 aportaciones. | Raro | 40 |
 | `days_30` | Treinta días con actividad | Registraste aportaciones en 30 días distintos. | Épico | 80 |
+| `discipline` | Disciplina | 25 aportaciones repartidas en al menos tres meses distintos. | Poco común | 20 |
 
 ## Grandes objetivos
 
@@ -41,6 +44,7 @@ Reglas: ninguna condición exige una cantidad de dinero concreta, ninguna penali
 | `goal_done` | Objetivo cumplido | Completaste un objetivo. | Raro | 40 |
 | `goals_done_3` | Tres objetivos cumplidos | Completaste tres objetivos. | Épico | 80 |
 | `goals_done_5` | Cinco objetivos cumplidos | Completaste cinco objetivos. | Legendario | 150 |
+| `achievement` | Logro | Completaste dos objetivos. | Raro | 40 |
 
 ## Pequeñas victorias
 
@@ -100,6 +104,8 @@ Reglas: ninguna condición exige una cantidad de dinero concreta, ninguna penali
 | `level_8` | Nivel máximo | Llegaste al nivel 8. | Épico | 80 |
 | `rest_is_progress` | Descansar también es avanzar | Pausaste un objetivo. Sin penalización. | Poco común | 20 |
 | `year_together` | Un año juntos | Pasó un año desde tu primera aportación. | Raro | 40 |
+| `growth` | Crecimiento | Seis meses distintos con seguimiento. | Poco común | 20 |
+| `prestige` | Prestigio | Nivel máximo, tres objetivos cumplidos y doce meses seguidos. | Legendario | 150 |
 
 ## Secretos
 

@@ -8,6 +8,8 @@ import es.ahorra.core.AchievementRarity
 import es.ahorra.core.GoalCategory
 import es.ahorra.core.GoalPriority
 import es.ahorra.core.RewardSlot
+import es.ahorra.core.TrophyCategory
+import es.ahorra.core.Metal
 
 @StringRes
 fun AchievementCategory.labelRes(): Int = when (this) {
@@ -40,6 +42,26 @@ fun RewardSlot.labelRes(): Int = when (this) {
     RewardSlot.SCENE -> R.string.slot_scene
     RewardSlot.EFFECT -> R.string.slot_effect
     RewardSlot.ACCESSORY -> R.string.slot_accessory
+}
+
+@StringRes
+fun TrophyCategory.labelRes(): Int = when (this) {
+    TrophyCategory.FIRST_STEPS -> R.string.tcat_first_steps
+    TrophyCategory.CONSISTENCY -> R.string.tcat_consistency
+    TrophyCategory.DISCIPLINE -> R.string.tcat_discipline
+    TrophyCategory.GOALS -> R.string.tcat_goals
+    TrophyCategory.GROWTH -> R.string.tcat_growth
+    TrophyCategory.PLANNING -> R.string.tcat_planning
+    TrophyCategory.SPECIAL_COLLECTIONS -> R.string.tcat_special_collections
+    TrophyCategory.MONTHLY_CHALLENGES -> R.string.tcat_monthly_challenges
+}
+
+@StringRes
+fun Metal.labelRes(): Int = when (this) {
+    Metal.GRAPHITE -> R.string.metal_graphite
+    Metal.SILVER -> R.string.metal_silver
+    Metal.GOLD -> R.string.metal_gold
+    Metal.PLATINUM -> R.string.metal_platinum
 }
 
 @StringRes
@@ -119,6 +141,12 @@ fun achievementTitleRes(id: String): Int = when (id) {
     "new_year" -> R.string.ach2_new_year_title
     "comeback" -> R.string.ach2_comeback_title
     "tidy_up" -> R.string.ach2_tidy_up_title
+    "first_milestone" -> R.string.ach2_first_milestone_title
+    "discipline" -> R.string.ach2_discipline_title
+    "achievement" -> R.string.ach2_achievement_title
+    "growth" -> R.string.ach2_growth_title
+    "consistency" -> R.string.ach2_consistency_title
+    "prestige" -> R.string.ach2_prestige_title
     else -> 0
 }
 
@@ -176,6 +204,75 @@ fun achievementDescRes(id: String): Int = when (id) {
     "new_year" -> R.string.ach2_new_year_desc
     "comeback" -> R.string.ach2_comeback_desc
     "tidy_up" -> R.string.ach2_tidy_up_desc
+    "first_milestone" -> R.string.ach2_first_milestone_desc
+    "discipline" -> R.string.ach2_discipline_desc
+    "achievement" -> R.string.ach2_achievement_desc
+    "growth" -> R.string.ach2_growth_desc
+    "consistency" -> R.string.ach2_consistency_desc
+    "prestige" -> R.string.ach2_prestige_desc
+    else -> 0
+}
+
+@androidx.annotation.DrawableRes
+fun trophyDrawableRes(id: String): Int = when (id) {
+    "first_goal" -> R.drawable.trophy_first_goal
+    "first_contribution" -> R.drawable.trophy_first_contribution
+    "name_your_pet" -> R.drawable.trophy_name_your_pet
+    "say_your_name" -> R.drawable.trophy_say_your_name
+    "streak_2" -> R.drawable.trophy_streak_2
+    "streak_3" -> R.drawable.trophy_streak_3
+    "streak_6" -> R.drawable.trophy_streak_6
+    "streak_12" -> R.drawable.trophy_streak_12
+    "streak_24" -> R.drawable.trophy_streak_24
+    "contribs_10" -> R.drawable.trophy_contribs_10
+    "contribs_50" -> R.drawable.trophy_contribs_50
+    "contribs_100" -> R.drawable.trophy_contribs_100
+    "days_30" -> R.drawable.trophy_days_30
+    "goal_25" -> R.drawable.trophy_goal_25
+    "goal_50" -> R.drawable.trophy_goal_50
+    "goal_75" -> R.drawable.trophy_goal_75
+    "goal_done" -> R.drawable.trophy_goal_done
+    "goals_done_3" -> R.drawable.trophy_goals_done_3
+    "goals_done_5" -> R.drawable.trophy_goals_done_5
+    "extra_contribution" -> R.drawable.trophy_extra_contribution
+    "note_added" -> R.drawable.trophy_note_added
+    "early_bird" -> R.drawable.trophy_early_bird
+    "three_in_a_month" -> R.drawable.trophy_three_in_a_month
+    "two_goals" -> R.drawable.trophy_two_goals
+    "own_icon" -> R.drawable.trophy_own_icon
+    "describe_goal" -> R.drawable.trophy_describe_goal
+    "three_categories" -> R.drawable.trophy_three_categories
+    "add_friend" -> R.drawable.trophy_add_friend
+    "custom_milestones" -> R.drawable.trophy_custom_milestones
+    "collect_5" -> R.drawable.trophy_collect_5
+    "collect_15" -> R.drawable.trophy_collect_15
+    "collect_40" -> R.drawable.trophy_collect_40
+    "collect_80" -> R.drawable.trophy_collect_80
+    "collect_120" -> R.drawable.trophy_collect_120
+    "first_scout" -> R.drawable.trophy_first_scout
+    "first_guardian" -> R.drawable.trophy_first_guardian
+    "family_complete" -> R.drawable.trophy_family_complete
+    "guardians_3" -> R.drawable.trophy_guardians_3
+    "families_complete_5" -> R.drawable.trophy_families_complete_5
+    "challenge_accepted" -> R.drawable.trophy_challenge_accepted
+    "challenge_done" -> R.drawable.trophy_challenge_done
+    "challenges_done_3" -> R.drawable.trophy_challenges_done_3
+    "challenges_done_10" -> R.drawable.trophy_challenges_done_10
+    "level_3" -> R.drawable.trophy_level_3
+    "level_5" -> R.drawable.trophy_level_5
+    "level_8" -> R.drawable.trophy_level_8
+    "rest_is_progress" -> R.drawable.trophy_rest_is_progress
+    "year_together" -> R.drawable.trophy_year_together
+    "leap_day" -> R.drawable.trophy_leap_day
+    "new_year" -> R.drawable.trophy_new_year
+    "comeback" -> R.drawable.trophy_comeback
+    "tidy_up" -> R.drawable.trophy_tidy_up
+    "first_milestone" -> R.drawable.trophy_first_milestone
+    "discipline" -> R.drawable.trophy_discipline
+    "achievement" -> R.drawable.trophy_achievement
+    "growth" -> R.drawable.trophy_growth
+    "consistency" -> R.drawable.trophy_consistency
+    "prestige" -> R.drawable.trophy_prestige
     else -> 0
 }
 

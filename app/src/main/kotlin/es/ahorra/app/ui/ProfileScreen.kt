@@ -12,10 +12,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -31,14 +29,13 @@ import androidx.compose.ui.unit.dp
 import es.ahorra.app.R
 import es.ahorra.app.ui.theme.TabularNumbers
 import es.ahorra.core.AchievementCatalog
-import es.ahorra.core.AchievementCategory
 import es.ahorra.core.AppState
 import es.ahorra.core.ProgressCenter
-import es.ahorra.core.RewardCatalog
-import es.ahorra.core.RewardSlot
-import es.ahorra.core.Rewards
+import es.ahorra.core.Trophies
+import es.ahorra.core.TrophyCategory
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import java.time.LocalDate
-import java.util.UUID
 
 /**
  * Pestaña "Perfil": Centro de progreso (4 dimensiones) y acceso a logros, nivel y retos, tienda, amigos y ajustes.
@@ -60,7 +57,7 @@ fun ProfileScreen(
     val title = when (page) {
         "achievements" -> R.string.profile_link_achievements
         "levels" -> R.string.profile_link_levels
-        "rewards" -> R.string.profile_link_rewards
+        "creatures" -> R.string.profile_link_creatures
         "friends" -> R.string.profile_link_friends
         else -> R.string.profile_link_settings
     }
@@ -73,7 +70,7 @@ fun ProfileScreen(
             when (page) {
                 "achievements" -> AchievementCatalogScreen(data)
                 "levels" -> AchievementsScreen(data, vm)
-                "rewards" -> RewardsScreen(data, vm)
+                "creatures" -> PetsScreen(data, vm)
                 "friends" -> FriendsScreen(data, vm)
                 else -> SettingsScreen(data, vm, onPinMode, onWiped)
             }
@@ -138,14 +135,14 @@ private fun ProfileHome(data: AppState, onOpen: (String) -> Unit) {
         }
         item {
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(stringResource(R.string.profile_virtual_points, pc.virtualPoints.toInt()), style = MaterialTheme.typography.titleMedium)
-                Note(R.string.profile_virtual_note)
+                Text(stringResource(R.string.profile_xp, Trophies.xp(data)), style = MaterialTheme.typography.titleMedium)
+                Note(R.string.profile_xp_note)
             }
         }
         listOf(
             "achievements" to R.string.profile_link_achievements,
             "levels" to R.string.profile_link_levels,
-            "rewards" to R.string.profile_link_rewards,
+            "creatures" to R.string.profile_link_creatures,
             "friends" to R.string.profile_link_friends,
             "settings" to R.string.profile_link_settings,
         ).forEach { (key, label) ->
@@ -188,103 +185,36 @@ private fun AchievementCatalogScreen(data: AppState) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        AchievementCategory.entries.forEach { cat ->
-            item { Text(stringResource(cat.labelRes()), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp)) }
-            items(AchievementCatalog.all.filter { it.category == cat }, key = { it.id }) { def ->
+        TrophyCategory.entries.forEach { cat ->
+            val defs = Trophies.inCategory(cat)
+            item {
+                Text(
+                    stringResource(cat.labelRes()) + "  ·  " + defs.count { unlocked.containsKey(it.id) } + "/" + defs.size,
+                    style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp),
+                )
+            }
+            items(defs, key = { it.id }) { def ->
                 val date = unlocked[def.id]
                 val hidden = def.secret && date == null
-                Card(Modifier.fillMaxWidth().alpha(if (date == null) 0.6f else 1f)) {
-                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(
-                            if (hidden) stringResource(R.string.catalog_secret) else stringResource(achievementTitleRes(def.id)),
-                            style = MaterialTheme.typography.titleSmall,
-                        )
-                        if (!hidden) Text(stringResource(achievementDescRes(def.id)), style = MaterialTheme.typography.bodyMedium)
-                        Text(
-                            stringResource(def.rarity.labelRes()) + " · " +
-                                if (date != null) stringResource(R.string.catalog_unlocked_on, date.pretty()) else stringResource(R.string.catalog_locked),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
-
-/** Tienda cosmética. Cada canje lleva un id de transacción generado al abrir la confirmación: un doble toque no cobra dos veces. */
-@Composable
-private fun RewardsScreen(data: AppState, vm: AhorraViewModel) {
-    val balance = Rewards.balance(data)
-    var pending by remember { mutableStateOf<Pair<String, String>?>(null) }
-    LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 112.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        item {
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(stringResource(R.string.rewards_balance, balance.toInt()), style = MaterialTheme.typography.titleLarge)
-                Note(R.string.rewards_note)
-            }
-        }
-        RewardSlot.entries.forEach { slot ->
-            item { Text(stringResource(slot.labelRes()), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp)) }
-            items(RewardCatalog.items.filter { it.slot == slot }, key = { it.id }) { item ->
-                val owned = Rewards.owns(data, item.id)
-                val equipped = item.id in data.rewards.equipped
                 Card(Modifier.fillMaxWidth()) {
-                    Row(
-                        Modifier.padding(14.dp).fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(Modifier.weight(1f)) {
-                            Text(stringResource(rewardNameRes(item.id)), style = MaterialTheme.typography.titleSmall)
+                    Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                        TrophyImage(def.id, unlocked = date != null, secret = hidden, modifier = Modifier.size(64.dp))
+                        Column(Modifier.padding(start = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                             Text(
-                                if (owned) stringResource(if (equipped) R.string.rewards_equipped else R.string.rewards_owned)
-                                else stringResource(R.string.rewards_cost, item.cost),
+                                if (hidden) stringResource(R.string.catalog_secret) else stringResource(achievementTitleRes(def.id)),
+                                style = MaterialTheme.typography.titleSmall,
+                            )
+                            if (!hidden) Text(stringResource(achievementDescRes(def.id)), style = MaterialTheme.typography.bodyMedium)
+                            Text(
+                                stringResource(Trophies.metal(def).labelRes()) + " · " +
+                                    if (date != null) stringResource(R.string.catalog_unlocked_on, date.pretty()) else stringResource(R.string.catalog_locked),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
-                        if (owned) {
-                            OutlinedButton(onClick = {
-                                vm.submit({ if (equipped) Rewards.unequip(it, item.id) else Rewards.equip(it, item.id) })
-                            }) { Text(stringResource(if (equipped) R.string.rewards_unequip else R.string.rewards_equip)) }
-                        } else {
-                            Button(
-                                enabled = balance >= item.cost,
-                                onClick = { pending = item.id to UUID.randomUUID().toString() },
-                            ) { Text(stringResource(R.string.rewards_buy)) }
-                        }
                     }
                 }
             }
         }
-        item { Text(stringResource(R.string.rewards_history), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp)) }
-        if (data.rewards.purchases.isEmpty()) {
-            item { Note(R.string.rewards_history_empty) }
-        }
-        items(data.rewards.purchases.reversed(), key = { it.transactionId }) { p ->
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text(stringResource(rewardNameRes(p.itemId)))
-                Text("${stringResource(R.string.rewards_cost, p.cost)} · ${p.date.pretty()}", color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        }
-    }
-    pending?.let { (itemId, txId) ->
-        val cost = RewardCatalog.item(itemId)?.cost ?: 0
-        ConfirmDialog(
-            title = stringResource(R.string.rewards_confirm_title),
-            text = stringResource(R.string.rewards_confirm_body, cost),
-            confirmLabel = stringResource(R.string.rewards_buy),
-            onDismiss = { pending = null },
-            onConfirm = {
-                pending = null
-                vm.submit({ Rewards.redeem(it, itemId, txId, LocalDate.now()) })
-            },
-        )
     }
 }

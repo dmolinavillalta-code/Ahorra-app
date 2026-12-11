@@ -63,6 +63,12 @@ ACH = {
  "new_year": ("Año nuevo, hábito nuevo", "Registraste una aportación un 1 de enero.", "New year, new habit", "You logged a contribution on January 1st."),
  "comeback": ("Siempre se puede volver", "Volviste tras al menos un mes sin registrar.", "You can always come back", "You came back after at least a month without entries."),
  "tidy_up": ("Orden", "Archivaste un objetivo.", "Tidy up", "You archived a goal."),
+ "first_milestone": ("Primer hito", "Un objetivo alcanzó su primer hito del 5 por ciento.", "First Milestone", "A goal reached its first 5 percent milestone."),
+ "discipline": ("Disciplina", "25 aportaciones repartidas en al menos tres meses distintos.", "Discipline", "25 contributions spread over at least three different months."),
+ "achievement": ("Logro", "Completaste dos objetivos.", "Achievement", "You completed two goals."),
+ "growth": ("Crecimiento", "Seis meses distintos con seguimiento.", "Growth", "Six different months of tracking."),
+ "consistency": ("Constancia", "Cuatro meses seguidos y al menos 12 aportaciones.", "Consistency", "Four months running and at least 12 contributions."),
+ "prestige": ("Prestigio", "Nivel máximo, tres objetivos cumplidos y doce meses seguidos.", "Prestige", "Top level, three goals complete and twelve months running."),
 }
 CATS = {
  "FIRST_STEPS": ("Primeros pasos", "First steps"), "CONSISTENCY": ("Constancia", "Consistency"),
@@ -72,6 +78,12 @@ CATS = {
  "SPECIAL_CHALLENGES": ("Retos especiales", "Special challenges"), "PERSONAL_MILESTONES": ("Hitos personales", "Personal milestones"),
  "SECRET": ("Secretos", "Secrets"),
 }
+TCATS = {
+ "FIRST_STEPS": ("Primeros pasos", "First steps"), "CONSISTENCY": ("Constancia", "Consistency"), "DISCIPLINE": ("Disciplina", "Discipline"),
+ "GOALS": ("Objetivos", "Goals"), "GROWTH": ("Crecimiento", "Growth"), "PLANNING": ("Planificación", "Planning"),
+ "SPECIAL_COLLECTIONS": ("Colecciones especiales", "Special collections"), "MONTHLY_CHALLENGES": ("Desafíos mensuales", "Monthly challenges"),
+}
+METALS = {"GRAPHITE": ("Grafito", "Graphite"), "SILVER": ("Plata", "Silver"), "GOLD": ("Oro", "Gold"), "PLATINUM": ("Platino", "Platinum")}
 RARITY = {"COMMON": ("Común", "Common"), "UNCOMMON": ("Poco común", "Uncommon"), "RARE": ("Raro", "Rare"),
           "EPIC": ("Épico", "Epic"), "LEGENDARY": ("Legendario", "Legendary")}
 SLOTS = {"THEME": ("Temas", "Themes"), "FRAME": ("Marcos", "Frames"), "SCENE": ("Escenarios", "Scenes"),
@@ -135,6 +147,17 @@ UI = {  # claves de interfaz nuevas (es, en)
  "rewards_confirm_title": ("¿Canjear?", "Redeem?"), "rewards_confirm_body": ("Se descontarán %1$d puntos virtuales.", "%1$d virtual points will be deducted."),
  "rewards_not_enough": ("No tienes puntos suficientes.", "Not enough points."), "rewards_history": ("Historial de canjes", "Redemption history"),
  "rewards_history_empty": ("Aún no has canjeado nada.", "Nothing redeemed yet."),
+
+ "collection_title": ("Colección", "Collection"), "collection_progress": ("%1$d de %2$d trofeos", "%1$d of %2$d trophies"),
+ "collection_flagships": ("Trofeos insignia", "Flagship trophies"), "trophy_locked": ("Por conseguir", "To be earned"),
+ "trophy_unlock_title": ("Trofeo desbloqueado", "Trophy unlocked"), "trophy_continue": ("Continuar", "Continue"),
+ "trophy_metal": ("Acabado: %1$s", "Finish: %1$s"), "trophy_secret_desc": ("Se revela al conseguirlo.", "Revealed once earned."),
+ "profile_link_creatures": ("Criaturas", "Creatures"),
+ "profile_xp": ("Experiencia: %1$d XP", "Experience: %1$d XP"),
+ "profile_xp_note": ("La experiencia refleja tu constancia. No es dinero ni se puede retirar.", "Experience reflects your consistency. It is not money and cannot be withdrawn."),
+ "settings_feedback": ("Sonido y vibración", "Sound and haptics"), "settings_sound": ("Sonidos", "Sounds"), "settings_haptics": ("Vibración", "Vibration"),
+ "settings_reduced_motion": ("Reducir movimiento", "Reduce motion"),
+ "settings_feedback_note": ("Los sonidos respetan el modo silencio del móvil. Reducir movimiento acorta las animaciones.", "Sounds respect your phone's silent mode. Reduce motion shortens animations."),
  "milestone_reached": ("¡Hito alcanzado: %1$d %%!", "Milestone reached: %1$d%%!"),
 }
 
@@ -155,6 +178,8 @@ def main():
         for k, v in ACH.items(): s(f"ach2_{k}_title", v[idx*2]); s(f"ach2_{k}_desc", v[idx*2+1])
         for k, v in CATS.items(): s(f"achcat_{k.lower()}", v[idx])
         for k, v in RARITY.items(): s(f"achrar_{k.lower()}", v[idx])
+        for k, v in TCATS.items(): s(f"tcat_{k.lower()}", v[idx])
+        for k, v in METALS.items(): s(f"metal_{k.lower()}", v[idx])
         for k, v in SLOTS.items(): s(f"slot_{k.lower()}", v[idx])
         for k, v in REW.items(): s(f"reward_{k}", v[idx])
         for k, v in UI.items(): s(k, v[idx])
@@ -163,7 +188,7 @@ def main():
     (root/"app/src/main/res/values-en/strings_v2.xml").write_text(xml(1), encoding="utf-8")
     kt = ["// GENERADO por tools/gen_v2_text.py. No editar a mano.", "package es.ahorra.app.ui", "",
           "import androidx.annotation.StringRes", "import es.ahorra.app.R", "import es.ahorra.core.AchievementCategory",
-          "import es.ahorra.core.AchievementRarity", "import es.ahorra.core.GoalCategory", "import es.ahorra.core.GoalPriority", "import es.ahorra.core.RewardSlot", ""]
+          "import es.ahorra.core.AchievementRarity", "import es.ahorra.core.GoalCategory", "import es.ahorra.core.GoalPriority", "import es.ahorra.core.RewardSlot", "import es.ahorra.core.TrophyCategory", "import es.ahorra.core.Metal", ""]
     def fn(name, recv, keys, fmt, default_ok=False):
         kt.append("@StringRes")
         kt.append(f"fun {recv}.{name}(): Int = when (this) {{")
@@ -172,6 +197,8 @@ def main():
     fn("labelRes", "AchievementCategory", CATS.keys(), "achcat_{}")
     fn("labelRes", "AchievementRarity", RARITY.keys(), "achrar_{}")
     fn("labelRes", "RewardSlot", SLOTS.keys(), "slot_{}")
+    fn("labelRes", "TrophyCategory", TCATS.keys(), "tcat_{}")
+    fn("labelRes", "Metal", METALS.keys(), "metal_{}")
     fn("labelRes", "GoalCategory", [k for k in ["TECH","TRAVEL","STUDIES","HOUSING","EMERGENCY","TRANSPORT","HEALTH","LEISURE","FAMILY","PERSONAL","OTHER"]], "category_{}")
     kt.append("@StringRes\nfun GoalPriority.labelRes(): Int = when (this) {\n    GoalPriority.LOW -> R.string.priority_low\n    GoalPriority.NORMAL -> R.string.priority_normal\n    GoalPriority.HIGH -> R.string.priority_high\n}\n")
     kt.append("/** Título de un logro del catálogo v2 (0 si el id no existe). */\n@StringRes\nfun achievementTitleRes(id: String): Int = when (id) {")
@@ -180,13 +207,16 @@ def main():
     kt.append("@StringRes\nfun achievementDescRes(id: String): Int = when (id) {")
     for k in ACH: kt.append(f'    "{k}" -> R.string.ach2_{k}_desc')
     kt.append("    else -> 0\n}\n")
+    kt.append("@androidx.annotation.DrawableRes\nfun trophyDrawableRes(id: String): Int = when (id) {")
+    for k in ACH: kt.append(f'    "{k}" -> R.drawable.trophy_{k}')
+    kt.append("    else -> 0\n}\n")
     kt.append("@StringRes\nfun rewardNameRes(id: String): Int = when (id) {")
     for k in REW: kt.append(f'    "{k}" -> R.string.reward_{k}')
     kt.append("    else -> 0\n}")
     (root/"app/src/main/kotlin/es/ahorra/app/ui/GeneratedText.kt").write_text("\n".join(kt) + "\n", encoding="utf-8")
     # Documentación
     pts = {"COMMON":10,"UNCOMMON":20,"RARE":40,"EPIC":80,"LEGENDARY":150}
-    d = ["# Catálogo de logros GOMV (v2)", "", f"{len(ACH)} logros en 11 categorías. Generado por `tools/gen_v2_text.py`; las condiciones están en `core/.../AchievementCatalog.kt` y se prueban en `GomvV2Test`.",
+    d = ["# Catálogo de logros GOMV (v2)", "", f"{len(ACH)} logros en 11 categorías internas (agrupadas en 8 categorías visibles, ver `Trophies.kt`). Generado por `tools/gen_v2_text.py`; las condiciones están en `core/.../AchievementCatalog.kt` y se prueban en `GomvV2Test`.",
          "Reglas: ninguna condición exige una cantidad de dinero concreta, ninguna penaliza descansos y ninguna depende de una compra. Los secretos no se muestran hasta desbloquearlos.", ""]
     by = {}
     for i, c, r, sec in a_full: by.setdefault(c, []).append((i, r, bool(sec)))

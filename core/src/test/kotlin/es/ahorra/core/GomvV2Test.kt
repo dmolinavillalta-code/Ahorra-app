@@ -371,4 +371,21 @@ class GomvV2Test {
         assertEquals(AchievementCatalog.all.size, pc.personal.achievementsTotal)
         assertTrue(pc.financial.byCurrency.single().savedMinor == 10_000L)
     }
+
+    @Test fun prestigeTrophyCategoriesAndMetalsCoverEveryAchievement() {
+        for (c in TrophyCategory.entries) assertTrue(Trophies.inCategory(c).isNotEmpty(), "categoría vacía $c")
+        assertEquals(8, TrophyCategory.entries.size)
+        assertEquals(AchievementCatalog.all.size, TrophyCategory.entries.sumOf { Trophies.inCategory(it).size })
+        assertEquals(Metal.PLATINUM, Trophies.metal(AchievementRarity.LEGENDARY))
+        assertEquals(Metal.GRAPHITE, Trophies.metal(AchievementRarity.COMMON))
+        assertEquals(6, Trophies.flagships.size)
+        assertTrue(Trophies.flagships.all { AchievementCatalog.isKnown(it) })
+    }
+
+    @Test fun flagshipTrophiesNeedRealActivityAndNothingAtStart() {
+        val today = LocalDate.of(2026, 6, 1)
+        val empty = AppState()
+        val got = AchievementCatalog.satisfied(empty, today)
+        assertTrue(Trophies.flagships.none { it in got })
+    }
 }

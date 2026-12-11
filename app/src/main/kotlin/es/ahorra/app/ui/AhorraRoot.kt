@@ -26,6 +26,10 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
+import es.ahorra.core.Gamification
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -186,19 +190,57 @@ private fun MainTabs(
             TabSpec(Glyph.Home, R.string.tab_today),
             TabSpec(Glyph.Target, R.string.tab_goals),
             TabSpec(Glyph.Bolt, R.string.tab_insights),
-            TabSpec(Glyph.Paw, R.string.tab_collection),
+            TabSpec(Glyph.Trophy, R.string.tab_collection),
             TabSpec(Glyph.User, R.string.tab_profile),
         )
     }
+    val context = LocalContext.current
+    val view = LocalView.current
+    LaunchedEffect(Unit) { Feedback.init(context) }
+
+    // Momentos de recompensa: trofeos nuevos, aportación guardada y subida de nivel. La primera lectura solo fija la
+    // referencia (no se celebra lo que ya existía); una importación masiva (más de 3 a la vez) tampoco se celebra.
+    var pendingTrophies by remember { mutableStateOf<List<String>>(emptyList()) }
+    var knownTrophies by remember { mutableStateOf<Set<String>?>(null) }
+    val trophyIds = data.rewards.achievements.map { it.id }.toSet()
+    LaunchedEffect(trophyIds) {
+        val base = knownTrophies
+        if (base != null) {
+            val fresh = (trophyIds - base).toList()
+            if (fresh.isNotEmpty() && fresh.size <= 3) {
+                pendingTrophies = pendingTrophies + fresh
+                Feedback.play(Sfx.TROPHY); Feedback.celebrate(view)
+            }
+        }
+        knownTrophies = trophyIds
+    }
+    var knownContributions by remember { mutableStateOf<Int?>(null) }
+    LaunchedEffect(data.contributions.size) {
+        val base = knownContributions
+        if (base != null && data.contributions.size == base + 1) { Feedback.play(Sfx.SAVE); Feedback.tick(view) }
+        knownContributions = data.contributions.size
+    }
+    var knownLevel by remember { mutableStateOf<Int?>(null) }
+    val levelNumber = Gamification.level(data.contributions.size).number
+    LaunchedEffect(levelNumber) {
+        val base = knownLevel
+        if (base != null && levelNumber > base) Feedback.play(Sfx.LEVEL_UP)
+        knownLevel = levelNumber
+    }
+    if (pendingTrophies.isNotEmpty()) TrophyUnlockDialog(pendingTrophies) { pendingTrophies = pendingTrophies.drop(1) }
+
     androidx.compose.material3.Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
-        bottomBar = { FloatingTabBar(tabs, tab, onSelect = { tab = it }) },
+        bottomBar = { FloatingTabBar(tabs, tab, onSelect = { tab = it; Feedback.play(Sfx.TAP); Feedback.tick(view) }) },
     ) { padding ->
         Box(Modifier.padding(padding)) {
             AnimatedContent(
                 targetState = tab,
                 transitionSpec = {
                     val dir = if (targetState > initialState) 1 else -1
+                    if (Feedback.reducedMotion) {
+                        fadeIn(tween(120)) togetherWith fadeOut(tween(90))
+                    } else
                     (slideInHorizontally(tween(360, easing = EmphasizedDecelerate)) { dir * it / 10 } +
                         fadeIn(tween(280, delayMillis = 50))) togetherWith
                         (slideOutHorizontally(tween(260, easing = EmphasizedAccelerate)) { -dir * it / 14 } +
@@ -210,7 +252,7 @@ private fun MainTabs(
                     0 -> HomeScreen(data, onOpenGoal, onNewGoal)
                     1 -> GoalsScreen(data, vm, onOpenGoal, onNewGoal)
                     2 -> InsightsScreen(data)
-                    3 -> PetsScreen(data, vm)
+                    3 -> CollectionScreen(data)
                     else -> ProfileScreen(data, vm, onPinMode, onWiped = { tab = 0 })
                 }
             }
