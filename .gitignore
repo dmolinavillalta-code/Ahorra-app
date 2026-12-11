@@ -10,3 +10,4 @@ local.properties
 *.apk
 .kotlin/
 captures/
+__pycache__/
