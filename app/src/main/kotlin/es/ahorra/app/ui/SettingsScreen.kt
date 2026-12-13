@@ -266,6 +266,7 @@ fun SettingsScreen(data: AppState, vm: AhorraViewModel, onPinMode: (PinMode) -> 
 
         // ---- Acerca de ----
         SettingsCard(stringResource(R.string.settings_about), Glyph.Sparkle) {
+            GomvSymbol(size = 44.dp, tint = MaterialTheme.colorScheme.onSurface)
             Text(stringResource(R.string.settings_about_body), style = MaterialTheme.typography.bodyMedium)
         }
     }

@@ -181,6 +181,8 @@ private fun WelcomePage() {
         textAlign = TextAlign.Center,
         modifier = Modifier.padding(horizontal = 12.dp),
     )
+    Spacer(Modifier.height(28.dp))
+    GomvSymbol(size = 52.dp, tint = OnBrand.copy(alpha = 0.9f))
 }
 
 @Composable

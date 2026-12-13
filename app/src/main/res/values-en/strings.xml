@@ -264,7 +264,5 @@
     <string name="final_continue">Continue</string>
     <string name="newgoal_create">Create goal</string>
     <string name="newgoal_fill_first">Fill in the name, amount and term to create the goal.</string>
-    <string name="profile_trophies">Trophies: %1$d of %2$d</string>
-    <string name="profile_flagships">Flagship trophies: %1$d of %2$d</string>
     <string name="final_kicker">Goal achieved</string>
 </resources>

@@ -85,15 +85,18 @@ private fun ProfileHome(data: AppState, onOpen: (String) -> Unit) {
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         item {
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(
-                    data.settings.displayName.ifBlank { stringResource(R.string.profile_title) },
-                    style = MaterialTheme.typography.headlineMedium,
-                )
-                Text(
-                    "${pc.level.number} · " + stringResource(levelNameRes(pc.level.number)),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        data.settings.displayName.ifBlank { stringResource(R.string.profile_title) },
+                        style = MaterialTheme.typography.headlineMedium,
+                    )
+                    Text(
+                        "${pc.level.number} · " + stringResource(levelNameRes(pc.level.number)),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                GomvSymbol(size = 40.dp, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f))
             }
         }
         item { Text(stringResource(R.string.profile_progress_center), style = MaterialTheme.typography.titleLarge) }

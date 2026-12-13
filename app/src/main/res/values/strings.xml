@@ -273,7 +273,5 @@
     <string name="final_continue">Continuar</string>
     <string name="newgoal_create">Crear objetivo</string>
     <string name="newgoal_fill_first">Completa el nombre, el importe y el plazo para crear el objetivo.</string>
-    <string name="profile_trophies">Trofeos: %1$d de %2$d</string>
-    <string name="profile_flagships">Trofeos insignia: %1$d de %2$d</string>
     <string name="final_kicker">Objetivo conseguido</string>
 </resources>
