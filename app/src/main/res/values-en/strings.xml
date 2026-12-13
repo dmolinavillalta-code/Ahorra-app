@@ -265,4 +265,9 @@
     <string name="newgoal_create">Create goal</string>
     <string name="newgoal_fill_first">Fill in the name, amount and term to create the goal.</string>
     <string name="final_kicker">Goal achieved</string>
+    <string name="home_pending">Remaining: %1$s</string>
+    <string name="home_upcoming_title">Upcoming contributions</string>
+    <string name="home_upcoming_due">Due %1$s</string>
+    <string name="home_upcoming_overdue">Overdue since %1$s</string>
+    <string name="home_trophies_title">Trophy collection</string>
 </resources>

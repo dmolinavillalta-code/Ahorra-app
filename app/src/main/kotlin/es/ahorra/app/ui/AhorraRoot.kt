@@ -249,7 +249,7 @@ private fun MainTabs(
                 label = "tabs",
             ) { current ->
                 when (current) {
-                    0 -> HomeScreen(data, onOpenGoal, onNewGoal)
+                    0 -> HomeScreen(data, onOpenGoal, onNewGoal, onOpenCollection = { tab = 3 })
                     1 -> GoalsScreen(data, vm, onOpenGoal, onNewGoal)
                     2 -> InsightsScreen(data)
                     3 -> CollectionScreen(data)

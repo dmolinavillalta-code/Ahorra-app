@@ -274,4 +274,9 @@
     <string name="newgoal_create">Crear objetivo</string>
     <string name="newgoal_fill_first">Completa el nombre, el importe y el plazo para crear el objetivo.</string>
     <string name="final_kicker">Objetivo conseguido</string>
+    <string name="home_pending">Pendiente: %1$s</string>
+    <string name="home_upcoming_title">Próximas aportaciones</string>
+    <string name="home_upcoming_due">Vence el %1$s</string>
+    <string name="home_upcoming_overdue">Atrasada desde el %1$s</string>
+    <string name="home_trophies_title">Colección de trofeos</string>
 </resources>

@@ -46,7 +46,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import es.ahorra.app.R
 import es.ahorra.app.ui.theme.LocalBrand
+import androidx.compose.foundation.clickable
+import es.ahorra.core.AchievementCatalog
 import es.ahorra.core.AppState
+import es.ahorra.core.NextPayment
 import es.ahorra.core.CurrencySummary
 import es.ahorra.core.Gamification
 import es.ahorra.core.Goal
@@ -63,6 +66,7 @@ fun HomeScreen(
     data: AppState,
     onOpenGoal: (String) -> Unit,
     onNewGoal: () -> Unit,
+    onOpenCollection: () -> Unit = {},
 ) {
     val today = remember { LocalDate.now() }
     val streak = remember(data) { Gamification.streak(data, today) }
@@ -99,6 +103,17 @@ fun HomeScreen(
             }
             if (data.goals.isEmpty()) {
                 item { EmptyState() }
+            }
+            val upcoming = data.goals
+                .filter { it.status == GoalStatus.ACTIVE && !it.archived }
+                .mapNotNull { g -> PlanCalculator.nextPayment(g, Ledger.savedMinor(data, g.id), today)?.let { g to it } }
+                .sortedBy { it.second.installment.dueDate }
+                .take(3)
+            if (upcoming.isNotEmpty()) {
+                item { UpcomingCard(upcoming) }
+            }
+            item {
+                TrophyAccessCard(data.rewards.achievements.size, AchievementCatalog.all.size, onOpenCollection)
             }
             items(data.goals, key = { it.id }) { goal ->
                 GoalCard(goal, Ledger.savedMinor(data, goal.id), today) { onOpenGoal(goal.id) }
@@ -156,6 +171,11 @@ private fun HeroCard(name: String, summaries: List<CurrencySummary>, levelNumber
                     Text(
                         stringResource(R.string.home_of_target, money(summary.targetMinor, summary.currencyCode)),
                         color = text.copy(alpha = 0.7f),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    Text(
+                        stringResource(R.string.home_pending, money((summary.targetMinor - summary.savedMinor).coerceAtLeast(0L), summary.currencyCode)),
+                        color = text.copy(alpha = 0.85f),
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     val fraction = if (summary.targetMinor > 0) summary.savedMinor.toFloat() / summary.targetMinor else 0f
@@ -296,6 +316,57 @@ fun GoalCard(goal: Goal, saved: Long, today: LocalDate, onClick: () -> Unit) {
                         )
                     }
                 }
+            }
+        }
+    }
+}
+
+/** Próximas aportaciones del plan (las tres más cercanas). Importes registrados por la persona, no saldo bancario. */
+@Composable
+private fun UpcomingCard(items: List<Pair<Goal, NextPayment>>) {
+    Card(
+        Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(22.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
+        border = BorderStroke(0.8.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(stringResource(R.string.home_upcoming_title), style = MaterialTheme.typography.titleMedium)
+            items.forEach { (goal, next) ->
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Column(Modifier.weight(1f)) {
+                        Text(goal.name, style = MaterialTheme.typography.bodyLarge, maxLines = 1)
+                        Text(
+                            stringResource(if (next.overdue) R.string.home_upcoming_overdue else R.string.home_upcoming_due, next.installment.dueDate.pretty()),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Text(money(next.outstandingMinor, goal.currencyCode), style = MaterialTheme.typography.titleSmall)
+                }
+            }
+        }
+    }
+}
+
+/** Acceso a la colección de trofeos desde Inicio. */
+@Composable
+private fun TrophyAccessCard(unlocked: Int, total: Int, onClick: () -> Unit) {
+    Card(
+        Modifier.fillMaxWidth().clickable(onClick = onClick),
+        shape = RoundedCornerShape(22.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
+        border = BorderStroke(0.8.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            TrophyImage("goal_done", unlocked > 0, Modifier.width(52.dp).height(52.dp))
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.home_trophies_title), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(R.string.collection_progress, unlocked, total),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
     }
