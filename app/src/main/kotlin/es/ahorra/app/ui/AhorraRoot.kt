@@ -231,13 +231,14 @@ private fun MainTabs(
     val snackbar = remember { androidx.compose.material3.SnackbarHostState() }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     val undoLabel = stringResource(R.string.action_undo)
+    val resources = androidx.compose.ui.platform.LocalResources.current
     fun quickAdd(goal: es.ahorra.core.Goal, amount: Long) {
         val now = java.time.LocalDate.now()
         val id = java.util.UUID.randomUUID().toString()
         val contribution = es.ahorra.core.Contribution(id = id, goalId = goal.id, amountMinor = amount, date = now)
         vm.submit({ es.ahorra.core.Ledger.addContribution(it, contribution, now) }) { result ->
             if (result is es.ahorra.core.LedgerResult.Ok && result.changed) {
-                val msg = context.getString(R.string.quickadd_done, money(amount, goal.currencyCode), goal.name)
+                val msg = resources.getString(R.string.quickadd_done, money(amount, goal.currencyCode), goal.name)
                 scope.launch {
                     snackbar.currentSnackbarData?.dismiss()
                     val r = snackbar.showSnackbar(msg, actionLabel = undoLabel, duration = androidx.compose.material3.SnackbarDuration.Short)
