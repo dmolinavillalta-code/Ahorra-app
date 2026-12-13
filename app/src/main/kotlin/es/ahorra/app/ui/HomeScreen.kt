@@ -53,8 +53,6 @@ import es.ahorra.core.Goal
 import es.ahorra.core.GoalStatus
 import es.ahorra.core.Ledger
 import es.ahorra.core.PlanCalculator
-import es.ahorra.core.Pets
-import es.ahorra.core.Species
 import es.ahorra.core.Summary
 import java.time.LocalDate
 import es.ahorra.app.ui.theme.OnBrand
@@ -103,7 +101,7 @@ fun HomeScreen(
                 item { EmptyState() }
             }
             items(data.goals, key = { it.id }) { goal ->
-                GoalCard(goal, Ledger.savedMinor(data, goal.id), Pets.companionOf(data, goal), Pets.stageOf(data, goal), today) { onOpenGoal(goal.id) }
+                GoalCard(goal, Ledger.savedMinor(data, goal.id), today) { onOpenGoal(goal.id) }
             }
         }
     }
@@ -238,7 +236,7 @@ private fun EmptyState() {
 
 /** Tarjeta de un objetivo: icono, nombre, anillo de progreso y estado del plan. */
 @Composable
-fun GoalCard(goal: Goal, saved: Long, pet: Species, petStage: Int, today: LocalDate, onClick: () -> Unit) {
+fun GoalCard(goal: Goal, saved: Long, today: LocalDate, onClick: () -> Unit) {
     val basisPoints = PlanCalculator.progressBasisPoints(saved, goal.targetMinor)
     val percentText = stringResource(R.string.home_progress, basisPoints / 100)
     val next = remember(goal, saved, today) { PlanCalculator.nextPayment(goal, saved, today) }
@@ -265,7 +263,7 @@ fun GoalCard(goal: Goal, saved: Long, pet: Species, petStage: Int, today: LocalD
                 trackColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f),
                 startColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.55f),
                 endColor = MaterialTheme.colorScheme.primary,
-            ) { CreatureImage(pet, petStage, 46.dp) }
+            ) { AppIcon(goalGlyph(goal.icon), size = 30.dp, tint = LocalBrand.current.accentText) }
 
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {

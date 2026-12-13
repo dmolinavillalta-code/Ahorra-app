@@ -28,7 +28,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import es.ahorra.app.ui.theme.LocalBrand
 import es.ahorra.app.ui.theme.OnBrand
-import es.ahorra.core.Achievement
 import es.ahorra.core.ChallengeType
 import kotlin.math.PI
 import kotlin.math.cos
@@ -40,7 +39,7 @@ import kotlin.math.sin
  */
 enum class Glyph {
     Home, Paw, People, Trophy, Sliders, Plus, Back, Check, Close, Backspace, Bolt, Pause, Play, Flame, Star,
-    Egg, Lock, Fingerprint, Bell, Database, User, Sparkle, Target, Phone, Plane, Car, Laptop, Gift, Heart,
+    Lock, Fingerprint, Bell, Database, User, Sparkle, Target, Phone, Plane, Car, Laptop, Gift, Heart,
     Cap, Ring, Bike, Shield, Music, Game, Sun, Note, Calendar, Coin, Sprout, Rocket, Crown, Mountain, Medal,
     Dot, Unknown,
 }
@@ -150,17 +149,6 @@ private fun build(glyph: Glyph): List<GlyphOp> = GlyphBuilder().apply {
                 if (i == 0) moveTo(x, y) else lineTo(x, y)
             }
             close()
-        }
-        Glyph.Egg -> {
-            line {
-                moveTo(12f, 3f)
-                cubicTo(16.6f, 3f, 19f, 10f, 19f, 13.6f)
-                cubicTo(19f, 17.6f, 16f, 21f, 12f, 21f)
-                cubicTo(8f, 21f, 5f, 17.6f, 5f, 13.6f)
-                cubicTo(5f, 10f, 7.4f, 3f, 12f, 3f)
-                close()
-            }
-            line { moveTo(5.6f, 13.4f); lineTo(9f, 11.2f); lineTo(11.6f, 14f); lineTo(14.6f, 11f); lineTo(18.4f, 13.4f) }
         }
         Glyph.Lock -> {
             line { box(5.5f, 10.5f, 18.5f, 20.5f, 2.6f) }
@@ -433,21 +421,6 @@ fun goalGlyph(key: String): Glyph = when (key) {
     else -> Glyph.Target
 }
 
-fun Achievement.glyph(): Glyph = when (this) {
-    Achievement.FIRST_GOAL -> Glyph.Sprout
-    Achievement.FIRST_CONTRIBUTION -> Glyph.Coin
-    Achievement.EXTRA_CONTRIBUTION -> Glyph.Bolt
-    Achievement.STREAK_3 -> Glyph.Flame
-    Achievement.STREAK_6 -> Glyph.Rocket
-    Achievement.STREAK_12 -> Glyph.Crown
-    Achievement.PERCENT_25 -> Glyph.Sun
-    Achievement.HALFWAY -> Glyph.Mountain
-    Achievement.PERCENT_75 -> Glyph.Star
-    Achievement.GOAL_COMPLETED -> Glyph.Trophy
-    Achievement.TEN_CONTRIBUTIONS -> Glyph.Coin
-    Achievement.TWO_GOALS -> Glyph.Target
-    Achievement.CHALLENGE_DONE -> Glyph.Medal
-}
 
 fun ChallengeType.glyph(): Glyph = when (this) {
     ChallengeType.EXTRA -> Glyph.Bolt

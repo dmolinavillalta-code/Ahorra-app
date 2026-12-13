@@ -47,25 +47,22 @@ import es.ahorra.app.R
 import es.ahorra.app.ui.theme.Champagne
 import es.ahorra.app.ui.theme.Ink
 import es.ahorra.app.ui.theme.InkRaised
-import es.ahorra.core.Species
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 
 /**
- * Pantalla de cierre de un objetivo: el compañero llega a su forma final. Pantalla completa sobre tinta, con un
- * anillo que se traza una sola vez alrededor de la criatura, la ficha de la forma (rareza, afinidad, línea evolutiva)
+ * Pantalla de cierre de un objetivo conseguido. Pantalla completa sobre tinta, con un
+ * anillo que se traza una sola vez alrededor del trofeo
  * y el resumen real del objetivo (nombre y cantidad ahorrada). Una sola entrada animada y después queda quieta.
  */
 @Composable
-fun FinalCeremony(
-    species: Species,
-    petName: String,
+fun GoalCompleteCeremony(
     goalName: String,
     savedText: String,
-    completed: Boolean,
     onDismiss: () -> Unit,
 ) {
-    val accent = species.rarity.color()
+    val completed = true
+    val accent = Champagne
     val ring = remember { Animatable(0f) }
     val pop = remember { Animatable(0.55f) }
     val reveal = remember { Animatable(0f) }
@@ -131,7 +128,7 @@ fun FinalCeremony(
                             )
                         }
                     }
-                    Box(Modifier.scale(pop.value)) { PetAvatar(species, 176.dp, stage = 2) }
+                    Box(Modifier.scale(pop.value)) { TrophyImage("goal_done", true, Modifier.size(176.dp)) }
                 }
                 Spacer(Modifier.height(22.dp))
                 Column(
@@ -147,23 +144,6 @@ fun FinalCeremony(
                         style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 3.sp),
                     )
                     Spacer(Modifier.height(8.dp))
-                    Text(
-                        petName.ifBlank { species.stageName(2) },
-                        color = Champagne,
-                        style = MaterialTheme.typography.displaySmall,
-                        textAlign = TextAlign.Center,
-                    )
-                    Text(
-                        species.forms.joinToString(" → ") { it.name },
-                        color = Champagne.copy(alpha = 0.68f),
-                        style = MaterialTheme.typography.titleMedium,
-                        textAlign = TextAlign.Center,
-                    )
-                    Spacer(Modifier.height(14.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        FinalChip(stringResource(species.rarity.labelRes()), accent)
-                        FinalChip(stringResource(species.element.labelRes()), Champagne.copy(alpha = 0.75f))
-                    }
                     Spacer(Modifier.height(22.dp))
                     Column(
                         Modifier
@@ -201,18 +181,5 @@ fun FinalCeremony(
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun FinalChip(text: String, color: Color) {
-    Box(
-        Modifier
-            .clip(RoundedCornerShape(50))
-            .border(BorderStroke(0.9.dp, color), RoundedCornerShape(50))
-            .padding(horizontal = 14.dp, vertical = 5.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(text, color = color, style = MaterialTheme.typography.labelMedium)
     }
 }

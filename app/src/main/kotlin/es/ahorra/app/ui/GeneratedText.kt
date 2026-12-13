@@ -7,7 +7,6 @@ import es.ahorra.core.AchievementCategory
 import es.ahorra.core.AchievementRarity
 import es.ahorra.core.GoalCategory
 import es.ahorra.core.GoalPriority
-import es.ahorra.core.RewardSlot
 import es.ahorra.core.TrophyCategory
 import es.ahorra.core.Metal
 
@@ -19,8 +18,6 @@ fun AchievementCategory.labelRes(): Int = when (this) {
     AchievementCategory.BIG_GOALS -> R.string.achcat_big_goals
     AchievementCategory.SMALL_WINS -> R.string.achcat_small_wins
     AchievementCategory.EXPLORATION -> R.string.achcat_exploration
-    AchievementCategory.COLLECTING -> R.string.achcat_collecting
-    AchievementCategory.EVOLUTION -> R.string.achcat_evolution
     AchievementCategory.SPECIAL_CHALLENGES -> R.string.achcat_special_challenges
     AchievementCategory.PERSONAL_MILESTONES -> R.string.achcat_personal_milestones
     AchievementCategory.SECRET -> R.string.achcat_secret
@@ -33,15 +30,6 @@ fun AchievementRarity.labelRes(): Int = when (this) {
     AchievementRarity.RARE -> R.string.achrar_rare
     AchievementRarity.EPIC -> R.string.achrar_epic
     AchievementRarity.LEGENDARY -> R.string.achrar_legendary
-}
-
-@StringRes
-fun RewardSlot.labelRes(): Int = when (this) {
-    RewardSlot.THEME -> R.string.slot_theme
-    RewardSlot.FRAME -> R.string.slot_frame
-    RewardSlot.SCENE -> R.string.slot_scene
-    RewardSlot.EFFECT -> R.string.slot_effect
-    RewardSlot.ACCESSORY -> R.string.slot_accessory
 }
 
 @StringRes
@@ -91,7 +79,6 @@ fun GoalPriority.labelRes(): Int = when (this) {
 fun achievementTitleRes(id: String): Int = when (id) {
     "first_goal" -> R.string.ach2_first_goal_title
     "first_contribution" -> R.string.ach2_first_contribution_title
-    "name_your_pet" -> R.string.ach2_name_your_pet_title
     "say_your_name" -> R.string.ach2_say_your_name_title
     "streak_2" -> R.string.ach2_streak_2_title
     "streak_3" -> R.string.ach2_streak_3_title
@@ -118,16 +105,10 @@ fun achievementTitleRes(id: String): Int = when (id) {
     "three_categories" -> R.string.ach2_three_categories_title
     "add_friend" -> R.string.ach2_add_friend_title
     "custom_milestones" -> R.string.ach2_custom_milestones_title
-    "collect_5" -> R.string.ach2_collect_5_title
-    "collect_15" -> R.string.ach2_collect_15_title
-    "collect_40" -> R.string.ach2_collect_40_title
-    "collect_80" -> R.string.ach2_collect_80_title
-    "collect_120" -> R.string.ach2_collect_120_title
-    "first_scout" -> R.string.ach2_first_scout_title
-    "first_guardian" -> R.string.ach2_first_guardian_title
-    "family_complete" -> R.string.ach2_family_complete_title
-    "guardians_3" -> R.string.ach2_guardians_3_title
-    "families_complete_5" -> R.string.ach2_families_complete_5_title
+    "first_week" -> R.string.ach2_first_week_title
+    "emergency_fund" -> R.string.ach2_emergency_fund_title
+    "long_term_plan" -> R.string.ach2_long_term_plan_title
+    "on_pace" -> R.string.ach2_on_pace_title
     "challenge_accepted" -> R.string.ach2_challenge_accepted_title
     "challenge_done" -> R.string.ach2_challenge_done_title
     "challenges_done_3" -> R.string.ach2_challenges_done_3_title
@@ -154,7 +135,6 @@ fun achievementTitleRes(id: String): Int = when (id) {
 fun achievementDescRes(id: String): Int = when (id) {
     "first_goal" -> R.string.ach2_first_goal_desc
     "first_contribution" -> R.string.ach2_first_contribution_desc
-    "name_your_pet" -> R.string.ach2_name_your_pet_desc
     "say_your_name" -> R.string.ach2_say_your_name_desc
     "streak_2" -> R.string.ach2_streak_2_desc
     "streak_3" -> R.string.ach2_streak_3_desc
@@ -181,16 +161,10 @@ fun achievementDescRes(id: String): Int = when (id) {
     "three_categories" -> R.string.ach2_three_categories_desc
     "add_friend" -> R.string.ach2_add_friend_desc
     "custom_milestones" -> R.string.ach2_custom_milestones_desc
-    "collect_5" -> R.string.ach2_collect_5_desc
-    "collect_15" -> R.string.ach2_collect_15_desc
-    "collect_40" -> R.string.ach2_collect_40_desc
-    "collect_80" -> R.string.ach2_collect_80_desc
-    "collect_120" -> R.string.ach2_collect_120_desc
-    "first_scout" -> R.string.ach2_first_scout_desc
-    "first_guardian" -> R.string.ach2_first_guardian_desc
-    "family_complete" -> R.string.ach2_family_complete_desc
-    "guardians_3" -> R.string.ach2_guardians_3_desc
-    "families_complete_5" -> R.string.ach2_families_complete_5_desc
+    "first_week" -> R.string.ach2_first_week_desc
+    "emergency_fund" -> R.string.ach2_emergency_fund_desc
+    "long_term_plan" -> R.string.ach2_long_term_plan_desc
+    "on_pace" -> R.string.ach2_on_pace_desc
     "challenge_accepted" -> R.string.ach2_challenge_accepted_desc
     "challenge_done" -> R.string.ach2_challenge_done_desc
     "challenges_done_3" -> R.string.ach2_challenges_done_3_desc
@@ -217,7 +191,6 @@ fun achievementDescRes(id: String): Int = when (id) {
 fun trophyDrawableRes(id: String): Int = when (id) {
     "first_goal" -> R.drawable.trophy_first_goal
     "first_contribution" -> R.drawable.trophy_first_contribution
-    "name_your_pet" -> R.drawable.trophy_name_your_pet
     "say_your_name" -> R.drawable.trophy_say_your_name
     "streak_2" -> R.drawable.trophy_streak_2
     "streak_3" -> R.drawable.trophy_streak_3
@@ -244,16 +217,10 @@ fun trophyDrawableRes(id: String): Int = when (id) {
     "three_categories" -> R.drawable.trophy_three_categories
     "add_friend" -> R.drawable.trophy_add_friend
     "custom_milestones" -> R.drawable.trophy_custom_milestones
-    "collect_5" -> R.drawable.trophy_collect_5
-    "collect_15" -> R.drawable.trophy_collect_15
-    "collect_40" -> R.drawable.trophy_collect_40
-    "collect_80" -> R.drawable.trophy_collect_80
-    "collect_120" -> R.drawable.trophy_collect_120
-    "first_scout" -> R.drawable.trophy_first_scout
-    "first_guardian" -> R.drawable.trophy_first_guardian
-    "family_complete" -> R.drawable.trophy_family_complete
-    "guardians_3" -> R.drawable.trophy_guardians_3
-    "families_complete_5" -> R.drawable.trophy_families_complete_5
+    "first_week" -> R.drawable.trophy_first_week
+    "emergency_fund" -> R.drawable.trophy_emergency_fund
+    "long_term_plan" -> R.drawable.trophy_long_term_plan
+    "on_pace" -> R.drawable.trophy_on_pace
     "challenge_accepted" -> R.drawable.trophy_challenge_accepted
     "challenge_done" -> R.drawable.trophy_challenge_done
     "challenges_done_3" -> R.drawable.trophy_challenges_done_3
@@ -276,28 +243,3 @@ fun trophyDrawableRes(id: String): Int = when (id) {
     else -> 0
 }
 
-@StringRes
-fun rewardNameRes(id: String): Int = when (id) {
-    "theme_aurora" -> R.string.reward_theme_aurora
-    "theme_graphite" -> R.string.reward_theme_graphite
-    "theme_dusk" -> R.string.reward_theme_dusk
-    "frame_thin" -> R.string.reward_frame_thin
-    "frame_double" -> R.string.reward_frame_double
-    "frame_emerald" -> R.string.reward_frame_emerald
-    "frame_halo" -> R.string.reward_frame_halo
-    "scene_meadow" -> R.string.reward_scene_meadow
-    "scene_night" -> R.string.reward_scene_night
-    "scene_dunes" -> R.string.reward_scene_dunes
-    "scene_reef" -> R.string.reward_scene_reef
-    "scene_peak" -> R.string.reward_scene_peak
-    "scene_aurora" -> R.string.reward_scene_aurora
-    "fx_soft_confetti" -> R.string.reward_fx_soft_confetti
-    "fx_sparkle" -> R.string.reward_fx_sparkle
-    "fx_glow" -> R.string.reward_fx_glow
-    "acc_scarf" -> R.string.reward_acc_scarf
-    "acc_glasses" -> R.string.reward_acc_glasses
-    "acc_hat" -> R.string.reward_acc_hat
-    "acc_cape" -> R.string.reward_acc_cape
-    "acc_crown" -> R.string.reward_acc_crown
-    else -> 0
-}

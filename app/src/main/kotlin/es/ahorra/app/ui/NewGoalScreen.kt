@@ -46,8 +46,6 @@ import es.ahorra.app.ui.theme.OnBrand
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import es.ahorra.app.data.RepoState
 import es.ahorra.core.AppState
-import es.ahorra.core.Pets
-import es.ahorra.core.Rarity
 import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -96,15 +94,8 @@ fun NewGoalScreen(vm: AhorraViewModel, onBack: () -> Unit) {
     var monthsText by rememberSaveable { mutableStateOf("12") }
     var dayText by rememberSaveable { mutableStateOf(minOf(today.dayOfMonth, 28).toString()) }
     var error by remember { mutableStateOf<Reason?>(null) }
-    var petName by rememberSaveable { mutableStateOf("") }
     var submitting by remember { mutableStateOf(false) }
-    var stage by rememberSaveable { mutableStateOf(0) } // 0 = formulario, 1 = nace, 2 = nacido
-    val hold = remember { Animatable(0f) }
-    val scope = rememberCoroutineScope()
     val haptic = LocalHapticFeedback.current
-    val repoState by vm.repoState.collectAsStateWithLifecycle()
-    // La especie del huevo depende solo del ahorro total: se fija ahora y es la misma que asignará el núcleo al crear el objetivo.
-    val species = remember(goalId) { Pets.speciesForNewGoal((repoState as? RepoState.Ready)?.data ?: AppState()) }
 
     val target = MoneyMath.parseToMinor(targetText, currency)
     val months = monthsText.toIntOrNull()
@@ -115,21 +106,21 @@ fun NewGoalScreen(vm: AhorraViewModel, onBack: () -> Unit) {
         day != null && day in 1..31
     val preview = if (valid) PlanCalculator.buildSchedule(target!!, today, months!!, day!!) else emptyList()
 
-    fun hatch() {
-        if (!valid || submitting || stage != 0) return
+    fun create() {
+        if (!valid || submitting) return
         submitting = true
         val goal = Goal(
             id = goalId, name = purpose, targetMinor = target!!, currencyCode = currency,
-            startDate = today, months = months!!, paymentDay = day!!, icon = icon, petName = petName.trim(),
+            startDate = today, months = months!!, paymentDay = day!!, icon = icon,
         )
         vm.submit({ Ledger.createGoal(it, goal) }) { result ->
             submitting = false
             when (result) {
-                is LedgerResult.Ok -> stage = 1
-                is LedgerResult.Rejected -> {
-                    error = result.reason
-                    scope.launch { hold.snapTo(0f) }
+                is LedgerResult.Ok -> {
+                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    onBack()
                 }
+                is LedgerResult.Rejected -> error = result.reason
             }
         }
     }
@@ -222,98 +213,15 @@ fun NewGoalScreen(vm: AhorraViewModel, onBack: () -> Unit) {
             Text(stringResource(R.string.newgoal_hint), style = MaterialTheme.typography.bodySmall)
             error?.let { Text(stringResource(it.messageRes()), color = MaterialTheme.colorScheme.error) }
 
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                AppIcon(Glyph.Egg, size = 22.dp, tint = LocalBrand.current.accentText)
-                Text(stringResource(R.string.hatch_section), style = MaterialTheme.typography.titleMedium)
-            }
-            Text(stringResource(R.string.hatch_section_body), style = MaterialTheme.typography.bodySmall)
-            OutlinedTextField(
-                value = petName,
-                onValueChange = { petName = it.take(Limits.MAX_PET_NAME) },
-                label = { Text(stringResource(R.string.field_pet_name)) },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
-            )
-
-            HoldToHatchButton(
-                enabled = valid && !submitting && stage == 0,
-                hold = hold,
-                onHaptic = { haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove) },
-                onComplete = {
-                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                    hatch()
-                },
+            PremiumButton(
+                text = stringResource(R.string.newgoal_create),
+                onClick = { create() },
+                enabled = valid && !submitting,
             )
             if (!valid) {
-                Text(stringResource(R.string.hatch_fill_first), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(stringResource(R.string.newgoal_fill_first), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
-    if (stage == 0 && hold.value > 0.02f) HatchHoldStage(hold.value)
-    if (stage >= 1) HatchCeremony(species, petName.trim(), stage, onShown = { stage = 2 }, onDone = onBack)
-    }
-}
-
-/** Botón que hay que mantener pulsado: una barra de tinta que se llena de oro, sin adornos. */
-@Composable
-private fun HoldToHatchButton(
-    enabled: Boolean,
-    hold: Animatable<Float, androidx.compose.animation.core.AnimationVector1D>,
-    onHaptic: () -> Unit,
-    onComplete: () -> Unit,
-) {
-    val scope = rememberCoroutineScope()
-    val label = stringResource(R.string.hatch_hold)
-    val a11y = stringResource(R.string.hatch_a11y)
-    val shape = RoundedCornerShape(18.dp)
-    val progress = hold.value
-    Box(
-        Modifier
-            .fillMaxWidth()
-            .height(62.dp)
-            .clip(shape)
-            .background(if (enabled) Ink else MaterialTheme.colorScheme.surfaceVariant)
-            .border(
-                BorderStroke(0.8.dp, if (enabled) Brass.copy(alpha = 0.8f) else MaterialTheme.colorScheme.outlineVariant),
-                shape,
-            )
-            .semantics { if (enabled) onClick(a11y) { onComplete(); true } }
-            .pointerInput(enabled) {
-                detectTapGestures(onPress = {
-                    if (!enabled) return@detectTapGestures
-                    onHaptic()
-                    val job = scope.launch {
-                        hold.animateTo(1f, tween(1800, easing = LinearEasing))
-                        onComplete()
-                    }
-                    tryAwaitRelease()
-                    if (hold.value < 1f) {
-                        job.cancel()
-                        scope.launch { hold.animateTo(0f, tween(350)) }
-                    }
-                })
-            },
-        contentAlignment = Alignment.Center,
-    ) {
-        Canvas(Modifier.fillMaxSize()) {
-            val w = size.width * progress
-            if (w > 0f) {
-                drawRect(
-                    Brush.horizontalGradient(listOf(Champagne, Brass), 0f, size.width),
-                    size = androidx.compose.ui.geometry.Size(w, size.height),
-                )
-                // Filo de luz en el borde de avance.
-                drawRect(
-                    Color.White.copy(alpha = 0.8f),
-                    topLeft = Offset(w - 1.5.dp.toPx(), 0f),
-                    size = androidx.compose.ui.geometry.Size(1.5.dp.toPx(), size.height),
-                )
-            }
-        }
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            val tint = if (!enabled) MaterialTheme.colorScheme.onSurfaceVariant else if (progress > 0.55f) OnBrand else Champagne
-            AppIcon(Glyph.Egg, size = 22.dp, tint = tint, strokeWidth = 2f)
-            Text(label, style = MaterialTheme.typography.titleMedium, color = tint)
-        }
     }
 }

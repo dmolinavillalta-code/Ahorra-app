@@ -78,7 +78,7 @@ fun CollectionScreen(data: AppState) {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(stringResource(R.string.collection_title), style = MaterialTheme.typography.headlineMedium)
                 Text(
-                    stringResource(R.string.collection_progress, unlocked.size, total) + "  ·  " + stringResource(R.string.profile_xp, Trophies.xp(data)),
+                    stringResource(R.string.collection_progress, unlocked.size, total),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 LinearProgressIndicator(progress = { unlocked.size / total.toFloat() }, modifier = Modifier.fillMaxWidth())

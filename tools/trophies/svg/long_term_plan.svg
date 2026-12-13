@@ -14,7 +14,5 @@
 <ellipse cx="128" cy="226" rx="86" ry="12" fill="#000" opacity=".45" filter="url(#blur)"/>
 <path d="M64 206 H192 L202 222 H54Z" fill="url(#pl)"/><rect x="54" y="222" width="148" height="10" rx="3" fill="url(#plt)"/>
 <path d="M64 206 H192" stroke="#B9C2CB" stroke-opacity=".5" stroke-width="1.5"/>
-<g><circle cx="128" cy="108" r="64" fill="url(#rs)"/><circle cx="128" cy="108" r="64" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.6"/>
-<ellipse cx="108" cy="78" rx="22" ry="11" fill="#fff" fill-opacity=".4" transform="rotate(-32 108 78)" filter="url(#blur2)"/>
-<ellipse cx="128" cy="108" rx="64" ry="14" fill="none" stroke="url(#mv)" stroke-width="6" transform="rotate(-16 128 108)" opacity=".9"/>
-<path d="M92 186 C96 170 160 170 164 186 L172 206 H84Z" fill="url(#m)"/></g><g transform="translate(128,108) scale(1.0)"><g transform="translate(0.8,1.2)" opacity=".55" fill="#B9C2CB" stroke="#B9C2CB"><text x="0" y="12.2" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="800" font-size="34" stroke="none">5</text></g><g fill="#07090B" stroke="#07090B"><text x="0" y="12.2" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="800" font-size="34" stroke="none">5</text></g></g></svg>
+<g><path d="M58 198 V108 C58 52 198 52 198 108 V198 H162 V112 C162 88 94 88 94 112 V198Z" fill="url(#m)"/>
+<path d="M58 198 V108 C58 52 198 52 198 108" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.6"/><circle cx="128" cy="52" r="10" fill="url(#rs)"/></g></svg>

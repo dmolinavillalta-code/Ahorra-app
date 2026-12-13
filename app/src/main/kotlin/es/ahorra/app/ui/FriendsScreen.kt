@@ -54,14 +54,13 @@ import es.ahorra.core.FriendCard
 import es.ahorra.core.Friends
 import es.ahorra.core.Ledger
 import es.ahorra.core.LedgerResult
-import es.ahorra.core.Pets
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.util.UUID
 
 /**
  * Pestaña "Amigos". Sin servidor ni cuentas: cada persona comparte su tarjeta (solo datos de juego: nivel, racha,
- * mascotas; nunca importes ni nombres de objetivos) y el amigo la pega aquí. Se puede visitar a cada amigo deslizando.
+ * trofeos; nunca importes ni nombres de objetivos) y el amigo la pega aquí. Se puede visitar a cada amigo deslizando.
  */
 @Composable
 fun FriendsScreen(data: AppState, vm: AhorraViewModel) {
@@ -239,38 +238,6 @@ private fun FriendProfile(card: FriendCard, onRemove: () -> Unit) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 StatPill(stringResource(R.string.streak_best, card.bestStreak), Glyph.Flame)
                 StatPill(stringResource(R.string.friends_achievements, card.achievements), Glyph.Medal)
-            }
-            Text(
-                stringResource(R.string.friends_companions),
-                style = MaterialTheme.typography.labelLarge,
-            )
-            if (card.companions.isEmpty()) {
-                Text(stringResource(R.string.friends_no_companions), style = MaterialTheme.typography.bodySmall)
-            } else {
-                LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    items(card.companions) { companion ->
-                        val species = Pets.species(companion.speciesId) ?: return@items
-                        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(vertical = 4.dp)) {
-                            PetAvatar(species, 84.dp, stage = companion.stage)
-                            Text(
-                                companion.petName.ifBlank { species.stageName(companion.stage) },
-                                style = MaterialTheme.typography.labelMedium,
-                                maxLines = 1,
-                            )
-                            RarityChip(species.rarity)
-                        }
-                    }
-                }
-            }
-            Text(
-                stringResource(R.string.pets_collection_count, card.collection.size, Pets.allForms.size),
-                style = MaterialTheme.typography.labelLarge,
-            )
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                items(Pets.all) { sp ->
-                    val stageFound = sp.forms.indexOfLast { it.id in card.collection }
-                    PetAvatar(sp, 40.dp, animate = false, discovered = stageFound >= 0, stage = stageFound.coerceAtLeast(0))
-                }
             }
             TextButton(onClick = onRemove, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.friends_remove), color = MaterialTheme.colorScheme.error)

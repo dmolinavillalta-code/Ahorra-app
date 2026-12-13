@@ -38,8 +38,7 @@ import androidx.compose.foundation.layout.width
 import java.time.LocalDate
 
 /**
- * Pestaña "Perfil": Centro de progreso (4 dimensiones) y acceso a logros, nivel y retos, tienda, amigos y ajustes.
- * Los puntos virtuales se muestran siempre aparte de los importes registrados.
+ * Pestaña "Perfil": Centro de progreso (4 dimensiones) y acceso a trofeos, nivel y retos, amigos y ajustes.
  */
 @Composable
 fun ProfileScreen(
@@ -57,7 +56,6 @@ fun ProfileScreen(
     val title = when (page) {
         "achievements" -> R.string.profile_link_achievements
         "levels" -> R.string.profile_link_levels
-        "creatures" -> R.string.profile_link_creatures
         "friends" -> R.string.profile_link_friends
         else -> R.string.profile_link_settings
     }
@@ -70,7 +68,6 @@ fun ProfileScreen(
             when (page) {
                 "achievements" -> AchievementCatalogScreen(data)
                 "levels" -> AchievementsScreen(data, vm)
-                "creatures" -> PetsScreen(data, vm)
                 "friends" -> FriendsScreen(data, vm)
                 else -> SettingsScreen(data, vm, onPinMode, onWiped)
             }
@@ -128,21 +125,13 @@ private fun ProfileHome(data: AppState, onOpen: (String) -> Unit) {
         }
         item {
             DimensionCard(R.string.profile_collection) {
-                Text(stringResource(R.string.profile_forms, pc.collection.discoveredForms, pc.collection.totalForms))
-                Text(stringResource(R.string.profile_families, pc.collection.completeFamilies, pc.collection.totalFamilies))
-                Text(stringResource(R.string.profile_evolved, pc.collection.evolvedForms))
-            }
-        }
-        item {
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(stringResource(R.string.profile_xp, Trophies.xp(data)), style = MaterialTheme.typography.titleMedium)
-                Note(R.string.profile_xp_note)
+                Text(stringResource(R.string.profile_trophies, pc.trophies.unlocked, pc.trophies.total))
+                Text(stringResource(R.string.profile_flagships, pc.trophies.flagshipsUnlocked, pc.trophies.flagshipsTotal))
             }
         }
         listOf(
             "achievements" to R.string.profile_link_achievements,
             "levels" to R.string.profile_link_levels,
-            "creatures" to R.string.profile_link_creatures,
             "friends" to R.string.profile_link_friends,
             "settings" to R.string.profile_link_settings,
         ).forEach { (key, label) ->

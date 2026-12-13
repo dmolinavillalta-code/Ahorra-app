@@ -359,7 +359,7 @@ fun ConfettiBurst(trigger: Int, modifier: Modifier = Modifier) {
 
 /** Evolución real frente al plan. Se revela de izquierda a derecha al aparecer. */
 @Composable
-fun EvolutionChart(
+fun ProgressChart(
     series: GoalSeries,
     targetMinor: Long,
     description: String,

@@ -5,11 +5,8 @@ import android.net.Uri
 import androidx.annotation.StringRes
 import es.ahorra.app.R
 import es.ahorra.core.Accent
-import es.ahorra.core.Achievement
 import es.ahorra.core.ChallengeType
 import es.ahorra.core.MoneyMath
-import es.ahorra.core.Rarity
-import es.ahorra.core.Species
 import es.ahorra.core.Reason
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -67,22 +64,6 @@ fun goalEmoji(key: String): String = when (key) {
     else -> "🎯"
 }
 
-fun Achievement.emoji(): String = when (this) {
-    Achievement.FIRST_GOAL -> "🌱"
-    Achievement.FIRST_CONTRIBUTION -> "🪙"
-    Achievement.EXTRA_CONTRIBUTION -> "⚡"
-    Achievement.STREAK_3 -> "🔥"
-    Achievement.STREAK_6 -> "🚀"
-    Achievement.STREAK_12 -> "👑"
-    Achievement.PERCENT_25 -> "🌤️"
-    Achievement.HALFWAY -> "⛰️"
-    Achievement.PERCENT_75 -> "🏔️"
-    Achievement.GOAL_COMPLETED -> "🏆"
-    Achievement.TEN_CONTRIBUTIONS -> "🔟"
-    Achievement.TWO_GOALS -> "🎯"
-    Achievement.CHALLENGE_DONE -> "🎖️"
-}
-
 @StringRes
 fun ChallengeType.titleRes(): Int = when (this) {
     ChallengeType.EXTRA -> R.string.challenge_extra_title
@@ -132,23 +113,6 @@ fun Reason.messageRes(): Int = when (this) {
 }
 
 @StringRes
-fun Achievement.labelRes(): Int = when (this) {
-    Achievement.FIRST_GOAL -> R.string.ach_first_goal
-    Achievement.FIRST_CONTRIBUTION -> R.string.ach_first_contribution
-    Achievement.EXTRA_CONTRIBUTION -> R.string.ach_extra
-    Achievement.STREAK_3 -> R.string.ach_streak_3
-    Achievement.STREAK_6 -> R.string.ach_streak_6
-    Achievement.STREAK_12 -> R.string.ach_streak_12
-    Achievement.PERCENT_25 -> R.string.ach_percent_25
-    Achievement.HALFWAY -> R.string.ach_halfway
-    Achievement.PERCENT_75 -> R.string.ach_percent_75
-    Achievement.GOAL_COMPLETED -> R.string.ach_completed
-    Achievement.TEN_CONTRIBUTIONS -> R.string.ach_ten
-    Achievement.TWO_GOALS -> R.string.ach_two_goals
-    Achievement.CHALLENGE_DONE -> R.string.ach_challenge
-}
-
-@StringRes
 fun Accent.labelRes(): Int = when (this) {
     Accent.TEAL -> R.string.accent_teal
     Accent.INDIGO -> R.string.accent_indigo
@@ -156,22 +120,6 @@ fun Accent.labelRes(): Int = when (this) {
     Accent.ROSE -> R.string.accent_rose
     Accent.EMERALD -> R.string.accent_emerald
     Accent.VIOLET -> R.string.accent_violet
-}
-
-@StringRes
-fun Rarity.labelRes(): Int = when (this) {
-    Rarity.COMMON -> R.string.rarity_common
-    Rarity.RARE -> R.string.rarity_rare
-    Rarity.EPIC -> R.string.rarity_epic
-    Rarity.LEGENDARY -> R.string.rarity_legendary
-}
-
-@StringRes
-fun Rarity.howRes(): Int = when (this) {
-    Rarity.COMMON -> R.string.rarity_how_common
-    Rarity.RARE -> R.string.rarity_how_rare
-    Rarity.EPIC -> R.string.rarity_how_epic
-    Rarity.LEGENDARY -> R.string.rarity_how_legendary
 }
 
 private const val MAX_IMPORT_BYTES = 10 * 1024 * 1024

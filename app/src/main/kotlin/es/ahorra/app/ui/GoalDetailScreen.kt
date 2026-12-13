@@ -56,11 +56,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import es.ahorra.app.R
 import es.ahorra.app.ui.theme.LocalBrand
-import es.ahorra.core.Achievement
 import es.ahorra.core.AppState
 import es.ahorra.core.Contribution
 import es.ahorra.core.ContributionKind
-import es.ahorra.core.Gamification
 import es.ahorra.core.Goal
 import es.ahorra.core.GoalStatus
 import es.ahorra.core.Ledger
@@ -68,7 +66,6 @@ import es.ahorra.core.LedgerResult
 import es.ahorra.core.Limits
 import es.ahorra.core.MoneyMath
 import es.ahorra.core.PlanCalculator
-import es.ahorra.core.Pets
 import es.ahorra.core.ProgressSeries
 import es.ahorra.core.Reason
 import java.time.LocalDate
@@ -94,8 +91,6 @@ fun GoalDetailScreen(data: AppState, vm: AhorraViewModel, goalId: String, onBack
     val schedule = remember(goal) { PlanCalculator.schedule(goal) }
     val series = remember(data, goal) { ProgressSeries.build(goal, data.contributions, today) }
     val next = PlanCalculator.nextPayment(goal, saved, today)
-    val pet = Pets.companionOf(data, goal)
-    val petStage = Pets.stageOf(data, goal)
     val basisPoints = PlanCalculator.progressBasisPoints(saved, goal.targetMinor)
 
     var showForm by remember { mutableStateOf(false) }
@@ -108,9 +103,6 @@ fun GoalDetailScreen(data: AppState, vm: AhorraViewModel, goalId: String, onBack
     var showCelebration by remember { mutableStateOf(false) }
     var errorReason by remember { mutableStateOf<Reason?>(null) }
     var confetti by remember { mutableIntStateOf(0) }
-    var newAchievements by remember { mutableStateOf<List<Achievement>>(emptyList()) }
-    var evolvedTo by remember { mutableStateOf<Pair<es.ahorra.core.Species, Int>?>(null) }
-    var unlockedSpecies by remember { mutableStateOf<List<es.ahorra.core.Species>>(emptyList()) }
 
     LaunchedEffect(goal.status) {
         if (goal.status == GoalStatus.COMPLETED && !celebrated) {
@@ -143,7 +135,7 @@ fun GoalDetailScreen(data: AppState, vm: AhorraViewModel, goalId: String, onBack
                     ) {
                         ProgressRing(fraction = basisPoints / 10_000f, diameter = 190.dp, strokeWidth = 16.dp) {
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                PetAvatar(pet, 104.dp)
+                                AppIcon(goalGlyph(goal.icon), size = 44.dp, tint = OnBrand)
                                 Text(
                                     stringResource(R.string.home_progress, basisPoints / 100),
                                     color = OnBrand,
@@ -151,11 +143,6 @@ fun GoalDetailScreen(data: AppState, vm: AhorraViewModel, goalId: String, onBack
                                 )
                             }
                         }
-                        Text(
-                            goal.petName.ifBlank { pet.stageName(petStage) } + " · " + stringResource(pet.rarity.labelRes()),
-                            color = OnBrand,
-                            style = MaterialTheme.typography.titleMedium,
-                        )
                         AnimatedMoney(saved, goal.currencyCode, MaterialTheme.typography.displaySmall, color = OnBrand)
                         Text(
                             stringResource(R.string.home_of_target, money(goal.targetMinor, goal.currencyCode)),
@@ -228,7 +215,7 @@ fun GoalDetailScreen(data: AppState, vm: AhorraViewModel, goalId: String, onBack
                         ) {
                             Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                                 Text(stringResource(R.string.chart_title), style = MaterialTheme.typography.titleMedium)
-                                EvolutionChart(
+                                ProgressChart(
                                     series = series,
                                     targetMinor = goal.targetMinor,
                                     description = stringResource(R.string.chart_description, money(saved, goal.currencyCode), money(goal.targetMinor, goal.currencyCode)),
@@ -324,9 +311,6 @@ fun GoalDetailScreen(data: AppState, vm: AhorraViewModel, goalId: String, onBack
             onConfirm = { p ->
                 showForm = false
                 val now = LocalDate.now()
-                val before = Gamification.achievements(data, now)
-                val stageBefore = Pets.stageOf(data, goal)
-                val collectionBefore = data.collection.toSet()
                 val contribution = Contribution(
                     id = contributionId,
                     goalId = goal.id,
@@ -340,14 +324,6 @@ fun GoalDetailScreen(data: AppState, vm: AhorraViewModel, goalId: String, onBack
                         is LedgerResult.Ok -> {
                             contributionId = UUID.randomUUID().toString()
                             if (result.changed) {
-                                val after = Gamification.achievements(result.state, now)
-                                newAchievements = (after - before).toList().sorted()
-                                val goalAfter = result.state.goals.firstOrNull { it.id == goal.id }
-                                if (goalAfter != null) {
-                                    val stageAfter = Pets.stageOf(result.state, goalAfter)
-                                    if (stageAfter > stageBefore) evolvedTo = Pets.companionOf(result.state, goalAfter) to stageAfter
-                                }
-                                unlockedSpecies = result.state.collection.filter { it !in collectionBefore && it.endsWith("-1") }.mapNotNull(Pets::familyOfForm)
                                 confetti++
                                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                             }
@@ -394,32 +370,8 @@ fun GoalDetailScreen(data: AppState, vm: AhorraViewModel, goalId: String, onBack
             },
         )
     }
-    val evolved = evolvedTo
     if (showCelebration) {
-        FinalCeremony(
-            species = pet,
-            petName = goal.petName,
-            goalName = goal.name,
-            savedText = money(saved, goal.currencyCode),
-            completed = true,
-        ) {
-            showCelebration = false
-            evolvedTo = null
-        }
-    } else if (evolved != null && evolved.second >= 2) {
-        FinalCeremony(
-            species = evolved.first,
-            petName = goal.petName,
-            goalName = goal.name,
-            savedText = money(saved, goal.currencyCode),
-            completed = false,
-        ) { evolvedTo = null }
-    } else if (evolved != null) {
-        EvolutionDialog(evolved.first, evolved.second, goal.petName) { evolvedTo = null }
-    } else if (unlockedSpecies.isNotEmpty()) {
-        SpeciesUnlockedDialog(unlockedSpecies) { unlockedSpecies = emptyList() }
-    } else if (newAchievements.isNotEmpty()) {
-        AchievementDialog(newAchievements) { newAchievements = emptyList() }
+        GoalCompleteCeremony(goalName = goal.name, savedText = money(saved, goal.currencyCode)) { showCelebration = false }
     }
     errorReason?.let { reason ->
         MessageDialog(stringResource(reason.messageRes())) { errorReason = null }
@@ -490,98 +442,5 @@ private fun EditPlanDialog(
             }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
-    )
-}
-
-/** Especies nuevas desbloqueadas por el ahorro total con esta aportación. */
-@Composable
-private fun SpeciesUnlockedDialog(species: List<es.ahorra.core.Species>, onDismiss: () -> Unit) {
-    var visible by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) { visible = true }
-    val scale by animateFloatAsState(
-        targetValue = if (visible) 1f else 0.2f,
-        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessLow),
-        label = "unlocked",
-    )
-    val top = species.last()
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.species_unlocked_title)) },
-        text = {
-            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Box(Modifier.scale(scale)) { PetAvatar(top, 150.dp, stage = 2) }
-                Text(top.lineName(), style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    RarityChip(top.rarity)
-                    ElementChip(top.element)
-                }
-                Text(
-                    stringResource(R.string.species_unlocked_body, majorMoney(top.unlockMajor)) +
-                        if (species.size > 1) "\n" + stringResource(R.string.species_unlocked_more, species.size - 1) else "",
-                    textAlign = TextAlign.Center,
-                )
-            }
-        },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_ok)) } },
-    )
-}
-
-/** La mascota ha pasado a su siguiente fase evolutiva (siempre dentro de su propia línea). */
-@Composable
-private fun EvolutionDialog(species: es.ahorra.core.Species, stage: Int, petName: String, onDismiss: () -> Unit) {
-    var visible by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) { visible = true }
-    val scale by animateFloatAsState(
-        targetValue = if (visible) 1f else 0.2f,
-        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessLow),
-        label = "evolution",
-    )
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.evolution_title)) },
-        text = {
-            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Box(Modifier.scale(scale)) { PetAvatar(species, 150.dp, stage = stage) }
-                Text(
-                    petName.ifBlank { species.stageName(stage) },
-                    style = MaterialTheme.typography.titleLarge,
-                    textAlign = TextAlign.Center,
-                )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    RarityChip(species.rarity)
-                    ElementChip(species.element)
-                }
-                Text(
-                    stringResource(R.string.evolution_stage_body, species.stageName(stage), stringResource(stageLabelRes(stage))),
-                    textAlign = TextAlign.Center,
-                )
-            }
-        },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_ok)) } },
-    )
-}
-
-/** Logros recién conseguidos con esta aportación. */
-@Composable
-private fun AchievementDialog(achievements: List<Achievement>, onDismiss: () -> Unit) {
-    var visible by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) { visible = true }
-    val scale by animateFloatAsState(
-        targetValue = if (visible) 1f else 0.3f,
-        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessLow),
-        label = "achievement",
-    )
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.achievement_new_title)) },
-        text = {
-            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                achievements.forEach { a ->
-                    GlyphBadge(a.glyph(), size = 76.dp, modifier = Modifier.scale(scale))
-                    Text(stringResource(a.labelRes()), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
-                }
-            }
-        },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_ok)) } },
     )
 }

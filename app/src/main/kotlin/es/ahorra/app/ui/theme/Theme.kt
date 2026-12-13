@@ -49,7 +49,7 @@ val TabularNumbers = TextStyle(fontFeatureSettings = "tnum")
 /** Tinta cálida: texto y trazos sobre las superficies con degradado champán (contraste alto). */
 val OnBrand = Color(0xFF080D14)
 
-/** Tinta profunda de las superficies oscuras (tarjeta principal, pantalla de carga, eclosión). */
+/** Tinta profunda de las superficies oscuras (tarjeta principal, pantalla de carga). */
 val Ink = Color(0xFF101925)
 val InkRaised = Color(0xFF192536)
 

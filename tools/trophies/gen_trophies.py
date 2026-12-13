@@ -238,7 +238,7 @@ BASES = dict(cup=b_cup, goblet=b_goblet, shield=b_shield, star=b_star, crown=b_c
 
 # id: (base, emblema)
 SPEC = {
- "first_goal": ("flag", "none"), "first_contribution": ("coins", "none"), "name_your_pet": ("medal", "tag"), "say_your_name": ("medal", "person"),
+ "first_goal": ("flag", "none"), "first_contribution": ("coins", "none"), "say_your_name": ("medal", "person"),
  "streak_2": ("calendar", "t:2"), "streak_3": ("flame", "t:3"), "streak_6": ("hourglass", "t:6"), "streak_12": ("wreath", "t:12"), "streak_24": ("crown", "t:24"),
  "contribs_10": ("calendar", "t:10"), "contribs_50": ("chart", "none"), "contribs_100": ("obelisk", "t:100"), "days_30": ("hourglass", "t:30"),
  "goal_25": ("flag", "t:25"), "goal_50": ("compass", "none"), "goal_75": ("arch", "t:75"), "goal_done": ("cup", "check"),
@@ -246,13 +246,14 @@ SPEC = {
  "extra_contribution": ("gem", "plus"), "note_added": ("book", "none"), "early_bird": ("orb", "sun"), "three_in_a_month": ("medal", "t:3"),
  "two_goals": ("podium", "t:2"), "own_icon": ("gem", "star"), "describe_goal": ("book", "none"), "three_categories": ("shield", "t:3"),
  "add_friend": ("wreath", "heart"), "custom_milestones": ("target", "none"),
- "collect_5": ("orb", "t:5"), "collect_15": ("medal", "t:15"), "collect_40": ("wreath", "t:40"), "collect_80": ("wings", "t:80"), "collect_120": ("crown", "t:120"),
- "first_scout": ("key", "none"), "first_guardian": ("shield", "star"), "family_complete": ("wreath", "t:3"), "guardians_3": ("podium", "star"), "families_complete_5": ("wings", "t:5"),
+ 
+ 
  "challenge_accepted": ("target", "none"), "challenge_done": ("goblet", "check"), "challenges_done_3": ("goblet", "t:3"), "challenges_done_10": ("goblet", "t:10"),
  "level_3": ("star", "t:3"), "level_5": ("medal", "star"), "level_8": ("obelisk", "t:8"),
  "rest_is_progress": ("orb", "moon"), "year_together": ("arch", "t:1"),
  "leap_day": ("calendar", "t:29"), "new_year": ("flame", "t:1"), "comeback": ("wings", "return"), "tidy_up": ("book", "check"),
- "first_milestone": ("medal", "t:5%"), "discipline": ("pillar", "none"), "achievement": ("cup", "star"),
+ "first_milestone": ("medal", "t:5%"), "first_week": ("calendar", "t:7"), "emergency_fund": ("shield", "plus"), "long_term_plan": ("arch", "t:12"), "on_pace": ("compass", "check"),
+ "discipline": ("pillar", "none"), "achievement": ("cup", "star"),
  "growth": ("sprout", "none"), "consistency": ("chain", "none"), "prestige": ("crown", "star"),
 }
 

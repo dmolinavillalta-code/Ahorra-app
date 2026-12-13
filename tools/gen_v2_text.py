@@ -2,7 +2,7 @@
 """Genera, desde una única tabla, los textos ES/EN de logros, recompensas y categorías de GOMV v2:
   - app/src/main/res/values/strings_v2.xml y values-en/strings_v2.xml
   - app/src/main/kotlin/es/ahorra/app/ui/GeneratedText.kt (mapas id -> R.string, compatibles con R8/shrinkResources)
-  - docs/ACHIEVEMENT_CATALOG.md y docs/REWARD_CATALOG.md
+  - docs/ACHIEVEMENT_CATALOG.md 
 Comprueba además que los ids de la tabla coinciden EXACTAMENTE con los del núcleo Kotlin. Salida != 0 si no."""
 import re, sys, pathlib
 from xml.sax.saxutils import escape
@@ -13,7 +13,6 @@ root = pathlib.Path(__file__).resolve().parent.parent
 ACH = {
  "first_goal": ("Primer objetivo", "Creaste tu primer objetivo.", "First goal", "You created your first goal."),
  "first_contribution": ("Primera aportación", "Registraste tu primera aportación.", "First contribution", "You logged your first contribution."),
- "name_your_pet": ("Un nombre propio", "Pusiste nombre a una compañera.", "A name of its own", "You named a companion."),
  "say_your_name": ("Encantados", "Le dijiste a GOMV cómo llamarte.", "Nice to meet you", "You told GOMV what to call you."),
  "streak_2": ("Dos meses seguidos", "Registraste aportaciones dos meses seguidos.", "Two months in a row", "You logged contributions two months running."),
  "streak_3": ("Tres meses seguidos", "Tres meses seguidos con alguna aportación.", "Three months in a row", "Three months running with a contribution."),
@@ -40,16 +39,10 @@ ACH = {
  "three_categories": ("Tres categorías", "Tienes objetivos en tres categorías distintas.", "Three categories", "You have goals in three different categories."),
  "add_friend": ("Primer amigo", "Añadiste la tarjeta de un amigo.", "First friend", "You added a friend's card."),
  "custom_milestones": ("Hitos a tu medida", "Personalizaste los hitos de un objetivo.", "Milestones your way", "You customised a goal's milestones."),
- "collect_5": ("Cinco descubiertas", "Descubriste 5 criaturas.", "Five discovered", "You discovered 5 creatures."),
- "collect_15": ("Quince descubiertas", "Descubriste 15 criaturas.", "Fifteen discovered", "You discovered 15 creatures."),
- "collect_40": ("Cuarenta descubiertas", "Descubriste 40 criaturas.", "Forty discovered", "You discovered 40 creatures."),
- "collect_80": ("Ochenta descubiertas", "Descubriste 80 criaturas.", "Eighty discovered", "You discovered 80 creatures."),
- "collect_120": ("Colección completa", "Descubriste las 120 formas.", "Complete collection", "You discovered all 120 forms."),
- "first_scout": ("Primera evolución", "Una compañera evolucionó a Vigía.", "First evolution", "A companion evolved into a Scout."),
- "first_guardian": ("Primer Guardián", "Una compañera llegó a su forma final.", "First Guardian", "A companion reached its final form."),
- "family_complete": ("Familia completa", "Descubriste las tres formas de una familia.", "Family complete", "You discovered all three forms of a family."),
- "guardians_3": ("Tres Guardianes", "Tres criaturas en su forma final.", "Three Guardians", "Three creatures in their final form."),
- "families_complete_5": ("Cinco familias completas", "Completaste cinco familias.", "Five families complete", "You completed five families."),
+ "first_week": ("Primera semana de constancia", "Aportaste en tres días distintos dentro de una misma semana.", "First week of consistency", "You contributed on three different days within one week."),
+ "emergency_fund": ("Colchón de seguridad", "Creaste un objetivo de fondo de emergencia.", "Safety cushion", "You created an emergency fund goal."),
+ "long_term_plan": ("Plan a largo plazo", "Creaste un objetivo a doce meses o más.", "Long-term plan", "You created a goal of twelve months or more."),
+ "on_pace": ("Al ritmo del plan", "Vas igual o por delante de tu plan con al menos tres aportaciones.", "On pace", "You are on or ahead of your plan with at least three contributions."),
  "challenge_accepted": ("Reto aceptado", "Aceptaste un reto voluntario.", "Challenge accepted", "You accepted a voluntary challenge."),
  "challenge_done": ("Reto cumplido", "Cumpliste un reto.", "Challenge done", "You completed a challenge."),
  "challenges_done_3": ("Tres retos", "Cumpliste tres retos.", "Three challenges", "You completed three challenges."),
@@ -74,7 +67,6 @@ CATS = {
  "FIRST_STEPS": ("Primeros pasos", "First steps"), "CONSISTENCY": ("Constancia", "Consistency"),
  "DISCIPLINE": ("Disciplina", "Discipline"), "BIG_GOALS": ("Grandes objetivos", "Big goals"),
  "SMALL_WINS": ("Pequeñas victorias", "Small wins"), "EXPLORATION": ("Exploración", "Exploration"),
- "COLLECTING": ("Coleccionismo", "Collecting"), "EVOLUTION": ("Evolución", "Evolution"),
  "SPECIAL_CHALLENGES": ("Retos especiales", "Special challenges"), "PERSONAL_MILESTONES": ("Hitos personales", "Personal milestones"),
  "SECRET": ("Secretos", "Secrets"),
 }
@@ -86,16 +78,6 @@ TCATS = {
 METALS = {"GRAPHITE": ("Grafito", "Graphite"), "SILVER": ("Plata", "Silver"), "GOLD": ("Oro", "Gold"), "PLATINUM": ("Platino", "Platinum")}
 RARITY = {"COMMON": ("Común", "Common"), "UNCOMMON": ("Poco común", "Uncommon"), "RARE": ("Raro", "Rare"),
           "EPIC": ("Épico", "Epic"), "LEGENDARY": ("Legendario", "Legendary")}
-SLOTS = {"THEME": ("Temas", "Themes"), "FRAME": ("Marcos", "Frames"), "SCENE": ("Escenarios", "Scenes"),
-         "EFFECT": ("Efectos", "Effects"), "ACCESSORY": ("Accesorios", "Accessories")}
-REW = {
- "theme_aurora": ("Tema Aurora", "Aurora theme"), "theme_graphite": ("Tema Grafito", "Graphite theme"), "theme_dusk": ("Tema Crepúsculo", "Dusk theme"),
- "frame_thin": ("Marco fino", "Thin frame"), "frame_double": ("Marco doble", "Double frame"), "frame_emerald": ("Marco esmeralda", "Emerald frame"), "frame_halo": ("Marco halo", "Halo frame"),
- "scene_meadow": ("Escenario pradera", "Meadow scene"), "scene_night": ("Escenario noche", "Night scene"), "scene_dunes": ("Escenario dunas", "Dunes scene"),
- "scene_reef": ("Escenario arrecife", "Reef scene"), "scene_peak": ("Escenario cumbre", "Peak scene"), "scene_aurora": ("Escenario aurora", "Aurora scene"),
- "fx_soft_confetti": ("Confeti suave", "Soft confetti"), "fx_sparkle": ("Destellos", "Sparkles"), "fx_glow": ("Resplandor", "Glow"),
- "acc_scarf": ("Bufanda", "Scarf"), "acc_glasses": ("Gafas", "Glasses"), "acc_hat": ("Sombrero", "Hat"), "acc_cape": ("Capa", "Cape"), "acc_crown": ("Corona", "Crown"),
-}
 UI = {  # claves de interfaz nuevas (es, en)
  "tab_goals": ("Objetivos", "Goals"), "tab_insights": ("Análisis", "Insights"), "tab_collection": ("Colección", "Collection"), "tab_profile": ("Perfil", "Profile"),
  "goals_title": ("Objetivos", "Goals"), "goals_filter_active": ("Activos", "Active"), "goals_filter_completed": ("Completados", "Completed"),
@@ -127,34 +109,20 @@ UI = {  # claves de interfaz nuevas (es, en)
  "profile_financial": ("Progreso financiero", "Financial progress"), "profile_consistency": ("Constancia", "Consistency"),
  "profile_personal": ("Progreso personal", "Personal progress"), "profile_collection": ("Colección", "Collection"),
  "profile_registered_note": ("Importes registrados por ti, no saldo verificado.", "Amounts you logged, not a verified balance."),
- "profile_virtual_points": ("Puntos virtuales: %1$d", "Virtual points: %1$d"),
- "profile_virtual_note": ("Los puntos son virtuales: no son dinero ni se pueden retirar.", "Points are virtual: they are not money and cannot be withdrawn."),
  "profile_completed_goals": ("Objetivos completados: %1$d", "Completed goals: %1$d"), "profile_milestones": ("Hitos alcanzados: %1$d", "Milestones reached: %1$d"),
  "profile_active_days": ("Días con actividad: %1$d", "Active days: %1$d"), "profile_weeks": ("Semanas con seguimiento: %1$d", "Weeks tracked: %1$d"),
  "profile_months": ("Meses con seguimiento: %1$d", "Months tracked: %1$d"), "profile_streak": ("Racha: %1$d (mejor: %2$d)", "Streak: %1$d (best: %2$d)"),
  "profile_challenges": ("Retos completados: %1$d", "Challenges completed: %1$d"),
  "profile_categories": ("Categorías exploradas: %1$d", "Categories explored: %1$d"), "profile_achievements": ("Logros: %1$d de %2$d", "Achievements: %1$d of %2$d"),
- "profile_forms": ("Formas descubiertas: %1$d de %2$d", "Forms discovered: %1$d of %2$d"), "profile_families": ("Familias completas: %1$d de %2$d", "Families complete: %1$d of %2$d"),
- "profile_evolved": ("Evoluciones descubiertas: %1$d", "Evolutions discovered: %1$d"),
- "profile_link_achievements": ("Logros", "Achievements"), "profile_link_levels": ("Nivel y retos", "Level and challenges"),
- "profile_link_rewards": ("Tienda de recompensas", "Reward store"), "profile_link_friends": ("Amigos", "Friends"), "profile_link_settings": ("Ajustes y seguridad", "Settings and security"),
+ "profile_link_achievements": ("Logros", "Achievements"), "profile_link_levels": ("Nivel y retos", "Level and challenges"), "profile_link_friends": ("Amigos", "Friends"), "profile_link_settings": ("Ajustes y seguridad", "Settings and security"),
  "catalog_title": ("Logros", "Achievements"), "catalog_locked": ("Bloqueado", "Locked"), "catalog_secret": ("Logro secreto", "Secret achievement"),
  "catalog_unlocked_on": ("Conseguido el %1$s", "Unlocked on %1$s"), "catalog_count": ("%1$d de %2$d conseguidos", "%1$d of %2$d unlocked"),
- "rewards_title": ("Tienda de recompensas", "Reward store"), "rewards_balance": ("Saldo: %1$d puntos", "Balance: %1$d points"),
- "rewards_note": ("Solo elementos cosméticos. Sin azar ni compras con dinero real.", "Cosmetic items only. No chance, no real-money purchases."),
- "rewards_cost": ("%1$d puntos", "%1$d points"), "rewards_buy": ("Canjear", "Redeem"), "rewards_owned": ("Tuyo", "Owned"),
- "rewards_equip": ("Equipar", "Equip"), "rewards_unequip": ("Quitar", "Remove"), "rewards_equipped": ("Equipado", "Equipped"),
- "rewards_confirm_title": ("¿Canjear?", "Redeem?"), "rewards_confirm_body": ("Se descontarán %1$d puntos virtuales.", "%1$d virtual points will be deducted."),
- "rewards_not_enough": ("No tienes puntos suficientes.", "Not enough points."), "rewards_history": ("Historial de canjes", "Redemption history"),
- "rewards_history_empty": ("Aún no has canjeado nada.", "Nothing redeemed yet."),
 
+ "profile_trophies": ("Trofeos: %1$d de %2$d", "Trophies: %1$d of %2$d"), "profile_flagships": ("Trofeos insignia: %1$d de %2$d", "Flagship trophies: %1$d of %2$d"),
  "collection_title": ("Colección", "Collection"), "collection_progress": ("%1$d de %2$d trofeos", "%1$d of %2$d trophies"),
  "collection_flagships": ("Trofeos insignia", "Flagship trophies"), "trophy_locked": ("Por conseguir", "To be earned"),
  "trophy_unlock_title": ("Trofeo desbloqueado", "Trophy unlocked"), "trophy_continue": ("Continuar", "Continue"),
  "trophy_metal": ("Acabado: %1$s", "Finish: %1$s"), "trophy_secret_desc": ("Se revela al conseguirlo.", "Revealed once earned."),
- "profile_link_creatures": ("Criaturas", "Creatures"),
- "profile_xp": ("Experiencia: %1$d XP", "Experience: %1$d XP"),
- "profile_xp_note": ("La experiencia refleja tu constancia. No es dinero ni se puede retirar.", "Experience reflects your consistency. It is not money and cannot be withdrawn."),
  "settings_feedback": ("Sonido y vibración", "Sound and haptics"), "settings_sound": ("Sonidos", "Sounds"), "settings_haptics": ("Vibración", "Vibration"),
  "settings_reduced_motion": ("Reducir movimiento", "Reduce motion"),
  "settings_feedback_note": ("Los sonidos respetan el modo silencio del móvil. Reducir movimiento acorta las animaciones.", "Sounds respect your phone's silent mode. Reduce motion shortens animations."),
@@ -163,14 +131,12 @@ UI = {  # claves de interfaz nuevas (es, en)
 
 def ids_in_kotlin():
     k = (root/"core/src/main/kotlin/es/ahorra/core/AchievementCatalog.kt").read_text(encoding="utf-8")
-    r = (root/"core/src/main/kotlin/es/ahorra/core/Rewards.kt").read_text(encoding="utf-8")
-    return re.findall(r'\ba\("([a-z_0-9]+)"', k), re.findall(r'RewardItem\("([a-z_0-9]+)"', r), re.findall(r'RewardItem\("([a-z_0-9]+)", RewardSlot\.(\w+), (\d+)\)', r), re.findall(r'a\("([a-z_0-9]+)", cat\("(\w+)"\), AchievementRarity\.(\w+)(, secret = true)?', k)
+    return re.findall(r'\ba\("([a-z_0-9]+)"', k), re.findall(r'a\("([a-z_0-9]+)", cat\("(\w+)"\), AchievementRarity\.(\w+)(, secret = true)?', k)
 
 def main():
-    a_ids, r_ids, r_full, a_full = ids_in_kotlin()
+    a_ids, a_full = ids_in_kotlin()
     bad = []
     if set(a_ids) != set(ACH): bad.append(f"logros: núcleo-tabla = {set(a_ids) ^ set(ACH)}")
-    if set(r_ids) != set(REW): bad.append(f"recompensas: núcleo-tabla = {set(r_ids) ^ set(REW)}")
     if bad: print("\n".join(bad)); sys.exit(1)
     def xml(idx):
         out = ['<?xml version="1.0" encoding="utf-8"?>', "<!-- GENERADO por tools/gen_v2_text.py. No editar a mano. -->", "<resources>"]
@@ -180,15 +146,13 @@ def main():
         for k, v in RARITY.items(): s(f"achrar_{k.lower()}", v[idx])
         for k, v in TCATS.items(): s(f"tcat_{k.lower()}", v[idx])
         for k, v in METALS.items(): s(f"metal_{k.lower()}", v[idx])
-        for k, v in SLOTS.items(): s(f"slot_{k.lower()}", v[idx])
-        for k, v in REW.items(): s(f"reward_{k}", v[idx])
         for k, v in UI.items(): s(k, v[idx])
         out.append("</resources>"); return "\n".join(out) + "\n"
     (root/"app/src/main/res/values/strings_v2.xml").write_text(xml(0), encoding="utf-8")
     (root/"app/src/main/res/values-en/strings_v2.xml").write_text(xml(1), encoding="utf-8")
     kt = ["// GENERADO por tools/gen_v2_text.py. No editar a mano.", "package es.ahorra.app.ui", "",
           "import androidx.annotation.StringRes", "import es.ahorra.app.R", "import es.ahorra.core.AchievementCategory",
-          "import es.ahorra.core.AchievementRarity", "import es.ahorra.core.GoalCategory", "import es.ahorra.core.GoalPriority", "import es.ahorra.core.RewardSlot", "import es.ahorra.core.TrophyCategory", "import es.ahorra.core.Metal", ""]
+          "import es.ahorra.core.AchievementRarity", "import es.ahorra.core.GoalCategory", "import es.ahorra.core.GoalPriority", "import es.ahorra.core.TrophyCategory", "import es.ahorra.core.Metal", ""]
     def fn(name, recv, keys, fmt, default_ok=False):
         kt.append("@StringRes")
         kt.append(f"fun {recv}.{name}(): Int = when (this) {{")
@@ -196,7 +160,6 @@ def main():
         kt.append("}\n")
     fn("labelRes", "AchievementCategory", CATS.keys(), "achcat_{}")
     fn("labelRes", "AchievementRarity", RARITY.keys(), "achrar_{}")
-    fn("labelRes", "RewardSlot", SLOTS.keys(), "slot_{}")
     fn("labelRes", "TrophyCategory", TCATS.keys(), "tcat_{}")
     fn("labelRes", "Metal", METALS.keys(), "metal_{}")
     fn("labelRes", "GoalCategory", [k for k in ["TECH","TRAVEL","STUDIES","HOUSING","EMERGENCY","TRANSPORT","HEALTH","LEISURE","FAMILY","PERSONAL","OTHER"]], "category_{}")
@@ -210,24 +173,16 @@ def main():
     kt.append("@androidx.annotation.DrawableRes\nfun trophyDrawableRes(id: String): Int = when (id) {")
     for k in ACH: kt.append(f'    "{k}" -> R.drawable.trophy_{k}')
     kt.append("    else -> 0\n}\n")
-    kt.append("@StringRes\nfun rewardNameRes(id: String): Int = when (id) {")
-    for k in REW: kt.append(f'    "{k}" -> R.string.reward_{k}')
-    kt.append("    else -> 0\n}")
     (root/"app/src/main/kotlin/es/ahorra/app/ui/GeneratedText.kt").write_text("\n".join(kt) + "\n", encoding="utf-8")
     # Documentación
-    pts = {"COMMON":10,"UNCOMMON":20,"RARE":40,"EPIC":80,"LEGENDARY":150}
-    d = ["# Catálogo de logros GOMV (v2)", "", f"{len(ACH)} logros en 11 categorías internas (agrupadas en 8 categorías visibles, ver `Trophies.kt`). Generado por `tools/gen_v2_text.py`; las condiciones están en `core/.../AchievementCatalog.kt` y se prueban en `GomvV2Test`.",
+    d = ["# Catálogo de trofeos GOMV Prestige", "", f"{len(ACH)} trofeos en 9 categorías internas (agrupadas en 8 categorías visibles, ver `Trophies.kt`). Generado por `tools/gen_v2_text.py`; las condiciones están en `core/.../AchievementCatalog.kt` y se prueban en `GomvV2Test`.",
          "Reglas: ninguna condición exige una cantidad de dinero concreta, ninguna penaliza descansos y ninguna depende de una compra. Los secretos no se muestran hasta desbloquearlos.", ""]
     by = {}
     for i, c, r, sec in a_full: by.setdefault(c, []).append((i, r, bool(sec)))
     for c in CATS:
-        d += [f"## {CATS[c][0]}", "", "| Id | Nombre | Condición | Rareza | Puntos |", "|---|---|---|---|---|"]
-        for i, r, sec in by.get(c, []): d.append(f"| `{i}` | {ACH[i][0]}{' (secreto)' if sec else ''} | {ACH[i][1]} | {RARITY[r][0]} | {pts[r]} |")
+        d += [f"## {CATS[c][0]}", "", "| Id | Nombre | Condición | Rareza |", "|---|---|---|---|"]
+        for i, r, sec in by.get(c, []): d.append(f"| `{i}` | {ACH[i][0]}{' (secreto)' if sec else ''} | {ACH[i][1]} | {RARITY[r][0]} |")
         d.append("")
     (root/"docs/ACHIEVEMENT_CATALOG.md").write_text("\n".join(d), encoding="utf-8")
-    w = ["# Catálogo de recompensas GOMV (v2)", "", "Elementos puramente cosméticos canjeables con puntos virtuales (no son dinero, no se retiran, no se compran con dinero real). Sin azar ni cajas de botín.", "",
-         "| Id | Nombre | Tipo | Coste (puntos) |", "|---|---|---|---|"]
-    for i, s, c in r_full: w.append(f"| `{i}` | {REW[i][0]} | {SLOTS[s][0]} | {c} |")
-    (root/"docs/REWARD_CATALOG.md").write_text("\n".join(w) + "\n", encoding="utf-8")
-    print(f"OK: {len(ACH)} logros, {len(REW)} recompensas, {len(UI)} textos de interfaz")
+    print(f"OK: {len(ACH)} trofeos, {len(UI)} textos de interfaz")
 main()

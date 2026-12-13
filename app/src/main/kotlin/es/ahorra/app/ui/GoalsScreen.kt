@@ -38,7 +38,6 @@ import es.ahorra.core.GoalStatus
 import es.ahorra.core.Ledger
 import es.ahorra.core.Limits
 import es.ahorra.core.Milestones
-import es.ahorra.core.Pets
 import java.time.LocalDate
 
 private enum class GoalFilter { ACTIVE, COMPLETED, PAUSED, ARCHIVED }
@@ -147,8 +146,6 @@ fun GoalsScreen(
                     GoalCard(
                         goal,
                         Ledger.savedMinor(data, goal.id),
-                        Pets.companionOf(data, goal),
-                        Pets.stageOf(data, goal),
                         today,
                     ) { onOpenGoal(goal.id) }
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {

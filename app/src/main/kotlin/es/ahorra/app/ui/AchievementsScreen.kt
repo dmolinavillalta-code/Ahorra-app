@@ -32,7 +32,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import es.ahorra.app.R
 import es.ahorra.app.ui.theme.LocalBrand
-import es.ahorra.core.Achievement
 import es.ahorra.core.AppState
 import es.ahorra.core.ChallengeProgress
 import es.ahorra.core.ChallengeType
@@ -50,7 +49,6 @@ fun AchievementsScreen(data: AppState, vm: AhorraViewModel) {
     val level = remember(data) { Gamification.level(count) }
     val fraction = remember(data) { Gamification.levelFraction(count) }
     val streak = remember(data) { Gamification.streak(data, today) }
-    val unlocked = remember(data) { Gamification.achievements(data, today) }
     val active = remember(data) { Challenges.active(data, today) }
     val available = remember(data) { Challenges.available(data, today) }
     val brand = LocalBrand.current
@@ -119,49 +117,6 @@ fun AchievementsScreen(data: AppState, vm: AhorraViewModel) {
             item(key = "v-" + type.id) {
                 AvailableChallengeCard(type) { vm.submit({ Ledger.acceptChallenge(it, type.id, LocalDate.now()) }) }
             }
-        }
-
-        item { SectionTitle(stringResource(R.string.badges_title, unlocked.size, Achievement.entries.size)) }
-        Achievement.entries.chunked(2).forEach { pair ->
-            item(key = "b-" + pair.first().name) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    pair.forEach { achievement ->
-                        Badge(achievement, achievement in unlocked, Modifier.weight(1f))
-                    }
-                    if (pair.size == 1) Column(Modifier.weight(1f)) {}
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun Badge(achievement: Achievement, unlocked: Boolean, modifier: Modifier) {
-    Card(
-        modifier = modifier,
-        shape = RoundedCornerShape(22.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = if (unlocked) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainer,
-        ),
-    ) {
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .padding(14.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            GlyphBadge(
-                if (unlocked) achievement.glyph() else Glyph.Lock,
-                size = 52.dp,
-                selected = unlocked,
-            )
-            Text(
-                stringResource(achievement.labelRes()),
-                style = MaterialTheme.typography.labelLarge,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.alpha(if (unlocked) 1f else 0.6f),
-            )
         }
     }
 }
