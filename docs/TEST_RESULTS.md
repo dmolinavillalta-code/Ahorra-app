@@ -1,5 +1,7 @@
 # Resultados reales de pruebas
 
+> Actualización 2026-12-13: los resultados vigentes de GOMV Prestige están en `docs/gomv/PRUEBAS_Y_ERRORES.md`. Las secciones siguientes son históricas (versiones anteriores).
+
 Fecha de ejecución: 2026-11-22. Entorno: contenedor Linux, OpenJDK 21, Kotlin 2.4.21 (compilador descargado de GitHub Releases).
 Comando reproducible: `./tools/run_jvm_tests.sh`.
 
