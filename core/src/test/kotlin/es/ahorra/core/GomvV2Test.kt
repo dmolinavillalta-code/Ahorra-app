@@ -25,7 +25,7 @@ class GomvV2Test {
     /** Estado con la forma exacta de la APK debug-10 (versión 1, sin campos nuevos). */
     private fun v1State(): AppState {
         val g1 = goal(id = "g1", target = 100_000)
-        val g2 = goal(id = "g2", target = 50_000, currency = "USD").copy(petName = "Brasa", icon = "plane")
+        val g2 = goal(id = "g2", target = 50_000, currency = "USD").copy(icon = "plane")
         return AppState(
             version = 1,
             goals = listOf(g1, g2),
@@ -35,7 +35,6 @@ class GomvV2Test {
                 contribution("c3", 5_000, LocalDate.of(2026, 2, 20), "g2"),
             ),
             settings = Settings(remindersEnabled = true, reminderHour = 7, displayName = "Ana", profileId = "p-1"),
-            collection = listOf("E01-1"),
             challenges = listOf(ActiveChallenge("three", "2026-02")),
         )
     }
@@ -51,7 +50,6 @@ class GomvV2Test {
         assertEquals(old.contributions, up.contributions)
         assertEquals(old.settings, up.settings)
         assertEquals(old.challenges, up.challenges)
-        assertEquals(old.collection, up.collection)
         assertEquals(old.friends, up.friends)
         assertEquals(old.contributions.sumOf { it.amountMinor }, up.contributions.sumOf { it.amountMinor })
     }
@@ -81,30 +79,14 @@ class GomvV2Test {
     }
 
     @Test
-    fun aV1BackupImportsIntoV2WithoutLosingAnything() {
+    fun aV1BackupImportsIntoTheCurrentFormatWithoutLosingAnything() {
         val old = v1State()
         val imported = assertNotNull(Ledger.sanitizeImport(old, today))
         assertEquals(AppState.CURRENT_VERSION, imported.version)
         assertEquals(old.goals.map { it.id to it.targetMinor }, imported.goals.map { it.id to it.targetMinor })
         assertEquals(old.contributions.map { it.id to it.amountMinor }, imported.contributions.map { it.id to it.amountMinor })
-        assertEquals("Brasa", imported.goals.first { it.id == "g2" }.petName)
-        assertTrue(imported.collection.contains("E01-1"))
     }
 
-    @Test
-    fun importRejectsTamperedRewards() {
-        val good = build(contribution("a", 10_000, LocalDate.of(2026, 2, 1)))
-        assertNotNull(Ledger.sanitizeImport(good, today))
-        assertNull(Ledger.sanitizeImport(good.copy(rewards = good.rewards.copy(pointsEarned = -5)), today))
-        val badCost = good.rewards.copy(pointsEarned = 999, purchases = listOf(Purchase("t", "frame_thin", 1, today)))
-        assertNull(Ledger.sanitizeImport(good.copy(rewards = badCost), today))
-        val notOwned = good.rewards.copy(equipped = listOf("frame_thin"))
-        assertNull(Ledger.sanitizeImport(good.copy(rewards = notOwned), today))
-        val unknownAch = good.rewards.copy(achievements = listOf(AchievementRecord("made_up", today)))
-        assertNull(Ledger.sanitizeImport(good.copy(rewards = unknownAch), today))
-        val overspent = good.rewards.copy(pointsEarned = 10, purchases = listOf(Purchase("t", "frame_thin", 60, today)))
-        assertNull(Ledger.sanitizeImport(good.copy(rewards = overspent), today))
-    }
 
     // ---- Detalles y archivado de objetivos ------------------------------------------------------------------------
 
@@ -141,7 +123,7 @@ class GomvV2Test {
         val archived = Ledger.setArchived(s, id, true, today).okState()
         assertTrue(archived.goals.single().archived)
         assertEquals(s.contributions, archived.contributions)
-        assertEquals(s.goals.single().petSpecies, archived.goals.single().petSpecies)
+        assertEquals(s.goals.single().name, archived.goals.single().name)
         assertFalse((Ledger.setArchived(archived, id, true, today) as LedgerResult.Ok).changed)
         assertFalse(Ledger.setArchived(archived, id, false, today).okState().goals.single().archived)
     }
@@ -183,12 +165,12 @@ class GomvV2Test {
     // ---- Logros ----------------------------------------------------------------------------------------------------
 
     @Test
-    fun theCatalogCoversTheElevenCategoriesWithUniqueIds() {
+    fun theCatalogCoversEveryInternalCategoryWithUniqueIds() {
         val all = AchievementCatalog.all
         assertTrue(all.size >= 50, "al menos 50 logros, hay ${all.size}")
         assertEquals(all.size, all.map { it.id }.toSet().size)
         for (cat in AchievementCategory.entries) assertTrue(all.count { it.category == cat } >= 4, "categoría $cat con menos de 4")
-        assertEquals(11, AchievementCategory.entries.size)
+        assertEquals(9, AchievementCategory.entries.size)
         assertTrue(all.filter { it.secret }.all { it.category == AchievementCategory.SECRET })
         assertTrue(all.filter { it.category == AchievementCategory.SECRET }.all { it.secret })
         for (r in AchievementRarity.entries) assertTrue(all.any { it.rarity == r }, "sin logros de rareza $r")
@@ -204,7 +186,7 @@ class GomvV2Test {
     @Test
     fun syncRecordsAchievementsOnceWithTheirDateAndIsIdempotent() {
         val s = build(contribution("a", 1_000, LocalDate.of(2026, 2, 1)))
-        val again = Rewards.sync(s, LocalDate.of(2026, 3, 20))
+        val again = Trophies.sync(s, LocalDate.of(2026, 3, 20))
         assertEquals(s, again)
         assertEquals(LocalDate.of(2026, 3, 10), s.rewards.achievements.first { it.id == "first_contribution" }.date)
         assertEquals(s.rewards.achievements.map { it.id }.toSet().size, s.rewards.achievements.size)
@@ -214,7 +196,7 @@ class GomvV2Test {
     fun restingIsRecognisedNotPunished() {
         var s = build(contribution("a", 1_000, LocalDate.of(2026, 2, 1)))
         s = Ledger.pauseGoal(s, "g1", today).okState()
-        s = Rewards.sync(s, today)
+        s = Trophies.sync(s, today)
         assertTrue(s.rewards.achievements.any { it.id == "rest_is_progress" })
     }
 
@@ -233,42 +215,8 @@ class GomvV2Test {
 
     // ---- Puntos y tienda -------------------------------------------------------------------------------------------
 
-    @Test
-    fun pointsDoNotDependOnTheAmountSaved() {
-        // Objetivo enorme: ninguna de las dos aportaciones alcanza el primer hito (5 %), así que solo cuenta la actividad.
-        val tiny = build(contribution("a", 100, LocalDate.of(2026, 2, 1)), g = goal(target = 10_000_000))
-        val larger = build(contribution("a", 4_000, LocalDate.of(2026, 2, 1)), g = goal(target = 10_000_000))
-        assertTrue(tiny.rewards.milestones.isEmpty() && larger.rewards.milestones.isEmpty())
-        // Única vía por la que el ahorro influye: descubrir criaturas (el catálogo las desbloquea por ahorro total, por diseño).
-        // Descontados esos puntos, la actividad idéntica da puntos idénticos.
-        fun withoutCreatures(st: AppState) = st.rewards.pointsEarned - st.collection.toSet().size * Rewards.POINTS_PER_FORM_DISCOVERED
-        assertEquals(withoutCreatures(tiny), withoutCreatures(larger))
-        assertTrue(Rewards.balance(tiny) > 0)
-    }
 
-    @Test
-    fun deletingAGoalOrAContributionNeverRemovesEarnedPoints() {
-        val s = build(contribution("a", 30_000, LocalDate.of(2026, 2, 1)), contribution("b", 5_000, LocalDate.of(2026, 2, 8)))
-        val earned = s.rewards.pointsEarned
-        assertTrue(earned > 0)
-        val noContribution = Ledger.removeContribution(s, "a", today).okState()
-        assertTrue(noContribution.rewards.pointsEarned >= earned)
-        assertEquals(s.rewards.milestones, noContribution.rewards.milestones)
-        val noGoal = Ledger.deleteGoal(s, "g1", today).okState()
-        assertTrue(noGoal.goals.isEmpty())
-        assertTrue(noGoal.rewards.pointsEarned >= earned)
-        assertTrue(noGoal.rewards.achievements.any { it.id == "first_contribution" })
-        assertEquals(Rewards.balance(s), Rewards.balance(noGoal))
-    }
 
-    @Test
-    fun recreatingAGoalCannotFarmPoints() {
-        val s = build(contribution("a", 30_000, LocalDate.of(2026, 2, 1)))
-        val gone = Ledger.deleteGoal(s, "g1", today).okState()
-        val again = Ledger.createGoal(gone, goal(id = "g1", target = 100_000), today).okState()
-        val again2 = Ledger.addContribution(again, contribution("a", 30_000, LocalDate.of(2026, 2, 1)), today).okState()
-        assertEquals(s.rewards.pointsEarned, again2.rewards.pointsEarned)
-    }
 
     private fun richState(): AppState {
         var s = build(g = goal(target = 100_000))
@@ -276,50 +224,9 @@ class GomvV2Test {
         return s
     }
 
-    @Test
-    fun redeemingChargesOnceAndIsIdempotentPerTransaction() {
-        val s = richState()
-        val before = Rewards.balance(s)
-        assertTrue(before >= 60, "saldo suficiente para el marco más barato, hay $before")
-        val bought = Rewards.redeem(s, "frame_thin", "tx-1", today).okState()
-        assertEquals(before - 60, Rewards.balance(bought))
-        val retry = Rewards.redeem(bought, "frame_thin", "tx-1", today)
-        assertFalse((retry as LedgerResult.Ok).changed)
-        assertEquals(before - 60, Rewards.balance(retry.state))
-        assertEquals(Reason.ALREADY_OWNED, rejected(Rewards.redeem(bought, "frame_thin", "tx-2", today)))
-        assertEquals(1, bought.rewards.purchases.size)
-    }
 
-    @Test
-    fun redeemRefusesWhenPointsAreNotEnoughOrItemIsUnknown() {
-        val s = build()
-        assertEquals(Reason.INSUFFICIENT_POINTS, rejected(Rewards.redeem(s, "acc_crown", "tx", today)))
-        assertEquals(Reason.UNKNOWN_ITEM, rejected(Rewards.redeem(s, "free_money", "tx", today)))
-        assertEquals(0, s.rewards.purchases.size)
-    }
 
-    @Test
-    fun equipmentNeedsOwnershipAndReplacesTheSameSlot() {
-        val s = richState()
-        assertEquals(Reason.NOT_OWNED, rejected(Rewards.equip(s, "frame_thin")))
-        var t = Rewards.redeem(s, "frame_thin", "t1", today).okState()
-        if (Rewards.balance(t) >= 100) t = Rewards.redeem(t, "frame_double", "t2", today).okState()
-        t = Rewards.equip(t, "frame_thin").okState()
-        if (Rewards.owns(t, "frame_double")) {
-            t = Rewards.equip(t, "frame_double").okState()
-            assertEquals(listOf("frame_double"), t.rewards.equipped)
-        }
-        assertEquals(t.rewards.equipped.toSet().size, t.rewards.equipped.size)
-        assertEquals(emptyList(), Rewards.unequip(t, t.rewards.equipped.first()).okState().rewards.equipped)
-    }
 
-    @Test
-    fun theStoreCatalogIsCosmeticOnlyAndConsistent() {
-        val items = RewardCatalog.items
-        assertEquals(items.size, items.map { it.id }.toSet().size)
-        assertTrue(items.all { it.cost > 0 })
-        for (slot in RewardSlot.entries) assertTrue(items.any { it.slot == slot }, "sin elementos de $slot")
-    }
 
     // ---- Estadísticas ----------------------------------------------------------------------------------------------
 
@@ -359,18 +266,6 @@ class GomvV2Test {
         assertEquals(Trend.FLAT, Insights.trend(pts(100, 100, 100, 105, 105, 105)))
     }
 
-    @Test
-    fun progressCenterKeepsMoneyAndVirtualPointsSeparate() {
-        val s = richState()
-        val pc = ProgressCenter.of(s, today)
-        assertEquals(120, pc.collection.totalForms)
-        assertEquals(40, pc.collection.totalFamilies)
-        assertEquals(1, pc.financial.byCurrency.size)
-        assertEquals(Rewards.balance(s), pc.virtualPoints)
-        assertEquals(10, pc.consistency.activeDays)
-        assertEquals(AchievementCatalog.all.size, pc.personal.achievementsTotal)
-        assertTrue(pc.financial.byCurrency.single().savedMinor == 10_000L)
-    }
 
     @Test fun prestigeTrophyCategoriesAndMetalsCoverEveryAchievement() {
         for (c in TrophyCategory.entries) assertTrue(Trophies.inCategory(c).isNotEmpty(), "categoría vacía $c")
@@ -387,5 +282,79 @@ class GomvV2Test {
         val empty = AppState()
         val got = AchievementCatalog.satisfied(empty, today)
         assertTrue(Trophies.flagships.none { it in got })
+    }
+
+    // ---- Prestige: migración v2 -> v3 y trofeos --------------------------------------------------------------------
+
+    private fun v2State(): AppState {
+        val s = build(contribution("a", 10_000, LocalDate.of(2026, 2, 1)), contribution("b", 5_000, LocalDate.of(2026, 2, 8)))
+        return s.copy(
+            version = 2,
+            rewards = s.rewards.copy(achievements = s.rewards.achievements + AchievementRecord("collect_5", today)),
+        )
+    }
+
+    @Test
+    fun migrationFromV2KeepsFinancialDataAndDropsOnlyRetiredTrophies() {
+        val old = v2State()
+        val up = assertNotNull(Migrations.upgrade(old, today))
+        assertEquals(3, up.version)
+        assertEquals(old.goals, up.goals)
+        assertEquals(old.contributions, up.contributions)
+        assertEquals(old.settings, up.settings)
+        assertEquals(old.challenges, up.challenges)
+        assertEquals(old.rewards.milestones, up.rewards.milestones)
+        assertFalse(up.rewards.achievements.any { it.id == "collect_5" })
+        assertTrue(up.rewards.achievements.any { it.id == "first_contribution" })
+        assertEquals(up, Migrations.upgrade(up, today))
+    }
+
+    @Test
+    fun trophiesAreNeverLostWhenDataIsDeleted() {
+        val s = build(contribution("a", 30_000, LocalDate.of(2026, 2, 1)), contribution("b", 5_000, LocalDate.of(2026, 2, 8)))
+        val before = s.rewards.achievements.map { it.id }.toSet()
+        val noGoal = Ledger.deleteGoal(s, "g1", today).okState()
+        assertTrue(noGoal.goals.isEmpty())
+        assertTrue(before.all { id -> noGoal.rewards.achievements.any { it.id == id } })
+    }
+
+    @Test
+    fun importRejectsTamperedTrophies() {
+        val good = build(contribution("a", 10_000, LocalDate.of(2026, 2, 1)))
+        assertNotNull(Ledger.sanitizeImport(good, today))
+        val unknown = good.rewards.copy(achievements = listOf(AchievementRecord("made_up", today)))
+        assertNull(Ledger.sanitizeImport(good.copy(rewards = unknown), today))
+        val future = good.rewards.copy(achievements = listOf(AchievementRecord("first_goal", today.plusDays(5))))
+        assertNull(Ledger.sanitizeImport(good.copy(rewards = future), today))
+        val dup = good.rewards.copy(achievements = listOf(AchievementRecord("first_goal", today), AchievementRecord("first_goal", today)))
+        assertNull(Ledger.sanitizeImport(good.copy(rewards = dup), today))
+    }
+
+    @Test
+    fun firstWeekNeedsThreeDifferentDaysInsideSevenDays() {
+        val two = build(contribution("a", 100, LocalDate.of(2026, 3, 1)), contribution("b", 100, LocalDate.of(2026, 3, 2)))
+        assertFalse(two.rewards.achievements.any { it.id == "first_week" })
+        val spread = build(contribution("a", 100, LocalDate.of(2026, 2, 1)), contribution("b", 100, LocalDate.of(2026, 2, 9)), contribution("c", 100, LocalDate.of(2026, 2, 20)))
+        assertFalse(spread.rewards.achievements.any { it.id == "first_week" })
+        val week = build(contribution("a", 100, LocalDate.of(2026, 3, 1)), contribution("b", 100, LocalDate.of(2026, 3, 3)), contribution("c", 100, LocalDate.of(2026, 3, 6)))
+        assertTrue(week.rewards.achievements.any { it.id == "first_week" })
+    }
+
+    @Test
+    fun noRetiredPetOrPointsTrophiesRemainInTheCatalog() {
+        val ids = AchievementCatalog.all.map { it.id }.toSet()
+        for (gone in listOf("name_your_pet", "collect_5", "collect_120", "first_scout", "first_guardian", "family_complete", "guardians_3", "families_complete_5")) {
+            assertFalse(gone in ids, gone)
+        }
+        assertEquals(ids.size, AchievementCatalog.all.size)
+    }
+
+    @Test
+    fun progressCenterReportsTrophiesNotPoints() {
+        val pc = ProgressCenter.of(richState(), today)
+        assertEquals(AchievementCatalog.all.size, pc.trophies.total)
+        assertEquals(6, pc.trophies.flagshipsTotal)
+        assertEquals(1, pc.financial.byCurrency.size)
+        assertEquals(10, pc.consistency.activeDays)
     }
 }

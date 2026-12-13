@@ -3,12 +3,12 @@ package es.ahorra.core
 import java.time.LocalDate
 import java.time.YearMonth
 
-/** Rareza de un logro (5 niveles). Es independiente de la rareza de las criaturas, que conserva sus 4 niveles. */
-enum class AchievementRarity(val points: Int) { COMMON(10), UNCOMMON(20), RARE(40), EPIC(80), LEGENDARY(150) }
+/** Rareza de un trofeo (5 niveles); determina su acabado metálico (ver [Trophies.metal]). */
+enum class AchievementRarity { COMMON, UNCOMMON, RARE, EPIC, LEGENDARY }
 
 enum class AchievementCategory {
     FIRST_STEPS, CONSISTENCY, DISCIPLINE, BIG_GOALS, SMALL_WINS, EXPLORATION,
-    COLLECTING, EVOLUTION, SPECIAL_CHALLENGES, PERSONAL_MILESTONES, SECRET
+    SPECIAL_CHALLENGES, PERSONAL_MILESTONES, SECRET
 }
 
 /** Datos ya calculados del estado, compartidos por todas las condiciones. */
@@ -18,16 +18,14 @@ class AchievementContext(val state: AppState, val today: LocalDate) {
     val level: Int by lazy { Gamification.level(contributions.size).number }
     val activeDays: Int by lazy { contributions.map { it.date }.toSet().size }
     val completedGoals: Int by lazy { state.goals.count { it.status == GoalStatus.COMPLETED } }
-    val collection: Set<String> by lazy { state.collection.toSet() }
     val challengesDone: Int by lazy { Challenges.completedCount(state) }
     val maxProgressBps: Int by lazy { state.goals.maxOfOrNull { Milestones.progressBps(state, it) } ?: 0 }
-    val completeFamilies: Int by lazy {
-        Pets.all.count { sp -> sp.forms.all { it.id in collection } }
-    }
-    val guardians: Int by lazy {
-        state.goals.count { Pets.stageOf(state, it) >= 2 } .coerceAtLeast(collection.count { it.endsWith("-3") })
-    }
     val months: Set<YearMonth> by lazy { contributions.map { YearMonth.from(it.date) }.toSet() }
+    /** Primera semana de constancia: aportaciones en al menos 3 días distintos dentro de una misma ventana de 7 días. */
+    val hasActiveWeek: Boolean by lazy {
+        val days = contributions.map { it.date }.toSortedSet().toList()
+        days.indices.any { i -> days.count { !it.isBefore(days[i]) && it.isBefore(days[i].plusDays(7)) } >= 3 }
+    }
 }
 
 /**
@@ -55,7 +53,7 @@ object AchievementCatalog {
         // 1. Primeros pasos
         a("first_goal", cat("FIRST_STEPS"), AchievementRarity.COMMON) { it.state.goals.isNotEmpty() },
         a("first_contribution", cat("FIRST_STEPS"), AchievementRarity.COMMON) { it.contributions.isNotEmpty() },
-        a("name_your_pet", cat("FIRST_STEPS"), AchievementRarity.COMMON) { c -> c.state.goals.any { it.petName.isNotBlank() } },
+        a("first_week", cat("CONSISTENCY"), AchievementRarity.COMMON) { it.hasActiveWeek },
         a("say_your_name", cat("FIRST_STEPS"), AchievementRarity.COMMON) { it.state.settings.displayName.isNotBlank() },
         // 2. Constancia (meses seguidos; las pausas no rompen la racha)
         a("streak_2", cat("CONSISTENCY"), AchievementRarity.COMMON) { it.bestStreak >= 2 },
@@ -91,19 +89,7 @@ object AchievementCatalog {
         },
         a("add_friend", cat("EXPLORATION"), AchievementRarity.UNCOMMON) { it.state.friends.isNotEmpty() },
         a("custom_milestones", cat("EXPLORATION"), AchievementRarity.UNCOMMON) { c -> c.state.goals.any { it.milestonesBps.isNotEmpty() } },
-        // 7. Coleccionismo
-        a("collect_5", cat("COLLECTING"), AchievementRarity.COMMON) { it.collection.size >= 5 },
-        a("collect_15", cat("COLLECTING"), AchievementRarity.UNCOMMON) { it.collection.size >= 15 },
-        a("collect_40", cat("COLLECTING"), AchievementRarity.RARE) { it.collection.size >= 40 },
-        a("collect_80", cat("COLLECTING"), AchievementRarity.EPIC) { it.collection.size >= 80 },
-        a("collect_120", cat("COLLECTING"), AchievementRarity.LEGENDARY) { it.collection.size >= Pets.allForms.size },
-        // 8. Evolución
-        a("first_scout", cat("EVOLUTION"), AchievementRarity.UNCOMMON) { c -> c.collection.any { it.endsWith("-2") } },
-        a("first_guardian", cat("EVOLUTION"), AchievementRarity.RARE) { c -> c.collection.any { it.endsWith("-3") } },
-        a("family_complete", cat("EVOLUTION"), AchievementRarity.RARE) { it.completeFamilies >= 1 },
-        a("guardians_3", cat("EVOLUTION"), AchievementRarity.EPIC) { it.guardians >= 3 },
-        a("families_complete_5", cat("EVOLUTION"), AchievementRarity.LEGENDARY) { it.completeFamilies >= 5 },
-        // 9. Retos especiales
+        // 7. Retos especiales (desafíos)
         a("challenge_accepted", cat("SPECIAL_CHALLENGES"), AchievementRarity.COMMON) { it.state.challenges.isNotEmpty() },
         a("challenge_done", cat("SPECIAL_CHALLENGES"), AchievementRarity.UNCOMMON) { it.challengesDone >= 1 },
         a("challenges_done_3", cat("SPECIAL_CHALLENGES"), AchievementRarity.RARE) { it.challengesDone >= 3 },
@@ -131,6 +117,15 @@ object AchievementCatalog {
             sorted.zipWithNext().any { (x, y) -> x.plusMonths(2).isBefore(y) || x.plusMonths(2) == y }
         },
         a("tidy_up", cat("SECRET"), AchievementRarity.UNCOMMON, secret = true) { c -> c.state.goals.any { it.archived } },
+        // 11b. Planificación sostenible (hábitos financieros sanos; ninguno exige ahorrar más de lo planeado)
+        a("emergency_fund", cat("EXPLORATION"), AchievementRarity.UNCOMMON) { c -> c.state.goals.any { it.category == GoalCategory.EMERGENCY } },
+        a("long_term_plan", cat("EXPLORATION"), AchievementRarity.COMMON) { c -> c.state.goals.any { it.months >= 12 } },
+        a("on_pace", cat("DISCIPLINE"), AchievementRarity.RARE) { c ->
+            c.contributions.size >= 3 && c.state.goals.any { g ->
+                val p = Insights.planVsActual(c.state, g, c.today)
+                p.plannedToDateMinor > 0 && p.deltaMinor >= 0
+            }
+        },
         // 12. Trofeos insignia de Prestige (siempre alcanzables; ninguno exige un importe ni premia conductas de riesgo)
         a("first_milestone", cat("FIRST_STEPS"), AchievementRarity.COMMON) { it.maxProgressBps >= 500 },
         a("discipline", cat("DISCIPLINE"), AchievementRarity.UNCOMMON) { it.contributions.size >= 25 && it.months.size >= 3 },

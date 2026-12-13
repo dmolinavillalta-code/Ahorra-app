@@ -54,12 +54,10 @@ object Limits {
     const val MAX_GOALS = 100
     const val MAX_CONTRIBUTIONS = 20_000
     const val MAX_CHALLENGES = 240
-    const val MAX_PET_NAME = 20
     const val MAX_FRIENDS = 50
     const val MAX_DESCRIPTION = 200
     const val MAX_GOAL_NOTES = 500
     const val MAX_MILESTONES = 12
-    const val MAX_PURCHASES = 500
     const val MAX_PROFILE_ID = 40
     val MIN_DATE: LocalDate = LocalDate.of(2000, 1, 1)
 }
@@ -82,18 +80,12 @@ data class Goal(
     /** Meses (formato yyyy-MM) en los que el objetivo estuvo en pausa; no rompen la racha. */
     val pausedMonths: List<String> = emptyList(),
     val icon: String = GoalIcons.DEFAULT,
-    /** Nombre que la persona le pone a su mascota (opcional). */
-    val petName: String = "",
-    /** Especie de la compañera, fijada al crear el objetivo (vacía en objetivos antiguos). */
-    val petSpecies: String = "",
-    /** Etapa evolutiva ya conseguida (0 cría, 1 vigía, 2 guardián). Solo sube: es permanente. */
-    val petStage: Int = 0,
     // ---- Campos de la versión 2 del formato (todos opcionales: los objetivos antiguos usan los valores por defecto) ----
     val category: GoalCategory = GoalCategory.OTHER,
     val priority: GoalPriority = GoalPriority.NORMAL,
     val description: String = "",
     val notes: String = "",
-    /** Archivado: se oculta de las listas activas, pero se conserva todo (aportaciones, criatura, historial). */
+    /** Archivado: se oculta de las listas activas, pero se conserva todo (aportaciones, historial). */
     val archived: Boolean = false,
     /**
      * Hitos de progreso en centésimas de porcentaje (500 = 5 %). Vacío = hitos estándar ([Milestones.DEFAULT]).
@@ -129,19 +121,13 @@ data class AchievementRecord(val id: String, val date: LocalDate)
 /** Un hito de progreso alcanzado en un objetivo. */
 data class MilestoneRecord(val goalId: String, val bps: Int, val date: LocalDate)
 
-/** Un canje de la tienda. [transactionId] garantiza que reintentos o dobles toques no duplican el canje. */
-data class Purchase(val transactionId: String, val itemId: String, val cost: Int, val date: LocalDate)
-
 /**
- * Estado de recompensas (v2). Los puntos son VIRTUALES: no son dinero, no se retiran y no se convierten.
- * [pointsEarned] es una marca de agua que solo sube: borrar un objetivo o una aportación nunca quita lo ya ganado.
+ * Estado de trofeos. Solo guarda hechos verificables y con fecha: qué trofeos se han desbloqueado y qué hitos de
+ * progreso se alcanzaron. No hay puntos, monedas ni tienda (se retiraron en la versión 3 del formato).
  */
 data class RewardState(
-    val pointsEarned: Long = 0,
     val achievements: List<AchievementRecord> = emptyList(),
     val milestones: List<MilestoneRecord> = emptyList(),
-    val purchases: List<Purchase> = emptyList(),
-    val equipped: List<String> = emptyList(),
 )
 
 /** Reto personal voluntario aceptado para un mes concreto (formato yyyy-MM). */
@@ -153,14 +139,15 @@ data class AppState(
     val contributions: List<Contribution> = emptyList(),
     val settings: Settings = Settings(),
     val challenges: List<ActiveChallenge> = emptyList(),
-    /** Especies descubiertas (se conservan aunque se borre el objetivo que las dio). */
-    val collection: List<String> = emptyList(),
     /** Tarjetas de amigos importadas a mano: no hay servidor ni cuentas. */
     val friends: List<FriendCard> = emptyList(),
     val rewards: RewardState = RewardState(),
 ) {
     companion object {
-        /** 1 = formato de la APK debug-10. 2 = categorías, hitos y recompensas (migración aditiva: ver [Migrations]). */
-        const val CURRENT_VERSION = 2
+        /**
+         * 1 = formato de la APK debug-10. 2 = categorías, hitos y recompensas (migración aditiva).
+         * 3 = Prestige: sin mascotas, puntos ni tienda; solo trofeos (ver [Migrations]).
+         */
+        const val CURRENT_VERSION = 3
     }
 }

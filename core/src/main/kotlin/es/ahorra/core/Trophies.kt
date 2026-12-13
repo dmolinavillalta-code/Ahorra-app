@@ -1,5 +1,7 @@
 package es.ahorra.core
 
+import java.time.LocalDate
+
 /** Las 8 categorías visibles de la Colección (Project Prestige). Agrupan las categorías internas del catálogo. */
 enum class TrophyCategory { FIRST_STEPS, CONSISTENCY, DISCIPLINE, GOALS, GROWTH, PLANNING, SPECIAL_COLLECTIONS, MONTHLY_CHALLENGES }
 
@@ -29,13 +31,40 @@ object Trophies {
             AchievementCategory.BIG_GOALS -> TrophyCategory.GOALS
             AchievementCategory.SMALL_WINS, AchievementCategory.PERSONAL_MILESTONES -> TrophyCategory.GROWTH
             AchievementCategory.EXPLORATION -> TrophyCategory.PLANNING
-            AchievementCategory.COLLECTING, AchievementCategory.EVOLUTION, AchievementCategory.SECRET -> TrophyCategory.SPECIAL_COLLECTIONS
+            AchievementCategory.SECRET -> TrophyCategory.SPECIAL_COLLECTIONS
             AchievementCategory.SPECIAL_CHALLENGES -> TrophyCategory.MONTHLY_CHALLENGES
         }
     }
 
     fun inCategory(category: TrophyCategory): List<AchievementDef> = AchievementCatalog.all.filter { category(it) == category }
 
-    /** Experiencia total: los puntos ganados (marca máxima, nunca baja). Ya no se gastan: la tienda se retiró de la interfaz. */
-    fun xp(state: AppState): Int = state.rewards.pointsEarned.coerceIn(0L, Int.MAX_VALUE.toLong()).toInt()
+    /**
+     * Registra hitos y trofeos nuevos (con su fecha). Es idempotente y monótono: nunca quita nada ya conseguido,
+     * así que borrar un objetivo o una aportación no hace perder un trofeo.
+     */
+    fun sync(state: AppState, today: LocalDate): AppState {
+        val known = state.rewards.milestones.map { it.goalId to it.bps }.toSet()
+        val newMilestones = state.goals.flatMap { g ->
+            Milestones.reached(state, g)
+                .filter { (g.id to it) !in known }
+                .map { MilestoneRecord(g.id, it, Milestones.dateReached(state, g, it, today)) }
+        }
+        val withMilestones = if (newMilestones.isEmpty()) state else
+            state.copy(rewards = state.rewards.copy(milestones = state.rewards.milestones + newMilestones))
+        val have = withMilestones.rewards.achievements.map { it.id }.toSet()
+        val fresh = AchievementCatalog.satisfied(withMilestones, today).filter { it !in have }.sorted().map { AchievementRecord(it, today) }
+        return if (fresh.isEmpty()) withMilestones else
+            withMilestones.copy(rewards = withMilestones.rewards.copy(achievements = withMilestones.rewards.achievements + fresh))
+    }
+
+    /** Validación estricta de [RewardState] para importaciones: false si algo no cuadra. */
+    fun validate(r: RewardState, today: LocalDate): Boolean {
+        if (r.achievements.size > AchievementCatalog.all.size) return false
+        if (r.achievements.map { it.id }.toSet().size != r.achievements.size) return false
+        if (r.achievements.any { !AchievementCatalog.isKnown(it.id) || it.date.isAfter(today) || it.date.isBefore(Limits.MIN_DATE) }) return false
+        if (r.milestones.size > Limits.MAX_GOALS * (Limits.MAX_MILESTONES + 1)) return false
+        if (r.milestones.map { it.goalId to it.bps }.toSet().size != r.milestones.size) return false
+        if (r.milestones.any { it.bps !in 1..Milestones.COMPLETE || it.goalId.length > 64 || it.date.isAfter(today) }) return false
+        return true
+    }
 }

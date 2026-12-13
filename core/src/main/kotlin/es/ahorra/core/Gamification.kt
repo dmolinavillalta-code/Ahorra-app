@@ -8,11 +8,6 @@ data class StreakInfo(val current: Int, val best: Int)
 /** [contributionsToNext] es null en el nivel máximo. */
 data class Level(val number: Int, val contributionsToNext: Int?)
 
-enum class Achievement {
-    FIRST_GOAL, FIRST_CONTRIBUTION, EXTRA_CONTRIBUTION, STREAK_3, STREAK_6, STREAK_12,
-    PERCENT_25, HALFWAY, PERCENT_75, GOAL_COMPLETED, TEN_CONTRIBUTIONS, TWO_GOALS, CHALLENGE_DONE
-}
-
 /**
  * Motivación por progreso y constancia, sin presión: la racha cuenta meses con al menos una aportación,
  * el nivel depende del número de aportaciones (no de su importe) y romper una racha no quita nada.
@@ -60,26 +55,6 @@ object Gamification {
         return StreakInfo(current = current, best = best)
     }
 
-    fun achievements(state: AppState, today: LocalDate): Set<Achievement> {
-        val result = mutableSetOf<Achievement>()
-        if (state.goals.isNotEmpty()) result.add(Achievement.FIRST_GOAL)
-        if (state.contributions.isNotEmpty()) result.add(Achievement.FIRST_CONTRIBUTION)
-        if (state.contributions.any { it.kind == ContributionKind.EXTRA }) result.add(Achievement.EXTRA_CONTRIBUTION)
-        val best = streak(state, today).best
-        if (best >= 3) result.add(Achievement.STREAK_3)
-        if (best >= 6) result.add(Achievement.STREAK_6)
-        if (best >= 12) result.add(Achievement.STREAK_12)
-        fun reached(numerator: Long, denominator: Long) =
-            state.goals.any { it.targetMinor > 0 && Ledger.savedMinor(state, it.id) * denominator >= it.targetMinor * numerator }
-        if (reached(1, 4)) result.add(Achievement.PERCENT_25)
-        if (reached(1, 2)) result.add(Achievement.HALFWAY)
-        if (reached(3, 4)) result.add(Achievement.PERCENT_75)
-        if (state.contributions.size >= 10) result.add(Achievement.TEN_CONTRIBUTIONS)
-        if (state.goals.size >= 2) result.add(Achievement.TWO_GOALS)
-        if (Challenges.completedCount(state) > 0) result.add(Achievement.CHALLENGE_DONE)
-        if (state.goals.any { it.status == GoalStatus.COMPLETED }) result.add(Achievement.GOAL_COMPLETED)
-        return result
-    }
 
     /** Meses "neutros": todos los objetivos abiertos estaban en pausa. No suman ni rompen la racha. */
     private fun neutralMonths(state: AppState, today: LocalDate): Set<YearMonth> {

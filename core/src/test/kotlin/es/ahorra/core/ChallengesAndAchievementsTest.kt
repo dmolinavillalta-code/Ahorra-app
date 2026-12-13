@@ -66,30 +66,30 @@ class ChallengesAndAchievementsTest {
         assertEquals(1, active.size)
         assertTrue(active.single().completed)
         assertEquals(1, Challenges.completedCount(s))
-        assertTrue(Achievement.CHALLENGE_DONE in Gamification.achievements(s, d(3, 20)))
-        assertFalse(Achievement.CHALLENGE_DONE in Gamification.achievements(full, d(3, 20)))
+        assertTrue("challenge_done" in AchievementCatalog.satisfied(s, d(3, 20)))
+        assertFalse("challenge_done" in AchievementCatalog.satisfied(full, d(3, 20)))
     }
 
     @Test
     fun percentageAchievementsUseIntegerMath() {
-        fun achievementsAt(saved: Long) = Gamification.achievements(
+        fun achievementsAt(saved: Long) = AchievementCatalog.satisfied(
             stateWith(goal(target = 10_000), contribution("a", saved)), TODAY,
         )
-        assertFalse(Achievement.PERCENT_25 in achievementsAt(2_499))
-        assertTrue(Achievement.PERCENT_25 in achievementsAt(2_500))
-        assertFalse(Achievement.HALFWAY in achievementsAt(4_999))
-        assertTrue(Achievement.HALFWAY in achievementsAt(5_000))
-        assertFalse(Achievement.PERCENT_75 in achievementsAt(7_499))
-        assertTrue(Achievement.PERCENT_75 in achievementsAt(7_500))
+        assertFalse("goal_25" in achievementsAt(2_499))
+        assertTrue("goal_25" in achievementsAt(2_500))
+        assertFalse("goal_50" in achievementsAt(4_999))
+        assertTrue("goal_50" in achievementsAt(5_000))
+        assertFalse("goal_75" in achievementsAt(7_499))
+        assertTrue("goal_75" in achievementsAt(7_500))
     }
 
     @Test
     fun volumeAndMultiGoalAchievements() {
         val many = stateWith(goal(target = 100_000_000), *Array(10) { contribution("c$it", 100) })
-        assertTrue(Achievement.TEN_CONTRIBUTIONS in Gamification.achievements(many, TODAY))
-        assertFalse(Achievement.TEN_CONTRIBUTIONS in Gamification.achievements(stateWith(goal(), contribution("x", 1)), TODAY))
+        assertTrue("contribs_10" in AchievementCatalog.satisfied(many, TODAY))
+        assertFalse("contribs_10" in AchievementCatalog.satisfied(stateWith(goal(), contribution("x", 1)), TODAY))
         val two = AppState(goals = listOf(goal(id = "g1"), goal(id = "g2")))
-        assertTrue(Achievement.TWO_GOALS in Gamification.achievements(two, TODAY))
+        assertTrue("two_goals" in AchievementCatalog.satisfied(two, TODAY))
     }
 
     @Test

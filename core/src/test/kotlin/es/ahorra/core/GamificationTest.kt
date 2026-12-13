@@ -60,28 +60,28 @@ class GamificationTest {
 
     @Test
     fun achievementsAreUnlockedByProgressAndConsistency() {
-        assertTrue(Gamification.achievements(AppState(), TODAY).isEmpty())
+        assertTrue(AchievementCatalog.satisfied(AppState(), TODAY).isEmpty())
 
         val s = stateWithMonths(1, 2, 3, g = goal(target = 4_000))
-        val a = Gamification.achievements(s, LocalDate.of(2026, 3, 15))
-        assertTrue(Achievement.FIRST_GOAL in a)
-        assertTrue(Achievement.FIRST_CONTRIBUTION in a)
-        assertTrue(Achievement.STREAK_3 in a)
-        assertFalse(Achievement.STREAK_6 in a)
-        assertTrue(Achievement.HALFWAY in a) // 3.000 de 4.000
-        assertFalse(Achievement.GOAL_COMPLETED in a)
+        val a = AchievementCatalog.satisfied(s, LocalDate.of(2026, 3, 15))
+        assertTrue("first_goal" in a)
+        assertTrue("first_contribution" in a)
+        assertTrue("streak_3" in a)
+        assertFalse("streak_6" in a)
+        assertTrue("goal_50" in a) // 3.000 de 4.000
+        assertFalse("goal_done" in a)
     }
 
     @Test
     fun halfwayAndCompletedAreRecognised() {
         var s = stateWith(goal(target = 10_000, months = 2))
         s = Ledger.addContribution(s, contribution("a", 5_000), TODAY).okState()
-        assertTrue(Achievement.HALFWAY in Gamification.achievements(s, TODAY))
-        assertFalse(Achievement.GOAL_COMPLETED in Gamification.achievements(s, TODAY))
+        assertTrue("goal_50" in AchievementCatalog.satisfied(s, TODAY))
+        assertFalse("goal_done" in AchievementCatalog.satisfied(s, TODAY))
         s = Ledger.addContribution(s, contribution("b", 5_000, kind = ContributionKind.EXTRA), TODAY).okState()
-        val a = Gamification.achievements(s, TODAY)
-        assertTrue(Achievement.GOAL_COMPLETED in a)
-        assertTrue(Achievement.EXTRA_CONTRIBUTION in a)
+        val a = AchievementCatalog.satisfied(s, TODAY)
+        assertTrue("goal_done" in a)
+        assertTrue("extra_contribution" in a)
     }
 
     @Test

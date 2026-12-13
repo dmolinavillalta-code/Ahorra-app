@@ -28,19 +28,16 @@ data class PersonalProgress(
     val achievementsTotal: Int,
 )
 
-/** D. Colección. */
-data class CollectionProgress(
-    val discoveredForms: Int,
-    val totalForms: Int,
-    val completeFamilies: Int,
-    val totalFamilies: Int,
-    val evolvedForms: Int,
-    val epicOrLegendaryForms: Int,
+/** D. Colección de trofeos. */
+data class TrophyProgress(
+    val unlocked: Int,
+    val total: Int,
+    val flagshipsUnlocked: Int,
+    val flagshipsTotal: Int,
 )
 
 /**
- * Centro de progreso. Los puntos virtuales (Reward Studio) se exponen aparte de los indicadores financieros
- * y no se suman nunca a ellos.
+ * Centro de progreso.
  */
 data class ProgressCenterData(
     val level: Level,
@@ -48,15 +45,13 @@ data class ProgressCenterData(
     val financial: FinancialProgress,
     val consistency: ConsistencyProgress,
     val personal: PersonalProgress,
-    val collection: CollectionProgress,
-    val virtualPoints: Long,
+    val trophies: TrophyProgress,
 )
 
 object ProgressCenter {
     fun of(state: AppState, today: LocalDate): ProgressCenterData {
         val streak = Gamification.streak(state, today)
-        val forms = state.collection.toSet()
-        val families = Pets.all
+        val owned = state.rewards.achievements.map { it.id }.toSet()
         return ProgressCenterData(
             level = Gamification.level(state.contributions.size),
             levelFraction = Gamification.levelFraction(state.contributions.size),
@@ -81,17 +76,12 @@ object ProgressCenter {
                 achievementsUnlocked = state.rewards.achievements.size,
                 achievementsTotal = AchievementCatalog.all.size,
             ),
-            collection = CollectionProgress(
-                discoveredForms = forms.size,
-                totalForms = Pets.allForms.size,
-                completeFamilies = families.count { sp -> sp.forms.all { it.id in forms } },
-                totalFamilies = families.size,
-                evolvedForms = forms.count { it.endsWith("-2") || it.endsWith("-3") },
-                epicOrLegendaryForms = forms.count { id ->
-                    Pets.form(id)?.rarity.let { it == Rarity.EPIC || it == Rarity.LEGENDARY }
-                },
+            trophies = TrophyProgress(
+                unlocked = owned.size,
+                total = AchievementCatalog.all.size,
+                flagshipsUnlocked = Trophies.flagships.count { it in owned },
+                flagshipsTotal = Trophies.flagships.size,
             ),
-            virtualPoints = Rewards.balance(state),
         )
     }
 }
