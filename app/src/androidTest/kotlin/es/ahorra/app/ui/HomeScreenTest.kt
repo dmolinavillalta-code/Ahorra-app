@@ -1,6 +1,7 @@
 package es.ahorra.app.ui
 
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -51,7 +52,8 @@ class HomeScreenTest {
         rule.setContent {
             AhorraTheme { HomeScreen(state, onOpenGoal = {}, onNewGoal = {}) }
         }
-        rule.onNodeWithText("Viaje", substring = true).assertExists()
+        // El nombre aparece en la tarjeta del objetivo y en "Próximas aportaciones".
+        assertTrue(rule.onAllNodesWithText("Viaje", substring = true).fetchSemanticsNodes().size >= 1)
         // 500 de 3.000 => 16 % (enteros, sin redondeo hacia arriba).
         rule.onNodeWithText(text(R.string.home_progress, 16)).assertExists()
     }
