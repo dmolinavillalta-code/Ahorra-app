@@ -13,6 +13,12 @@ Fecha: 2026-12-13. Solo se marca como superado lo que se ejecutó.
 | Búsqueda de referencias a mascotas en código y recursos | local (grep) | sin coincidencias funcionales |
 | Ambos identificadores (logotipo original + símbolo nuevo) presentes | revisión de código: `GomvLogo` en bienvenida/Inicio; `GomvSymbol` en bienvenida, perfil y Acerca de | **no verificado visualmente en dispositivo** |
 
+## Actualización 1.1.0 (2026-12-14)
+- Núcleo local: 105 superadas. CI: núcleo, compilación/lint/pruebas unitarias/APK debug, **release con R8**, y pruebas de interfaz en emulador: superados.
+- Recursos: sin archivos de 0 bytes; 9 sonidos presentes, sin recortes (analizados: pico 72 %, 0 muestras saturadas).
+- **No ejecutado**: oír/ver los efectos en dispositivo (sonido, hápticos, gestos, inclinación 3D, selector del gráfico), 60/120 FPS, acoplamiento audio-háptico al milisegundo (se dispara en el mismo evento, sin medir latencia), pruebas de los nuevos gestos en emulador.
+- Limitaciones: no se añadió desenfoque/oscurecimiento del fondo en las transiciones modales ni micro-animación del símbolo al tirar hacia abajo (overscroll usa el comportamiento del sistema); el selector del gráfico está en el detalle del objetivo (Análisis solo tiene barras mensuales); el release AAB firmado sigue pendiente de la clave.
+
 ## Errores encontrados y corregidos durante la transformación
 - Recursos duplicados `profile_trophies/profile_flagships` (fallo de CI) → corregido.
 - `HomeScreenTest` buscaba un único nodo "Viaje"; ahora aparece también en "Próximas aportaciones" → prueba ajustada (fallo de CI → corregido).

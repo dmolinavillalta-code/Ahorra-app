@@ -20,3 +20,13 @@
 
 ## Sin cambios
 applicationId `es.ahorra.app`, keystore, paleta, logotipo original, cifrado, PIN/biometría, permisos (solo notificaciones y biometría), sin red.
+
+---
+# Actualización 1.1.0-prestige (versionCode 14): acabado final
+- **Corregido**: `trophy_growth.webp` estaba vacío (0 bytes) en el APK 13; regenerado. `check_resources.py` ahora falla ante recursos de 0 bytes o sonidos diminutos.
+- **Sonido**: 9 sonidos nuevos a 44,1 kHz (tap, key, swipe_tick, save, success, trophy, levelup, unlock, error); motor central con precarga al arrancar y respeto del modo silencio. Mapa en `MAPA_SONORO.md`. Los hápticos ahora respetan el ajuste Vibración (antes algunos lo ignoraban).
+- **Visual**: cifras tabulares en toda la tipografía; contador de importes tipo odómetro (`AnimatedRollingAmount`); tarjetas de cristal con filete degradado y compresión 0,96 con muelle (`GlassCard`); resplandores en el saldo (según nivel) y en los anillos; estado "Al día"/"Aportación pendiente" y fecha prevista en cada objetivo; brillo único al completar; entrada escalonada en Inicio y Objetivos.
+- **Trofeos**: inclinación 3D con reflejo especular en detalle y desbloqueo; bloqueados con silueta apagada y candado; corregida la animación de aparición del diálogo de desbloqueo (no animaba).
+- **Gráfico del objetivo**: curva Bézier de grosor creciente y selector táctil con importe exacto por día.
+- **Gestos**: deslizar para guardar en la confirmación de aportación (el botón normal sigue); deslizar una tarjeta de objetivo en Inicio para aportar +5/+10/+20 con aviso y "Deshacer".
+- **CI**: añade compilación release con R8 (sin firmar) — superada.
