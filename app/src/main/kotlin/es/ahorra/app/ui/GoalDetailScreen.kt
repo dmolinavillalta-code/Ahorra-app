@@ -1,5 +1,6 @@
 package es.ahorra.app.ui
 
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -47,8 +48,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -82,7 +81,7 @@ fun GoalDetailScreen(data: AppState, vm: AhorraViewModel, goalId: String, onBack
         return
     }
     val today = remember { LocalDate.now() }
-    val haptic = LocalHapticFeedback.current
+    val view = LocalView.current
     val brand = LocalBrand.current
     val saved = Ledger.savedMinor(data, goal.id)
     val contributions = remember(data, goal.id) {
@@ -109,7 +108,7 @@ fun GoalDetailScreen(data: AppState, vm: AhorraViewModel, goalId: String, onBack
             celebrated = true
             showCelebration = true
             confetti++
-            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+            Feedback.play(Sfx.SUCCESS); Feedback.celebrate(view)
         }
         if (goal.status != GoalStatus.COMPLETED) celebrated = false
     }
@@ -220,6 +219,7 @@ fun GoalDetailScreen(data: AppState, vm: AhorraViewModel, goalId: String, onBack
                                     targetMinor = goal.targetMinor,
                                     description = stringResource(R.string.chart_description, money(saved, goal.currencyCode), money(goal.targetMinor, goal.currencyCode)),
                                     lineColor = MaterialTheme.colorScheme.primary,
+                                    currencyCode = goal.currencyCode,
                                     planColor = MaterialTheme.colorScheme.outline,
                                     gridColor = MaterialTheme.colorScheme.outlineVariant,
                                     modifier = Modifier
@@ -325,10 +325,10 @@ fun GoalDetailScreen(data: AppState, vm: AhorraViewModel, goalId: String, onBack
                             contributionId = UUID.randomUUID().toString()
                             if (result.changed) {
                                 confetti++
-                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                Feedback.tick(view)
                             }
                         }
-                        is LedgerResult.Rejected -> errorReason = result.reason
+                        is LedgerResult.Rejected -> { Feedback.error(view); errorReason = result.reason }
                     }
                 }
             },

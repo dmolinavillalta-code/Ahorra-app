@@ -45,9 +45,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -102,14 +101,14 @@ private fun PinDots(filled: Int, shakeX: Float, error: Boolean) {
 
 @Composable
 private fun PinKey(label: String, description: String? = null, enabled: Boolean = true, glyph: Glyph? = null, onClick: () -> Unit) {
-    val haptic = LocalHapticFeedback.current
+    val view = LocalView.current
     Box(
         Modifier
             .size(76.dp)
             .clip(CircleShape)
             .background(Color.White.copy(alpha = if (enabled) 0.38f else 0.16f))
             .clickable(enabled = enabled, role = Role.Button) {
-                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                Feedback.key(view, label.toIntOrNull() ?: 0)
                 onClick()
             }
             .semantics { if (description != null) contentDescription = description },
@@ -152,7 +151,7 @@ private fun formatCountdown(millis: Long): String {
 fun LockScreen(vm: AhorraViewModel, displayName: String, config: LockConfig) {
     val brand = LocalBrand.current
     val context = LocalContext.current
-    val haptic = LocalHapticFeedback.current
+    val view = LocalView.current
     val scope = rememberCoroutineScope()
 
     var pin by remember { mutableStateOf("") }
@@ -190,7 +189,7 @@ fun LockScreen(vm: AhorraViewModel, displayName: String, config: LockConfig) {
     val promptNegative = stringResource(R.string.biometric_use_pin)
     fun askBiometric() {
         val activity = context.findFragmentActivity() ?: return
-        BiometricAuth.prompt(activity, promptTitle, promptSubtitle, promptNegative, onSuccess = { vm.unlockWithBiometric() }, onFallback = {})
+        BiometricAuth.prompt(activity, promptTitle, promptSubtitle, promptNegative, onSuccess = { Feedback.play(Sfx.UNLOCK); vm.unlockWithBiometric() }, onFallback = {})
     }
     LaunchedEffect(biometricReady) {
         if (biometricReady && !biometricTried && remaining == 0L) {
@@ -203,11 +202,11 @@ fun LockScreen(vm: AhorraViewModel, displayName: String, config: LockConfig) {
     fun submitPin(value: String) {
         vm.tryPin(value) { result ->
             when (result) {
-                PinResult.Success -> Unit // la raíz cambia de pantalla sola
+                PinResult.Success -> Feedback.play(Sfx.UNLOCK) // la raíz cambia de pantalla sola
                 is PinResult.Wrong -> {
                     attemptsLeft = result.attemptsLeft
                     error = true
-                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    Feedback.error(view)
                     scope.launch {
                         repeat(3) {
                             shake.animateTo(18f, tween(45))
@@ -312,7 +311,7 @@ private enum class PinStep { CURRENT, NEW, CONFIRM, BIOMETRIC }
 fun SetPinScreen(vm: AhorraViewModel, mode: PinMode, onDone: () -> Unit, onCancel: () -> Unit) {
     val brand = LocalBrand.current
     val context = LocalContext.current
-    val haptic = LocalHapticFeedback.current
+    val view = LocalView.current
     val scope = rememberCoroutineScope()
 
     var step by rememberSaveable { mutableStateOf(if (mode == PinMode.CREATE) PinStep.NEW else PinStep.CURRENT) }
@@ -328,7 +327,7 @@ fun SetPinScreen(vm: AhorraViewModel, mode: PinMode, onDone: () -> Unit, onCance
         message = res
         messageArg = arg
         error = true
-        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+        Feedback.error(view)
         scope.launch {
             repeat(3) {
                 shake.animateTo(18f, tween(45))

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilterChip
@@ -141,8 +142,8 @@ fun GoalsScreen(
             if (visible.isEmpty()) {
                 item { Text(stringResource(R.string.goals_empty), color = MaterialTheme.colorScheme.onSurfaceVariant) }
             }
-            items(visible, key = { it.id }) { goal ->
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            itemsIndexed(visible, key = { _, g -> g.id }) { index, goal ->
+                Column(Modifier.staggerIn(index), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     GoalCard(
                         goal,
                         Ledger.savedMinor(data, goal.id),

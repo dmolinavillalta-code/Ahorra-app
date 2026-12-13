@@ -1,5 +1,6 @@
 package es.ahorra.app.ui
 
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
@@ -32,9 +33,7 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
@@ -95,7 +94,7 @@ fun NewGoalScreen(vm: AhorraViewModel, onBack: () -> Unit) {
     var dayText by rememberSaveable { mutableStateOf(minOf(today.dayOfMonth, 28).toString()) }
     var error by remember { mutableStateOf<Reason?>(null) }
     var submitting by remember { mutableStateOf(false) }
-    val haptic = LocalHapticFeedback.current
+    val view = LocalView.current
 
     val target = MoneyMath.parseToMinor(targetText, currency)
     val months = monthsText.toIntOrNull()
@@ -117,10 +116,10 @@ fun NewGoalScreen(vm: AhorraViewModel, onBack: () -> Unit) {
             submitting = false
             when (result) {
                 is LedgerResult.Ok -> {
-                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    Feedback.play(Sfx.SAVE); Feedback.celebrate(view)
                     onBack()
                 }
-                is LedgerResult.Rejected -> error = result.reason
+                is LedgerResult.Rejected -> { Feedback.error(view); error = result.reason }
             }
         }
     }

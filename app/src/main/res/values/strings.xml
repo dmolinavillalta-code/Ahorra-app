@@ -279,4 +279,10 @@
     <string name="home_upcoming_due">Vence el %1$s</string>
     <string name="home_upcoming_overdue">Atrasada desde el %1$s</string>
     <string name="home_trophies_title">Colección de trofeos</string>
+    <string name="swipe_to_save">Desliza para guardar</string>
+    <string name="action_undo">Deshacer</string>
+    <string name="quickadd_done">+%1$s en %2$s registrados</string>
+    <string name="home_chip_on_track">Al día</string>
+    <string name="home_chip_pending">Aportación pendiente</string>
+    <string name="home_projection">Previsto: %1$s</string>
 </resources>

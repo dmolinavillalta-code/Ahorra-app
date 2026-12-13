@@ -127,7 +127,7 @@ private fun darkScheme(): ColorScheme = darkColorScheme(
  */
 private val AhorraTypography: Typography = Typography().let { base ->
     val serif = FontFamily.SansSerif
-    base.copy(
+    val t = base.copy(
         displayLarge = base.displayLarge.copy(fontFamily = serif, fontWeight = FontWeight.Medium),
         displayMedium = base.displayMedium.copy(fontFamily = serif, fontWeight = FontWeight.Medium),
         displaySmall = base.displaySmall.copy(fontFamily = serif, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.5).sp),
@@ -139,6 +139,15 @@ private val AhorraTypography: Typography = Typography().let { base ->
         labelLarge = base.labelLarge.copy(fontWeight = FontWeight.SemiBold, letterSpacing = 0.3.sp),
         labelMedium = base.labelMedium.copy(fontWeight = FontWeight.Medium, letterSpacing = 0.4.sp),
         bodyLarge = TextStyle(fontSize = 16.sp, lineHeight = 24.sp),
+    )
+    // Cifras tabulares en TODOS los estilos: importes, porcentajes y contadores no se desplazan al cambiar de valor.
+    fun TextStyle.tnum() = copy(fontFeatureSettings = "tnum")
+    t.copy(
+        displayLarge = t.displayLarge.tnum(), displayMedium = t.displayMedium.tnum(), displaySmall = t.displaySmall.tnum(),
+        headlineLarge = t.headlineLarge.tnum(), headlineMedium = t.headlineMedium.tnum(), headlineSmall = t.headlineSmall.tnum(),
+        titleLarge = t.titleLarge.tnum(), titleMedium = t.titleMedium.tnum(), titleSmall = t.titleSmall.tnum(),
+        bodyLarge = t.bodyLarge.tnum(), bodyMedium = t.bodyMedium.tnum(), bodySmall = t.bodySmall.tnum(),
+        labelLarge = t.labelLarge.tnum(), labelMedium = t.labelMedium.tnum(), labelSmall = t.labelSmall.tnum(),
     )
 }
 

@@ -57,6 +57,19 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import es.ahorra.core.GoalSeries
 import java.time.LocalDate
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import kotlin.math.roundToInt
+import es.ahorra.core.SeriesPoint
 import kotlin.math.sin
 import kotlin.random.Random
 import es.ahorra.app.ui.theme.OnBrand
@@ -79,7 +92,7 @@ fun ProgressRing(
         animationSpec = tween(durationMillis, easing = FastOutSlowInEasing),
         label = "ring",
     )
-    Box(modifier.size(diameter), contentAlignment = Alignment.Center) {
+    Box(modifier.size(diameter).ambientGlow(endColor, 0.10f + 0.22f * animated, radiusScale = 0.95f), contentAlignment = Alignment.Center) {
         Canvas(Modifier.fillMaxSize()) {
             val stroke = strokeWidth.toPx()
             val inset = stroke / 2f
@@ -145,7 +158,7 @@ fun ProgressBar(
     }
 }
 
-/** Cantidad que "cuenta" desde el valor anterior hasta el nuevo (en unidades menores, sin errores de coma flotante). */
+/** Importe animado: delega en [AnimatedRollingAmount] (odómetro por dígito, cifras tabulares). */
 @Composable
 fun AnimatedMoney(
     minor: Long,
@@ -153,22 +166,7 @@ fun AnimatedMoney(
     style: TextStyle,
     modifier: Modifier = Modifier,
     color: Color = Color.Unspecified,
-) {
-    // Arranca ya en el valor real: así, al volver a una pantalla (atrás, cambiar de pestaña) la cifra no vuelve a
-    // contar desde cero, que era lo que se notaba como un "corte". Solo anima cuando el importe cambia de verdad.
-    var shown by remember { mutableLongStateOf(minor) }
-    val progress = remember { Animatable(0f) }
-    LaunchedEffect(minor) {
-        if (shown == minor) return@LaunchedEffect
-        val from = shown
-        progress.snapTo(0f)
-        progress.animateTo(1f, tween(900, easing = FastOutSlowInEasing)) {
-            shown = from + ((minor - from).toDouble() * value).toLong()
-        }
-        shown = minor
-    }
-    Text(text = money(shown, currencyCode), style = style, color = color, modifier = modifier)
-}
+) = AnimatedRollingAmount(minor, currencyCode, style, modifier, color)
 
 /**
  * Emblema compacto de GOMV: la G y la O entrelazadas sobre una placa con degradado y un filete interior.
@@ -357,7 +355,10 @@ fun ConfettiBurst(trigger: Int, modifier: Modifier = Modifier) {
     }
 }
 
-/** Evolución real frente al plan. Se revela de izquierda a derecha al aparecer. */
+/**
+ * Evolución real frente al plan: curva suave (Bézier) de grosor creciente con relleno degradado, plan punteado y un
+ * selector táctil: al tocar o arrastrar se ve el importe exacto de ese día. Se revela de izquierda a derecha al aparecer.
+ */
 @Composable
 fun ProgressChart(
     series: GoalSeries,
@@ -367,63 +368,120 @@ fun ProgressChart(
     planColor: Color,
     gridColor: Color,
     modifier: Modifier = Modifier,
+    currencyCode: String = "EUR",
 ) {
     val points = series.actual + series.plan
-    if (points.size < 2) return
+    if (points.size < 2 || series.actual.isEmpty()) return
     val minDay = points.minOf { it.date.toEpochDay() }
     val maxDay = points.maxOf { it.date.toEpochDay() }.coerceAtLeast(minDay + 1)
     val maxValue = maxOf(targetMinor, points.maxOf { it.savedMinor }).coerceAtLeast(1L)
-    val reveal = remember(series) { Animatable(0f) }
-    LaunchedEffect(series) { reveal.animateTo(1f, tween(1300, easing = FastOutSlowInEasing)) }
+    val reveal = remember(series) { Animatable(if (Feedback.reducedMotion) 1f else 0f) }
+    LaunchedEffect(series) { if (!Feedback.reducedMotion) reveal.animateTo(1f, tween(1300, easing = FastOutSlowInEasing)) }
+    var touchX by remember { mutableStateOf<Float?>(null) }
+    var widthPx by remember { mutableStateOf(1f) }
+    val view = LocalView.current
+    val density = LocalDensity.current
 
-    Canvas(modifier.semantics { contentDescription = description }) {
-        val w = this.size.width
-        val h = this.size.height
-        val padTop = 8.dp.toPx()
-        val padBottom = 6.dp.toPx()
-        fun px(date: LocalDate): Float = (date.toEpochDay() - minDay).toFloat() / (maxDay - minDay) * w
-        fun py(value: Long): Float = padTop + (1f - value.toFloat() / maxValue) * (h - padTop - padBottom)
+    fun dayAt(x: Float): Long = minDay + ((x / widthPx).coerceIn(0f, 1f) * (maxDay - minDay)).toLong()
+    // Valor real del día tocado: el último punto registrado hasta esa fecha.
+    fun actualAt(day: Long): SeriesPoint =
+        series.actual.lastOrNull { it.date.toEpochDay() <= day } ?: series.actual.first()
 
-        listOf(0f, 0.5f, 1f).forEach { f ->
-            val y = padTop + (1f - f) * (h - padTop - padBottom)
-            drawLine(gridColor, Offset(0f, y), Offset(w, y), strokeWidth = 1.dp.toPx())
-        }
+    Box(modifier) {
+        Canvas(
+            Modifier
+                .matchParentSize()
+                .semantics { contentDescription = description }
+                .pointerInput(series) {
+                    detectDragGestures(
+                        onDragStart = { touchX = it.x; Feedback.tick(view) },
+                        onDragEnd = { touchX = null },
+                        onDragCancel = { touchX = null },
+                    ) { change, _ ->
+                        val before = touchX?.let { actualAt(dayAt(it)) }
+                        touchX = change.position.x
+                        if (before != actualAt(dayAt(change.position.x))) Feedback.drag(view)
+                    }
+                },
+        ) {
+            val w = this.size.width
+            val h = this.size.height
+            widthPx = w
+            val padTop = 8.dp.toPx()
+            val padBottom = 6.dp.toPx()
+            fun px(date: LocalDate): Float = (date.toEpochDay() - minDay).toFloat() / (maxDay - minDay) * w
+            fun py(value: Long): Float = padTop + (1f - value.toFloat() / maxValue) * (h - padTop - padBottom)
 
-        if (series.plan.size >= 2) {
-            val plan = Path()
-            series.plan.forEachIndexed { i, p ->
-                if (i == 0) plan.moveTo(px(p.date), py(p.savedMinor)) else plan.lineTo(px(p.date), py(p.savedMinor))
+            listOf(0f, 0.5f, 1f).forEach { f ->
+                val y = padTop + (1f - f) * (h - padTop - padBottom)
+                drawLine(gridColor, Offset(0f, y), Offset(w, y), strokeWidth = 1.dp.toPx())
             }
-            drawPath(
-                plan,
-                color = planColor,
-                style = Stroke(
-                    width = 2.dp.toPx(),
-                    cap = StrokeCap.Round,
-                    pathEffect = PathEffect.dashPathEffect(floatArrayOf(14f, 10f)),
-                ),
+
+            if (series.plan.size >= 2) {
+                val plan = Path()
+                series.plan.forEachIndexed { i, p ->
+                    if (i == 0) plan.moveTo(px(p.date), py(p.savedMinor)) else plan.lineTo(px(p.date), py(p.savedMinor))
+                }
+                drawPath(
+                    plan,
+                    color = planColor,
+                    style = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round, pathEffect = PathEffect.dashPathEffect(floatArrayOf(14f, 10f))),
+                )
+            }
+
+            val pts = series.actual.map { Offset(px(it.date), py(it.savedMinor)) }
+            clipRect(right = w * reveal.value) {
+                // Curva suave: cada tramo es una cúbica con tangentes horizontales (no se sale del rango de los datos).
+                fun Path.segment(a: Offset, b: Offset) {
+                    val mx = (a.x + b.x) / 2f
+                    cubicTo(mx, a.y, mx, b.y, b.x, b.y)
+                }
+                val area = Path().apply {
+                    moveTo(pts.first().x, h - padBottom)
+                    lineTo(pts.first().x, pts.first().y)
+                    for (i in 1 until pts.size) segment(pts[i - 1], pts[i])
+                    lineTo(pts.last().x, h - padBottom)
+                    close()
+                }
+                drawPath(area, brush = Brush.verticalGradient(listOf(lineColor.copy(alpha = 0.34f), Color.Transparent), 0f, h))
+                // Grosor variable: el trazo engorda hacia el presente.
+                for (i in 1 until pts.size) {
+                    val t = i.toFloat() / (pts.size - 1)
+                    val seg = Path().apply { moveTo(pts[i - 1].x, pts[i - 1].y); segment(pts[i - 1], pts[i]) }
+                    drawPath(seg, color = lineColor, style = Stroke(width = (2.2f + 2.2f * t).dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+                }
+            }
+
+            val marker = touchX
+            if (marker != null) {
+                val sel = actualAt(dayAt(marker))
+                val x = marker.coerceIn(0f, w)
+                drawLine(lineColor.copy(alpha = 0.5f), Offset(x, padTop), Offset(x, h - padBottom), strokeWidth = 1.5.dp.toPx())
+                drawCircle(lineColor, radius = 6.dp.toPx(), center = Offset(x, py(sel.savedMinor)))
+                drawCircle(Color.White, radius = 2.5.dp.toPx(), center = Offset(x, py(sel.savedMinor)))
+            } else if (reveal.value > 0.98f) {
+                val last = pts.last()
+                drawCircle(lineColor, radius = 5.dp.toPx(), center = last)
+                drawCircle(Color.White, radius = 2.dp.toPx(), center = last)
+            }
+        }
+        touchX?.let { x ->
+            val sel = actualAt(dayAt(x))
+            val label = sel.date.pretty() + " · " + money(sel.savedMinor, currencyCode)
+            val tipWidth = 170.dp
+            val maxOffset = with(density) { (widthPx - tipWidth.toPx()).coerceAtLeast(0f) }
+            Text(
+                label,
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+                textAlign = TextAlign.Center,
+                modifier = Modifier
+                    .offset { IntOffset((x - with(density) { tipWidth.toPx() } / 2f).coerceIn(0f, maxOffset).roundToInt(), 0) }
+                    .width(tipWidth)
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+                    .padding(horizontal = 8.dp, vertical = 3.dp),
             )
-        }
-
-        clipRect(right = w * reveal.value) {
-            val line = Path()
-            series.actual.forEachIndexed { i, p ->
-                if (i == 0) line.moveTo(px(p.date), py(p.savedMinor)) else line.lineTo(px(p.date), py(p.savedMinor))
-            }
-            val area = Path().apply {
-                addPath(line)
-                lineTo(px(series.actual.last().date), h - padBottom)
-                lineTo(px(series.actual.first().date), h - padBottom)
-                close()
-            }
-            drawPath(area, brush = Brush.verticalGradient(listOf(lineColor.copy(alpha = 0.32f), Color.Transparent), 0f, h))
-            drawPath(line, color = lineColor, style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
-        }
-
-        if (reveal.value > 0.98f) {
-            val last = series.actual.last()
-            drawCircle(lineColor, radius = 5.dp.toPx(), center = Offset(px(last.date), py(last.savedMinor)))
-            drawCircle(Color.White, radius = 2.dp.toPx(), center = Offset(px(last.date), py(last.savedMinor)))
         }
     }
 }

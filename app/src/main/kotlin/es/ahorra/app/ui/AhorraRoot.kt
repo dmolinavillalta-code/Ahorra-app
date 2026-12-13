@@ -1,5 +1,6 @@
 package es.ahorra.app.ui
 
+import kotlinx.coroutines.launch
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.Crossfade
@@ -227,10 +228,33 @@ private fun MainTabs(
         if (base != null && levelNumber > base) Feedback.play(Sfx.LEVEL_UP)
         knownLevel = levelNumber
     }
+    val snackbar = remember { androidx.compose.material3.SnackbarHostState() }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val undoLabel = stringResource(R.string.action_undo)
+    fun quickAdd(goal: es.ahorra.core.Goal, amount: Long) {
+        val now = java.time.LocalDate.now()
+        val id = java.util.UUID.randomUUID().toString()
+        val contribution = es.ahorra.core.Contribution(id = id, goalId = goal.id, amountMinor = amount, date = now)
+        vm.submit({ es.ahorra.core.Ledger.addContribution(it, contribution, now) }) { result ->
+            if (result is es.ahorra.core.LedgerResult.Ok && result.changed) {
+                val msg = context.getString(R.string.quickadd_done, money(amount, goal.currencyCode), goal.name)
+                scope.launch {
+                    snackbar.currentSnackbarData?.dismiss()
+                    val r = snackbar.showSnackbar(msg, actionLabel = undoLabel, duration = androidx.compose.material3.SnackbarDuration.Short)
+                    if (r == androidx.compose.material3.SnackbarResult.ActionPerformed) {
+                        vm.submit({ es.ahorra.core.Ledger.removeContribution(it, id, now) })
+                    }
+                }
+            } else if (result is es.ahorra.core.LedgerResult.Rejected) {
+                Feedback.error(view)
+            }
+        }
+    }
     if (pendingTrophies.isNotEmpty()) TrophyUnlockDialog(pendingTrophies) { pendingTrophies = pendingTrophies.drop(1) }
 
     androidx.compose.material3.Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
+        snackbarHost = { androidx.compose.material3.SnackbarHost(snackbar) },
         bottomBar = { FloatingTabBar(tabs, tab, onSelect = { tab = it; Feedback.play(Sfx.TAP); Feedback.tick(view) }) },
     ) { padding ->
         Box(Modifier.padding(padding)) {
@@ -249,7 +273,7 @@ private fun MainTabs(
                 label = "tabs",
             ) { current ->
                 when (current) {
-                    0 -> HomeScreen(data, onOpenGoal, onNewGoal, onOpenCollection = { tab = 3 })
+                    0 -> HomeScreen(data, onOpenGoal, onNewGoal, onOpenCollection = { tab = 3 }, onQuickAdd = ::quickAdd)
                     1 -> GoalsScreen(data, vm, onOpenGoal, onNewGoal)
                     2 -> InsightsScreen(data)
                     3 -> CollectionScreen(data)

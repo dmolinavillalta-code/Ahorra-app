@@ -1,6 +1,9 @@
 package es.ahorra.app.ui
 
 import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.Animatable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Image
@@ -54,12 +57,16 @@ private val GrayScale = ColorFilter.colorMatrix(ColorMatrix().apply { setToSatur
 fun TrophyImage(id: String, unlocked: Boolean, modifier: Modifier = Modifier, secret: Boolean = false) {
     val res = trophyDrawableRes(id)
     if (res == 0) return
-    Image(
-        painter = painterResource(res),
-        contentDescription = null,
-        modifier = modifier.alpha(if (unlocked) 1f else if (secret) 0.12f else 0.32f),
-        colorFilter = if (unlocked) null else GrayScale,
-    )
+    Box(modifier, contentAlignment = Alignment.Center) {
+        Image(
+            painter = painterResource(res),
+            contentDescription = null,
+            modifier = Modifier.fillMaxSize().alpha(if (unlocked) 1f else if (secret) 0.12f else 0.32f),
+            colorFilter = if (unlocked) null else GrayScale,
+        )
+        // Bloqueado: silueta apagada con un candado mínimo.
+        if (!unlocked) AppIcon(Glyph.Lock, size = 22.dp, tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f))
+    }
 }
 
 /** Pestaña "Colección": la galería de trofeos. La experiencia financiera sigue en Inicio; aquí solo se contempla el progreso. */
@@ -111,7 +118,7 @@ fun CollectionScreen(data: AppState) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     row.forEach { def ->
                         val done = unlocked.containsKey(def.id)
-                        Card(Modifier.weight(1f).aspectRatio(0.9f).clickable { selected = def.id }) {
+                        GlassCard(Modifier.weight(1f).aspectRatio(0.9f), onClick = { selected = def.id }) {
                             Column(Modifier.fillMaxSize().padding(6.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                                 TrophyImage(def.id, done, Modifier.weight(1f, fill = false).fillMaxWidth().aspectRatio(1f), secret = def.secret && !done)
                                 Text(
@@ -141,7 +148,7 @@ private fun TrophyDetailDialog(id: String, date: java.time.LocalDate?, onDismiss
         },
         text = {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                TrophyImage(id, date != null, Modifier.size(180.dp), secret = hidden)
+                TrophyImage(id, date != null, Modifier.size(180.dp).let { if (date != null) it.tiltCard() else it }, secret = hidden)
                 Text(if (hidden) stringResource(R.string.trophy_secret_desc) else stringResource(achievementDescRes(id)), textAlign = TextAlign.Center)
                 Text(stringResource(R.string.trophy_metal, stringResource(Trophies.metal(def).labelRes())) + " · " + stringResource(def.rarity.labelRes()), style = MaterialTheme.typography.labelMedium)
                 Text(
@@ -153,23 +160,19 @@ private fun TrophyDetailDialog(id: String, date: java.time.LocalDate?, onDismiss
     )
 }
 
-/** Desbloqueo: momento especial (resorte suave); con movimiento reducido, aparece sin animar. */
+/** Desbloqueo: momento especial (muelle suave, aparece desde pequeño); con movimiento reducido, sin animar. Se puede inclinar con el dedo. */
 @Composable
 fun TrophyUnlockDialog(ids: List<String>, onDone: () -> Unit) {
     val id = ids.firstOrNull() ?: return
-    val scale by animateFloatAsState(
-        targetValue = 1f,
-        animationSpec = if (Feedback.reducedMotion) spring(stiffness = Spring.StiffnessHigh) else spring(dampingRatio = 0.5f, stiffness = Spring.StiffnessLow),
-        label = "trophyScale",
-    )
-    val start = if (Feedback.reducedMotion) 1f else scale
+    val scale = remember(id) { Animatable(if (Feedback.reducedMotion) 1f else 0.55f) }
+    LaunchedEffect(id) { if (!Feedback.reducedMotion) scale.animateTo(1f, spring(dampingRatio = Spring.DampingRatioLowBouncy, stiffness = Spring.StiffnessLow)) }
     AlertDialog(
         onDismissRequest = onDone,
         confirmButton = { TextButton(onClick = onDone) { Text(stringResource(R.string.trophy_continue)) } },
         title = { Text(stringResource(R.string.trophy_unlock_title), textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth()) },
         text = {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                TrophyImage(id, true, Modifier.size(200.dp).scale(start))
+                TrophyImage(id, true, Modifier.size(200.dp).scale(scale.value).tiltCard())
                 Text(stringResource(achievementTitleRes(id)), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
                 Text(stringResource(achievementDescRes(id)), textAlign = TextAlign.Center)
                 if (ids.size > 1) Text("+${ids.size - 1}", style = MaterialTheme.typography.labelMedium)

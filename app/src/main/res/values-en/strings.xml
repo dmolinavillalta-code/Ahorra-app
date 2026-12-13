@@ -270,4 +270,10 @@
     <string name="home_upcoming_due">Due %1$s</string>
     <string name="home_upcoming_overdue">Overdue since %1$s</string>
     <string name="home_trophies_title">Trophy collection</string>
+    <string name="swipe_to_save">Slide to save</string>
+    <string name="action_undo">Undo</string>
+    <string name="quickadd_done">+%1$s added to %2$s</string>
+    <string name="home_chip_on_track">On track</string>
+    <string name="home_chip_pending">Contribution due</string>
+    <string name="home_projection">Planned: %1$s</string>
 </resources>

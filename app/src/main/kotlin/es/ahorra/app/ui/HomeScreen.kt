@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
@@ -67,6 +68,7 @@ fun HomeScreen(
     onOpenGoal: (String) -> Unit,
     onNewGoal: () -> Unit,
     onOpenCollection: () -> Unit = {},
+    onQuickAdd: ((Goal, Long) -> Unit)? = null,
 ) {
     val today = remember { LocalDate.now() }
     val streak = remember(data) { Gamification.streak(data, today) }
@@ -93,7 +95,7 @@ fun HomeScreen(
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 112.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            item {
+            item(key = "hero") {
                 HeroCard(
                     name = data.settings.displayName,
                     summaries = summaries,
@@ -110,13 +112,23 @@ fun HomeScreen(
                 .sortedBy { it.second.installment.dueDate }
                 .take(3)
             if (upcoming.isNotEmpty()) {
-                item { UpcomingCard(upcoming) }
+                item(key = "upcoming") { UpcomingCard(upcoming, Modifier.staggerIn(1)) }
             }
-            item {
-                TrophyAccessCard(data.rewards.achievements.size, AchievementCatalog.all.size, onOpenCollection)
+            item(key = "trophies") {
+                TrophyAccessCard(data.rewards.achievements.size, AchievementCatalog.all.size, onOpenCollection, Modifier.staggerIn(2))
             }
-            items(data.goals, key = { it.id }) { goal ->
-                GoalCard(goal, Ledger.savedMinor(data, goal.id), today) { onOpenGoal(goal.id) }
+            itemsIndexed(data.goals, key = { _, g -> g.id }) { index, goal ->
+                val digits = remember(goal.currencyCode) { runCatching { java.util.Currency.getInstance(goal.currencyCode).defaultFractionDigits }.getOrDefault(2).coerceAtLeast(0) }
+                val unit = remember(digits) { generateSequence(1L) { it * 10 }.elementAt(digits) }
+                QuickAddSwipe(
+                    steps = listOf(5L * unit, 10L * unit, 20L * unit),
+                    currencyCode = goal.currencyCode,
+                    enabled = onQuickAdd != null && goal.status == GoalStatus.ACTIVE,
+                    onCommit = { amount -> onQuickAdd?.invoke(goal, amount) },
+                    modifier = Modifier.staggerIn(index + 3),
+                ) {
+                    GoalCard(goal, Ledger.savedMinor(data, goal.id), today) { onOpenGoal(goal.id) }
+                }
             }
         }
     }
@@ -139,10 +151,18 @@ private fun HeroCard(name: String, summaries: List<CurrencySummary>, levelNumber
             .border(BorderStroke(0.8.dp, Brass.copy(alpha = 0.55f)), shape),
     ) {
         Canvas(Modifier.matchParentSize()) {
+            // El resplandor gana intensidad con el nivel de prestigio (de 0,22 a 0,45).
+            val glow = (0.22f + 0.03f * levelNumber).coerceAtMost(0.45f)
             drawCircle(
-                Brush.radialGradient(listOf(Brass.copy(alpha = 0.28f), Color.Transparent), Offset(size.width, 0f), size.width * 0.75f),
+                Brush.radialGradient(listOf(Brass.copy(alpha = glow), Color.Transparent), Offset(size.width, 0f), size.width * 0.75f),
                 radius = size.width * 0.75f,
                 center = Offset(size.width, 0f),
+            )
+            // Segundo resplandor, tenue, detrás del saldo.
+            drawCircle(
+                Brush.radialGradient(listOf(Champagne.copy(alpha = 0.10f), Color.Transparent), Offset(size.width * 0.25f, size.height * 0.55f), size.width * 0.6f),
+                radius = size.width * 0.6f,
+                center = Offset(size.width * 0.25f, size.height * 0.55f),
             )
         }
         Column(Modifier.padding(22.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -261,14 +281,7 @@ fun GoalCard(goal: Goal, saved: Long, today: LocalDate, onClick: () -> Unit) {
     val percentText = stringResource(R.string.home_progress, basisPoints / 100)
     val next = remember(goal, saved, today) { PlanCalculator.nextPayment(goal, saved, today) }
 
-    Card(
-        onClick = onClick,
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
-        border = BorderStroke(0.8.dp, MaterialTheme.colorScheme.outlineVariant),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-    ) {
+    GlassCard(Modifier.fillMaxWidth().shimmerOnce(goal.status == GoalStatus.COMPLETED), onClick = onClick) {
         Row(
             Modifier
                 .fillMaxWidth()
@@ -296,6 +309,16 @@ fun GoalCard(goal: Goal, saved: Long, today: LocalDate, onClick: () -> Unit) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Text(percentText, style = MaterialTheme.typography.labelLarge, color = LocalBrand.current.accentText)
+                if (goal.status == GoalStatus.ACTIVE) {
+                    Row(Modifier.padding(vertical = 2.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        if (next != null) StatusChip(stringResource(if (next.overdue) R.string.home_chip_pending else R.string.home_chip_on_track), positive = !next.overdue)
+                        Text(
+                            stringResource(R.string.home_projection, goal.startDate.plusMonths(goal.months.toLong()).pretty()),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
                 when (goal.status) {
                     GoalStatus.COMPLETED -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         AppIcon(Glyph.Trophy, size = 16.dp, tint = LocalBrand.current.accentText)
@@ -323,13 +346,8 @@ fun GoalCard(goal: Goal, saved: Long, today: LocalDate, onClick: () -> Unit) {
 
 /** Próximas aportaciones del plan (las tres más cercanas). Importes registrados por la persona, no saldo bancario. */
 @Composable
-private fun UpcomingCard(items: List<Pair<Goal, NextPayment>>) {
-    Card(
-        Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(22.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
-        border = BorderStroke(0.8.dp, MaterialTheme.colorScheme.outlineVariant),
-    ) {
+private fun UpcomingCard(items: List<Pair<Goal, NextPayment>>, modifier: Modifier = Modifier) {
+    GlassCard(modifier.fillMaxWidth()) {
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(stringResource(R.string.home_upcoming_title), style = MaterialTheme.typography.titleMedium)
             items.forEach { (goal, next) ->
@@ -351,13 +369,8 @@ private fun UpcomingCard(items: List<Pair<Goal, NextPayment>>) {
 
 /** Acceso a la colección de trofeos desde Inicio. */
 @Composable
-private fun TrophyAccessCard(unlocked: Int, total: Int, onClick: () -> Unit) {
-    Card(
-        Modifier.fillMaxWidth().clickable(onClick = onClick),
-        shape = RoundedCornerShape(22.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
-        border = BorderStroke(0.8.dp, MaterialTheme.colorScheme.outlineVariant),
-    ) {
+private fun TrophyAccessCard(unlocked: Int, total: Int, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    GlassCard(modifier.fillMaxWidth(), onClick = onClick) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             TrophyImage("goal_done", unlocked > 0, Modifier.width(52.dp).height(52.dp))
             Column(Modifier.weight(1f)) {

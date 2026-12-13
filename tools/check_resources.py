@@ -32,6 +32,10 @@ for name in es:
             errors.append(f"'%' sin escapar en {lang}:{name}")
 
 used = set()
+for f in res.rglob("*"):
+    if f.is_file() and f.stat().st_size == 0: errors.append(f"recurso vacío (0 bytes): {f.relative_to(root)}")
+for f in (res / "raw").glob("*.wav"):
+    if f.stat().st_size < 1000: errors.append(f"sonido sospechosamente pequeño: {f.name}")
 for f in (root / "app/src/main").rglob("*.kt"):
     used |= set(re.findall(r"R\.string\.(\w+)", f.read_text(encoding="utf-8")))
 for name in sorted(used):

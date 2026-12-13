@@ -38,6 +38,8 @@ class AhorraApp : Application() {
                 ReminderScheduler.cancel(this)
             },
         )
+        // Precarga los sonidos al arrancar: la primera reproducción no espera a la decodificación.
+        es.ahorra.app.ui.Feedback.init(this)
         Notifications.createChannel(this)
         appScope.launch { lockController.load() }
         appScope.launch {

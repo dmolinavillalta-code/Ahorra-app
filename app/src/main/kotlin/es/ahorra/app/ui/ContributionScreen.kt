@@ -1,5 +1,6 @@
 package es.ahorra.app.ui
 
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
@@ -46,8 +47,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -176,7 +175,7 @@ private fun EntryStep(
     onClose: () -> Unit,
     onContinue: () -> Unit,
 ) {
-    val haptic = LocalHapticFeedback.current
+    val view = LocalView.current
     val brand = LocalBrand.current
     val symbols = remember { DecimalFormatSymbols.getInstance(Locale.getDefault()) }
     val symbol = remember(goal.currencyCode) {
@@ -270,7 +269,7 @@ private fun EntryStep(
                     selected = amount == minor,
                     highlighted = index == 0 && suggestedMinor != null && minor == suggestedMinor,
                 ) {
-                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    Feedback.play(Sfx.TAP, 1f, 0.6f); Feedback.tick(view)
                     onAmountText(MoneyMath.toPlain(minor, goal.currencyCode).replace(',', '.'))
                 }
             }
@@ -285,7 +284,7 @@ private fun EntryStep(
             decimalSeparator = symbols.decimalSeparator,
             modifier = Modifier.padding(horizontal = 16.dp),
         ) { key ->
-            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+            Feedback.key(view, key.toString().toIntOrNull() ?: 0)
             onAmountText(applyKey(amountText, key, fractionDigits))
         }
         Spacer(Modifier.height(12.dp))
@@ -565,6 +564,7 @@ private fun ReviewStep(
                 onClick = onConfirm,
                 glyph = Glyph.Check,
             )
+            SwipeToConfirm(stringResource(R.string.swipe_to_save), onConfirm)
             QuietButton(stringResource(R.string.contribution_edit), onBack, glyph = Glyph.Note)
         }
     }
