@@ -46,7 +46,7 @@ jobs:
       - name: Pruebas unitarias, lint y APK debug
         run: ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug --stacktrace
       - name: Compilar release con R8 (sin firmar; comprueba minificación y reglas)
-        run: ./gradlew :app:assembleRelease --stacktrace
+        run: ./gradlew :app:assembleRelease :app:bundleRelease --stacktrace
       - uses: actions/upload-artifact@v4
         if: always()
         with:

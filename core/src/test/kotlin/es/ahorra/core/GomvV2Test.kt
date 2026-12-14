@@ -269,7 +269,7 @@ class GomvV2Test {
 
     @Test fun prestigeTrophyCategoriesAndMetalsCoverEveryAchievement() {
         for (c in TrophyCategory.entries) assertTrue(Trophies.inCategory(c).isNotEmpty(), "categoría vacía $c")
-        assertEquals(8, TrophyCategory.entries.size)
+        assertEquals(6, TrophyCategory.entries.size)
         assertEquals(AchievementCatalog.all.size, TrophyCategory.entries.sumOf { Trophies.inCategory(it).size })
         assertEquals(Metal.PLATINUM, Trophies.metal(AchievementRarity.LEGENDARY))
         assertEquals(Metal.GRAPHITE, Trophies.metal(AchievementRarity.COMMON))

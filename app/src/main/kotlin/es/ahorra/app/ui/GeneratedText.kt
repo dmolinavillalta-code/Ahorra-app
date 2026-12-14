@@ -38,10 +38,8 @@ fun TrophyCategory.labelRes(): Int = when (this) {
     TrophyCategory.CONSISTENCY -> R.string.tcat_consistency
     TrophyCategory.DISCIPLINE -> R.string.tcat_discipline
     TrophyCategory.GOALS -> R.string.tcat_goals
-    TrophyCategory.GROWTH -> R.string.tcat_growth
-    TrophyCategory.PLANNING -> R.string.tcat_planning
-    TrophyCategory.SPECIAL_COLLECTIONS -> R.string.tcat_special_collections
-    TrophyCategory.MONTHLY_CHALLENGES -> R.string.tcat_monthly_challenges
+    TrophyCategory.MILESTONES -> R.string.tcat_milestones
+    TrophyCategory.LONG_TERM -> R.string.tcat_long_term
 }
 
 @StringRes

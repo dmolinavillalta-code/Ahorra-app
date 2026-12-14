@@ -121,10 +121,8 @@
     <string name="tcat_consistency">Constancia</string>
     <string name="tcat_discipline">Disciplina</string>
     <string name="tcat_goals">Objetivos</string>
-    <string name="tcat_growth">Crecimiento</string>
-    <string name="tcat_planning">Planificación</string>
-    <string name="tcat_special_collections">Colecciones especiales</string>
-    <string name="tcat_monthly_challenges">Desafíos mensuales</string>
+    <string name="tcat_milestones">Hitos de ahorro</string>
+    <string name="tcat_long_term">Progreso a largo plazo</string>
     <string name="metal_graphite">Grafito</string>
     <string name="metal_silver">Plata</string>
     <string name="metal_gold">Oro</string>

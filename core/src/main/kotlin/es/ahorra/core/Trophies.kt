@@ -3,7 +3,8 @@ package es.ahorra.core
 import java.time.LocalDate
 
 /** Las 8 categorías visibles de la Colección (Project Prestige). Agrupan las categorías internas del catálogo. */
-enum class TrophyCategory { FIRST_STEPS, CONSISTENCY, DISCIPLINE, GOALS, GROWTH, PLANNING, SPECIAL_COLLECTIONS, MONTHLY_CHALLENGES }
+/** Las seis categorías visibles de la colección. */
+enum class TrophyCategory { FIRST_STEPS, CONSISTENCY, GOALS, MILESTONES, DISCIPLINE, LONG_TERM }
 
 /** Acabado metálico del trofeo. Se deriva de la rareza; no se guarda en los datos del usuario. */
 enum class Metal { GRAPHITE, SILVER, GOLD, PLATINUM }
@@ -22,17 +23,15 @@ object Trophies {
     fun metal(def: AchievementDef): Metal = metal(def.rarity)
 
     fun category(def: AchievementDef): TrophyCategory = when (def.id) {
-        "growth" -> TrophyCategory.GROWTH
-        "prestige" -> TrophyCategory.SPECIAL_COLLECTIONS
+        "growth" -> TrophyCategory.MILESTONES
+        "prestige" -> TrophyCategory.LONG_TERM
         else -> when (def.category) {
             AchievementCategory.FIRST_STEPS -> TrophyCategory.FIRST_STEPS
             AchievementCategory.CONSISTENCY -> TrophyCategory.CONSISTENCY
-            AchievementCategory.DISCIPLINE -> TrophyCategory.DISCIPLINE
+            AchievementCategory.DISCIPLINE, AchievementCategory.SPECIAL_CHALLENGES -> TrophyCategory.DISCIPLINE
             AchievementCategory.BIG_GOALS -> TrophyCategory.GOALS
-            AchievementCategory.SMALL_WINS, AchievementCategory.PERSONAL_MILESTONES -> TrophyCategory.GROWTH
-            AchievementCategory.EXPLORATION -> TrophyCategory.PLANNING
-            AchievementCategory.SECRET -> TrophyCategory.SPECIAL_COLLECTIONS
-            AchievementCategory.SPECIAL_CHALLENGES -> TrophyCategory.MONTHLY_CHALLENGES
+            AchievementCategory.SMALL_WINS, AchievementCategory.PERSONAL_MILESTONES -> TrophyCategory.MILESTONES
+            AchievementCategory.EXPLORATION, AchievementCategory.SECRET -> TrophyCategory.LONG_TERM
         }
     }
 

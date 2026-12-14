@@ -276,4 +276,5 @@
     <string name="home_chip_on_track">On track</string>
     <string name="home_chip_pending">Contribution due</string>
     <string name="home_projection">Planned: %1$s</string>
+    <string name="hero_disclaimer">Amounts you entered yourself. GOMV plans and tracks; it does not hold or move money.</string>
 </resources>

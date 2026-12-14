@@ -19,6 +19,9 @@ Fecha: 2026-12-13. Solo se marca como superado lo que se ejecutó.
 - **No ejecutado**: oír/ver los efectos en dispositivo (sonido, hápticos, gestos, inclinación 3D, selector del gráfico), 60/120 FPS, acoplamiento audio-háptico al milisegundo (se dispara en el mismo evento, sin medir latencia), pruebas de los nuevos gestos en emulador.
 - Limitaciones: no se añadió desenfoque/oscurecimiento del fondo en las transiciones modales ni micro-animación del símbolo al tirar hacia abajo (overscroll usa el comportamiento del sistema); el selector del gráfico está en el detalle del objetivo (Análisis solo tiene barras mensuales); el release AAB firmado sigue pendiente de la clave.
 
+## Actualización 1.2.0-rc1
+Núcleo local: 105 superadas tras la reorganización de categorías. El estado de CI de esta versión se anota en el resumen de entrega. No ejecutado en esta fase: accesibilidad (TalkBack, contraste, escala de fuente), múltiples resoluciones, biometría real, importación/exportación en dispositivo, pruebas de migración con archivo v2 real, pruebas con usuarios.
+
 ## Errores encontrados y corregidos durante la transformación
 - Recursos duplicados `profile_trophies/profile_flagships` (fallo de CI) → corregido.
 - `HomeScreenTest` buscaba un único nodo "Viaje"; ahora aparece también en "Próximas aportaciones" → prueba ajustada (fallo de CI → corregido).

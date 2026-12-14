@@ -30,3 +30,10 @@ applicationId `es.ahorra.app`, keystore, paleta, logotipo original, cifrado, PIN
 - **Gráfico del objetivo**: curva Bézier de grosor creciente y selector táctil con importe exacto por día.
 - **Gestos**: deslizar para guardar en la confirmación de aportación (el botón normal sigue); deslizar una tarjeta de objetivo en Inicio para aportar +5/+10/+20 con aviso y "Deshacer".
 - **CI**: añade compilación release con R8 (sin firmar) — superada.
+
+---
+# 1.2.0-rc1 (versionCode 15): candidata a lanzamiento
+- Trofeos reorganizados en las **6 categorías** pedidas: Primeros pasos, Constancia, Objetivos, Hitos de ahorro, Disciplina, Progreso a largo plazo (los 51 trofeos se conservan; solo cambia su agrupación).
+- Aviso visible en Inicio: los importes son anotaciones del usuario; GOMV no guarda ni mueve dinero (no hay integración bancaria).
+- CI compila además el AAB de release (sin firmar).
+- Nuevos documentos: auditoría inicial, GOMV Impact, monetización, métricas y plan de pruebas con usuarios; informe de seguridad/privacidad ampliado.

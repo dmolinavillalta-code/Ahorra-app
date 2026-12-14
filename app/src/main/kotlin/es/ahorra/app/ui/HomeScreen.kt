@@ -215,6 +215,12 @@ private fun HeroCard(name: String, summaries: List<CurrencySummary>, levelNumber
                     }
                 }
             }
+            Text(
+                stringResource(R.string.hero_disclaimer),
+                color = text.copy(alpha = 0.6f),
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.padding(top = 4.dp),
+            )
             Row(
                 Modifier
                     .padding(top = 12.dp)

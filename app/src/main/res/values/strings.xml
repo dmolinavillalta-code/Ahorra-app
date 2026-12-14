@@ -285,4 +285,5 @@
     <string name="home_chip_on_track">Al día</string>
     <string name="home_chip_pending">Aportación pendiente</string>
     <string name="home_projection">Previsto: %1$s</string>
+    <string name="hero_disclaimer">Importes anotados por ti. GOMV planifica y hace seguimiento; no guarda ni mueve dinero.</string>
 </resources>

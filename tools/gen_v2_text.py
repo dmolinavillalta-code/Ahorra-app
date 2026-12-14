@@ -72,8 +72,7 @@ CATS = {
 }
 TCATS = {
  "FIRST_STEPS": ("Primeros pasos", "First steps"), "CONSISTENCY": ("Constancia", "Consistency"), "DISCIPLINE": ("Disciplina", "Discipline"),
- "GOALS": ("Objetivos", "Goals"), "GROWTH": ("Crecimiento", "Growth"), "PLANNING": ("Planificación", "Planning"),
- "SPECIAL_COLLECTIONS": ("Colecciones especiales", "Special collections"), "MONTHLY_CHALLENGES": ("Desafíos mensuales", "Monthly challenges"),
+ "GOALS": ("Objetivos", "Goals"), "MILESTONES": ("Hitos de ahorro", "Savings milestones"), "LONG_TERM": ("Progreso a largo plazo", "Long-term progress"),
 }
 METALS = {"GRAPHITE": ("Grafito", "Graphite"), "SILVER": ("Plata", "Silver"), "GOLD": ("Oro", "Gold"), "PLATINUM": ("Platino", "Platinum")}
 RARITY = {"COMMON": ("Común", "Common"), "UNCOMMON": ("Poco común", "Uncommon"), "RARE": ("Raro", "Rare"),
