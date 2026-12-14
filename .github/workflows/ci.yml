@@ -82,3 +82,7 @@ jobs:
           api-level: 34
           arch: x86_64
           script: ./gradlew :app:connectedDebugAndroidTest --stacktrace
+      - name: Mostrar fallos de pruebas de interfaz
+        if: failure()
+        run: |
+          find app/build -name 'TEST-*.xml' -path '*androidTest*' | head -5 | xargs -r grep -hE -A12 '<failure' | head -60
