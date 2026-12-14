@@ -85,4 +85,4 @@ jobs:
       - name: Mostrar fallos de pruebas de interfaz
         if: failure()
         run: |
-          find app/build -name 'TEST-*.xml' -path '*androidTest*' | head -5 | xargs -r grep -hE -A12 '<failure' | head -60
+          find app/build -name 'TEST-*.xml' -path '*androidTest*' -print0 | xargs -0 -r grep -hE -A12 '<failure' | head -60
