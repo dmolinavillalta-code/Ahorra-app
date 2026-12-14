@@ -47,6 +47,12 @@ jobs:
         run: ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug --stacktrace
       - name: Compilar release con R8 (sin firmar; comprueba minificación y reglas)
         run: ./gradlew :app:assembleRelease :app:bundleRelease --stacktrace
+      - name: Auditoría de dependencias (OSV.dev, informativa)
+        continue-on-error: true
+        run: |
+          ./gradlew :app:dependencies --configuration releaseRuntimeClasspath -q > deps-release.txt
+          ./gradlew :core:dependencies --configuration runtimeClasspath -q > deps-core.txt
+          python3 tools/osv_check.py deps-release.txt deps-core.txt | tee osv-report.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -87,7 +87,11 @@ class AhorraRepository(
             ?.let { it.copy(settings = it.settings.copy(welcomeSeen = true)) }
             ?: return@withLock false
         try {
-            withContext(Dispatchers.IO) { store.save(clean) }
+            withContext(Dispatchers.IO) {
+                // RC2: copia del estado actual antes de sobrescribir (ahorra.dat.pre-import[.n]); si falla, no se importa.
+                store.backup("pre-import")
+                store.save(clean)
+            }
         } catch (e: Exception) {
             return@withLock false
         }
