@@ -3,7 +3,7 @@ package es.ahorra.app.ui
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
-import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollToNode
@@ -38,7 +38,7 @@ class HomeScreenTest {
             AhorraTheme { HomeScreen(AppState(), onOpenGoal = {}, onNewGoal = { newGoalClicks++ }) }
         }
         // La lista es perezosa: se desplaza hasta el elemento para no depender de la altura de la pantalla de pruebas.
-        rule.onNode(hasScrollAction()).performScrollToNode(hasText(text(R.string.home_empty_title)))
+        rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(text(R.string.home_empty_title)))
         rule.onNodeWithText(text(R.string.home_empty_title)).assertExists()
         rule.onAllNodesWithText(text(R.string.home_new_goal)).onFirst().performClick()
         assertTrue(newGoalClicks == 1)
@@ -61,7 +61,7 @@ class HomeScreenTest {
         // El nombre aparece en la tarjeta del objetivo y en "Próximas aportaciones".
         assertTrue(rule.onAllNodesWithText("Viaje", substring = true).fetchSemanticsNodes().size >= 1)
         // 500 de 3.000 => 16 % (enteros, sin redondeo hacia arriba).
-        rule.onNode(hasScrollAction()).performScrollToNode(hasText(text(R.string.home_progress, 16)))
+        rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(text(R.string.home_progress, 16)))
         rule.onNodeWithText(text(R.string.home_progress, 16)).assertExists()
     }
 }
