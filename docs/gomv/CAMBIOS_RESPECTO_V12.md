@@ -37,3 +37,10 @@ applicationId `es.ahorra.app`, keystore, paleta, logotipo original, cifrado, PIN
 - Aviso visible en Inicio: los importes son anotaciones del usuario; GOMV no guarda ni mueve dinero (no hay integración bancaria).
 - CI compila además el AAB de release (sin firmar).
 - Nuevos documentos: auditoría inicial, GOMV Impact, monetización, métricas y plan de pruebas con usuarios; informe de seguridad/privacidad ampliado.
+
+## 1.3.0-rc2 (versionCode 16) — Production Validation Candidate
+- Seguridad: copia local previa a cada importación (`pre-import`); auditoría documentada de cifrado, PIN, exportación y migraciones (`RC2_AUDITORIAS.md`).
+- Pruebas nuevas: `Rc2ValidationTest` (19: finanzas, planes, pausas, límites, trofeos, importación), `ExportImportFormatTest` (6, en `:app`). `core`: 124 pruebas JVM pasan localmente.
+- CI: auditoría de dependencias con OSV.dev (139 dependencias, 0 avisos).
+- Documentación RC2: auditorías, dependencias, firma y publicación, plan físico y piloto, errores pendientes, plan GOMV Impact/Plus (`RC2_PLAN_FUTURO_IMPACT_PLUS.md`).
+- Sin cambios de formato de datos, de `applicationId` ni de firma. Sin funciones nuevas visibles.
