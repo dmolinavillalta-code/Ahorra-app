@@ -152,6 +152,7 @@ private fun key(s: AccountSummary) = s.account?.id ?: ("g:" + s.currencyCode)
 
 @Composable
 private fun AccountDetail(data: AppState, vm: AhorraViewModel, s: AccountSummary, modifier: Modifier, onDeleted: () -> Unit) {
+    val acct = s.account
     var editing by rememberSaveable { mutableStateOf(false) }
     var deleting by rememberSaveable { mutableStateOf(false) }
     val view = LocalView.current
@@ -194,20 +195,20 @@ private fun AccountDetail(data: AppState, vm: AhorraViewModel, s: AccountSummary
         if (movements.isEmpty()) item { Text(stringResource(R.string.acc_no_movements), color = MaterialTheme.colorScheme.onSurfaceVariant) }
         items(movements, key = { it.contribution.id }) { m -> MovementRow(m.goalName, m.contribution.date.pretty(), money(m.contribution.amountMinor, s.currencyCode), m.contribution.kind == es.ahorra.core.ContributionKind.EXTRA) }
     }
-    if (editing && s.account != null) {
+    if (editing && acct != null) {
         AccountDialog(
-            initial = s.account, currencies = listOf(s.account.currencyCode), onDismiss = { editing = false },
+            initial = acct, currencies = listOf(acct.currencyCode), onDismiss = { editing = false },
             onSave = { name, icon, _, target ->
-                vm.submit({ Accounts.update(it, s.account.id, name, icon, target) }) { r -> if (r is LedgerResult.Ok) editing = false else Feedback.error(view) }
+                vm.submit({ Accounts.update(it, acct.id, name, icon, target) }) { r -> if (r is LedgerResult.Ok) editing = false else Feedback.error(view) }
             },
         )
     }
-    if (deleting && s.account != null) {
+    if (deleting && acct != null) {
         ConfirmDialog(
-            title = stringResource(R.string.acc_delete_title, s.account.name),
+            title = stringResource(R.string.acc_delete_title, acct.name),
             text = stringResource(R.string.acc_delete_body),
             confirmLabel = stringResource(R.string.acc_delete),
-            onConfirm = { deleting = false; vm.submit({ Accounts.delete(it, s.account.id) }) { onDeleted() } },
+            onConfirm = { deleting = false; vm.submit({ Accounts.delete(it, acct.id) }) { onDeleted() } },
             onDismiss = { deleting = false },
         )
     }
