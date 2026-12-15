@@ -15,6 +15,8 @@ import java.time.LocalDate
  *            Lo que se pierde está documentado en `docs/gomv/INFORME_ELIMINACION_MASCOTAS.md`. No se toca ningún dato
  *            financiero. La copia previa del archivo (`pre-v2`/`pre-v1`) permite recuperar el contenido anterior.
  *
+ *  v3 -> v4 (RC3): GOMV Accounts. Aditiva: los objetivos existentes quedan sin espacio (= "Ahorro general").
+ *
  * La copia de seguridad del archivo previo a migrar la hace la capa de almacenamiento (ver `EncryptedStateStore`).
  */
 object Migrations {
@@ -26,6 +28,7 @@ object Migrations {
             s = when (s.version) {
                 1 -> v1ToV2(s)
                 2 -> v2ToV3(s)
+                3 -> v3ToV4(s)
                 else -> return null
             }
         }
@@ -38,6 +41,9 @@ object Migrations {
         version = 3,
         rewards = s.rewards.copy(achievements = s.rewards.achievements.filter { AchievementCatalog.isKnown(it.id) }),
     )
+
+    /** v3 -> v4 (RC3): añade `accounts` (vacío) y `accountId` (null) = todo queda en "Ahorro general". No toca importes. */
+    private fun v3ToV4(s: AppState): AppState = s.copy(version = 4)
 
     /** ¿Este estado necesita migración? (para decidir si hay que hacer copia previa del archivo). */
     fun needsUpgrade(state: AppState): Boolean = state.version < AppState.CURRENT_VERSION

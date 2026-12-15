@@ -60,6 +60,8 @@ private object Routes {
     const val NEW_GOAL = "new"
     const val GOAL = "goal/{id}"
     const val PIN = "pin/{mode}"
+    const val ACCOUNTS = "accounts"
+    const val IMPACT = "impact"
     fun goal(id: String) = "goal/$id"
     fun pin(mode: PinMode) = "pin/${mode.name}"
 }
@@ -152,6 +154,8 @@ private fun AppNavigation(vm: AhorraViewModel) {
                 onOpenGoal = { nav.navigate(Routes.goal(it)) },
                 onNewGoal = { nav.navigate(Routes.NEW_GOAL) },
                 onPinMode = { nav.navigate(Routes.pin(it)) },
+                onOpenAccounts = { nav.navigate(Routes.ACCOUNTS) },
+                onOpenImpact = { nav.navigate(Routes.IMPACT) },
             )
         }
         composable(
@@ -159,6 +163,11 @@ private fun AppNavigation(vm: AhorraViewModel) {
             enterTransition = { slideInVertically(tween(440, easing = EmphasizedDecelerate)) { it } },
             popExitTransition = { slideOutVertically(tween(340, easing = EmphasizedAccelerate)) { it } },
         ) { NewGoalScreen(vm) { nav.popBackStack() } }
+        composable(Routes.ACCOUNTS) {
+            val data = readyData(vm) ?: return@composable
+            AccountsScreen(data, vm) { nav.popBackStack() }
+        }
+        composable(Routes.IMPACT) { ImpactScreen { nav.popBackStack() } }
         composable(Routes.GOAL) { entry ->
             val data = readyData(vm) ?: return@composable
             val id = entry.arguments?.getString("id").orEmpty()
@@ -182,6 +191,8 @@ private fun MainTabs(
     onOpenGoal: (String) -> Unit,
     onNewGoal: () -> Unit,
     onPinMode: (PinMode) -> Unit,
+    onOpenAccounts: () -> Unit,
+    onOpenImpact: () -> Unit,
 ) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
     // Atrás desde cualquier pestaña vuelve primero a "Hoy" antes de salir de la app.
@@ -274,11 +285,11 @@ private fun MainTabs(
                 label = "tabs",
             ) { current ->
                 when (current) {
-                    0 -> HomeScreen(data, onOpenGoal, onNewGoal, onOpenCollection = { tab = 3 }, onQuickAdd = ::quickAdd)
+                    0 -> HomeScreen(data, onOpenGoal, onNewGoal, onOpenCollection = { tab = 3 }, onQuickAdd = ::quickAdd, onOpenAccounts = onOpenAccounts, onOpenImpact = onOpenImpact)
                     1 -> GoalsScreen(data, vm, onOpenGoal, onNewGoal)
                     2 -> InsightsScreen(data)
                     3 -> CollectionScreen(data)
-                    else -> ProfileScreen(data, vm, onPinMode, onWiped = { tab = 0 })
+                    else -> ProfileScreen(data, vm, onPinMode, onWiped = { tab = 0 }, onOpenAccounts = onOpenAccounts, onOpenImpact = onOpenImpact)
                 }
             }
         }

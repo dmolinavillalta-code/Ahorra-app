@@ -55,6 +55,9 @@ import es.ahorra.core.CurrencySummary
 import es.ahorra.core.Gamification
 import es.ahorra.core.Goal
 import es.ahorra.core.GoalStatus
+import es.ahorra.core.Evolution
+import es.ahorra.core.EvolutionCalc
+import es.ahorra.core.EvolutionRange
 import es.ahorra.core.Ledger
 import es.ahorra.core.PlanCalculator
 import es.ahorra.core.Summary
@@ -69,11 +72,17 @@ fun HomeScreen(
     onNewGoal: () -> Unit,
     onOpenCollection: () -> Unit = {},
     onQuickAdd: ((Goal, Long) -> Unit)? = null,
+    onOpenAccounts: () -> Unit = {},
+    onOpenImpact: () -> Unit = {},
 ) {
     val today = remember { LocalDate.now() }
     val streak = remember(data) { Gamification.streak(data, today) }
     val level = remember(data) { Gamification.level(data.contributions.size) }
     val summaries = remember(data) { Summary.byCurrency(data) }
+    val monthLine = remember(data) {
+        summaries.firstOrNull()?.let { EvolutionCalc.build(data, it.currencyCode, EvolutionRange.MONTH, today) }
+            ?.takeIf { it.hasData }
+    }
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
@@ -101,7 +110,16 @@ fun HomeScreen(
                     summaries = summaries,
                     levelNumber = level.number,
                     streakMonths = streak.current,
+                    monthLine = monthLine,
                 )
+            }
+            if (summaries.isNotEmpty()) {
+                item(key = "evolution") { EvolutionCard(data, summaries.map { it.currencyCode }, Modifier.staggerIn(1)) }
+                item(key = "accounts") { AccountsHomeSection(data, onOpenAccounts, Modifier.staggerIn(2)) }
+            }
+            item(key = "impact") { ImpactCard(onOpenImpact, Modifier.staggerIn(2)) }
+            if (data.contributions.isNotEmpty()) {
+                item(key = "activity") { RecentActivityCard(data, Modifier.staggerIn(3)) }
             }
             if (data.goals.isEmpty()) {
                 item { EmptyState() }
@@ -139,7 +157,7 @@ fun HomeScreen(
  * monograma como marca de agua. Es lo primero que se ve, así que lleva el mayor cuidado tipográfico.
  */
 @Composable
-private fun HeroCard(name: String, summaries: List<CurrencySummary>, levelNumber: Int, streakMonths: Int) {
+private fun HeroCard(name: String, summaries: List<CurrencySummary>, levelNumber: Int, streakMonths: Int, monthLine: Evolution?) {
     val shape = RoundedCornerShape(24.dp)
     val text = Champagne
     Box(
@@ -188,6 +206,21 @@ private fun HeroCard(name: String, summaries: List<CurrencySummary>, levelNumber
                         style = if (index == 0) MaterialTheme.typography.displaySmall else MaterialTheme.typography.headlineSmall,
                         color = text,
                     )
+                    if (index == 0) {
+                        Text(
+                            stringResource(R.string.hero_manual_tag),
+                            color = Brass,
+                            style = MaterialTheme.typography.labelSmall,
+                        )
+                        monthLine?.let { m ->
+                            Text(
+                                stringResource(R.string.hero_month_line, money(m.periodMinor, m.currencyCode)) +
+                                    (m.previousPeriodMinor?.let { " · " + stringResource(R.string.hero_prev_month, money(it, m.currencyCode)) } ?: ""),
+                                color = text.copy(alpha = 0.85f),
+                                style = MaterialTheme.typography.bodyMedium,
+                            )
+                        }
+                    }
                     Text(
                         stringResource(R.string.home_of_target, money(summary.targetMinor, summary.currencyCode)),
                         color = text.copy(alpha = 0.7f),
@@ -276,6 +309,24 @@ private fun EmptyState() {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
             )
+        }
+    }
+}
+
+/** Últimas operaciones registradas (más recientes primero), con goal, fecha, tipo y cantidad. */
+@Composable
+private fun RecentActivityCard(data: AppState, modifier: Modifier = Modifier) {
+    val names = remember(data) { data.goals.associate { it.id to it } }
+    val last = remember(data) {
+        data.contributions.sortedWith(compareByDescending<es.ahorra.core.Contribution> { it.date }.thenByDescending { it.id }).take(5)
+    }
+    GlassCard(modifier.fillMaxWidth()) {
+        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(stringResource(R.string.activity_title), style = MaterialTheme.typography.titleMedium)
+            last.forEach { c ->
+                val g = names[c.goalId]
+                MovementRow(g?.name.orEmpty(), c.date.pretty(), money(c.amountMinor, g?.currencyCode ?: "EUR"), c.kind == es.ahorra.core.ContributionKind.EXTRA)
+            }
         }
     }
 }

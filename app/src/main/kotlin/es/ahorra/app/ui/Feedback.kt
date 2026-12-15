@@ -30,6 +30,9 @@ object Feedback {
     var soundEnabled by mutableStateOf(true); private set
     var hapticsEnabled by mutableStateOf(true); private set
     var reducedMotion by mutableStateOf(false); private set
+    /** Intensidad 0 = suave, 1 = normal. Sonido: volumen; vibración: patrones más sobrios (un solo pulso). */
+    var soundLevel by mutableStateOf(1); private set
+    var hapticLevel by mutableStateOf(1); private set
 
     private var pool: SoundPool? = null
     private val ids = HashMap<Sfx, Int>()
@@ -46,6 +49,8 @@ object Feedback {
         val prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         soundEnabled = prefs.getBoolean("sound", true)
         hapticsEnabled = prefs.getBoolean("haptics", true)
+        soundLevel = prefs.getInt("sound_level", 1).coerceIn(0, 1)
+        hapticLevel = prefs.getInt("haptic_level", 1).coerceIn(0, 1)
         reducedMotion = if (prefs.contains("reduced_motion")) {
             prefs.getBoolean("reduced_motion", false)
         } else {
@@ -66,6 +71,9 @@ object Feedback {
     fun setHaptics(context: Context, on: Boolean) { hapticsEnabled = on; save(context, "haptics", on) }
     fun setReducedMotion(context: Context, on: Boolean) { reducedMotion = on; save(context, "reduced_motion", on) }
 
+    fun setSoundLevel(context: Context, level: Int) { soundLevel = level.coerceIn(0, 1); context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt("sound_level", soundLevel).apply() }
+    fun setHapticLevel(context: Context, level: Int) { hapticLevel = level.coerceIn(0, 1); context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt("haptic_level", hapticLevel).apply() }
+
     private fun save(context: Context, key: String, value: Boolean) {
         context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(key, value).apply()
     }
@@ -78,7 +86,8 @@ object Feedback {
         if (!audible()) return
         val id = ids[sfx] ?: return
         if (synchronized(ready) { id !in ready }) return
-        pool?.play(id, volume, volume, 1, 0, rate.coerceIn(0.5f, 2f))
+        val v = if (soundLevel == 0) volume * 0.45f else volume
+        pool?.play(id, v, v, 1, 0, rate.coerceIn(0.5f, 2f))
     }
 
     /** Sonido + háptico del teclado numérico; el tono sube un poco con el dígito. */
@@ -107,8 +116,15 @@ object Feedback {
     /** Doble pulso expansivo: objetivo completado y trofeos. */
     fun celebrate(view: View) {
         if (!hapticsEnabled) return
+        if (hapticLevel == 0) { view.performHapticFeedback(H.CONTEXT_CLICK); return }
         view.performHapticFeedback(H.LONG_PRESS)
         view.postDelayed({ view.performHapticFeedback(if (android.os.Build.VERSION.SDK_INT >= 30) H.CONFIRM else H.LONG_PRESS) }, 120)
+    }
+
+    /** Navegación relevante (abrir una sección): sonido muy suave + tick. Sin sonido al desplazarse. */
+    fun navigate(view: View) {
+        play(Sfx.TAP, 0.85f, 0.4f)
+        tick(view)
     }
 
     /** Error de validación o PIN incorrecto: sonido grave apagado y háptico de rechazo. */

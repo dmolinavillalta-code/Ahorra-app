@@ -46,11 +46,13 @@ fun ProfileScreen(
     vm: AhorraViewModel,
     onPinMode: (PinMode) -> Unit,
     onWiped: () -> Unit,
+    onOpenAccounts: () -> Unit = {},
+    onOpenImpact: () -> Unit = {},
 ) {
     var page by rememberSaveable { mutableStateOf("") }
     BackHandler(enabled = page.isNotEmpty()) { page = "" }
     if (page.isEmpty()) {
-        ProfileHome(data, onOpen = { page = it })
+        ProfileHome(data, onOpen = { page = it }, onOpenAccounts = onOpenAccounts, onOpenImpact = onOpenImpact)
         return
     }
     val title = when (page) {
@@ -76,7 +78,7 @@ fun ProfileScreen(
 }
 
 @Composable
-private fun ProfileHome(data: AppState, onOpen: (String) -> Unit) {
+private fun ProfileHome(data: AppState, onOpen: (String) -> Unit, onOpenAccounts: () -> Unit, onOpenImpact: () -> Unit) {
     val today = remember { LocalDate.now() }
     val pc = remember(data) { ProgressCenter.of(data, today) }
     LazyColumn(
@@ -130,6 +132,16 @@ private fun ProfileHome(data: AppState, onOpen: (String) -> Unit) {
             DimensionCard(R.string.profile_collection) {
                 Text(stringResource(R.string.profile_trophies, pc.trophies.unlocked, pc.trophies.total))
                 Text(stringResource(R.string.profile_flagships, pc.trophies.flagshipsUnlocked, pc.trophies.flagshipsTotal))
+            }
+        }
+        item {
+            Card(Modifier.fillMaxWidth().clickable { onOpenAccounts() }) {
+                Text(stringResource(R.string.acc_title), modifier = Modifier.padding(16.dp), style = MaterialTheme.typography.titleMedium)
+            }
+        }
+        item {
+            Card(Modifier.fillMaxWidth().clickable { onOpenImpact() }) {
+                Text(stringResource(R.string.impact_title), modifier = Modifier.padding(16.dp), style = MaterialTheme.typography.titleMedium)
             }
         }
         listOf(

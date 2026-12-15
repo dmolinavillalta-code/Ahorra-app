@@ -298,7 +298,7 @@ class GomvV2Test {
     fun migrationFromV2KeepsFinancialDataAndDropsOnlyRetiredTrophies() {
         val old = v2State()
         val up = assertNotNull(Migrations.upgrade(old, today))
-        assertEquals(3, up.version)
+        assertEquals(AppState.CURRENT_VERSION, up.version)
         assertEquals(old.goals, up.goals)
         assertEquals(old.contributions, up.contributions)
         assertEquals(old.settings, up.settings)

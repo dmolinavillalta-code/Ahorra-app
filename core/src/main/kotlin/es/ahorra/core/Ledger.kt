@@ -7,7 +7,7 @@ enum class Reason {
     INVALID_NAME, INVALID_TARGET, INVALID_MONTHS, INVALID_DAY, INVALID_CURRENCY,
     INVALID_AMOUNT, INVALID_DATE, INVALID_SETTINGS, UNKNOWN_GOAL, GOAL_COMPLETED,
     LIMIT_REACHED, NOT_READY, STORAGE_ERROR, INVALID_ICON, INVALID_CHALLENGE, INVALID_FRIEND,
-    INVALID_MILESTONES, INVALID_DETAILS,
+    INVALID_MILESTONES, INVALID_DETAILS, INVALID_ACCOUNT, UNKNOWN_ACCOUNT, CURRENCY_MISMATCH,
 }
 
 sealed interface LedgerResult {
@@ -271,6 +271,7 @@ object Ledger {
         val friends = candidate.friends.map { Friends.sanitize(it, today) ?: return null }
         if (friends.map { it.profileId }.toSet().size != friends.size) return null
         // El estado de cada objetivo se recalcula a partir de sus aportaciones, no se confía en el archivo.
+        if (!Accounts.validate(candidate)) return null
         val refreshed = candidate.copy(friends = friends).let { c -> c.goals.fold(c) { acc, g -> refreshStatus(acc, g.id) } }
         return Trophies.sync(refreshed, today)
     }

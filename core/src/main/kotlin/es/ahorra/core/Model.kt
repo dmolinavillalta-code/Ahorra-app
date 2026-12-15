@@ -59,6 +59,7 @@ object Limits {
     const val MAX_GOAL_NOTES = 500
     const val MAX_MILESTONES = 12
     const val MAX_PROFILE_ID = 40
+    const val MAX_ACCOUNTS = 20
     val MIN_DATE: LocalDate = LocalDate.of(2000, 1, 1)
 }
 
@@ -92,6 +93,22 @@ data class Goal(
      * El 100 % siempre cuenta como hito, esté o no en la lista.
      */
     val milestonesBps: List<Int> = emptyList(),
+    /** v4: espacio GOMV Account al que pertenece (null = "Ahorro general"). Un objetivo está en UN solo espacio. */
+    val accountId: String? = null,
+)
+
+/**
+ * v4 · Espacio GOMV (organización VIRTUAL de lo que la persona ha registrado; no es una cuenta bancaria ni tiene IBAN).
+ * No guarda ninguna cantidad propia: su importe es siempre la suma de lo ahorrado en los objetivos que contiene,
+ * así que nunca puede divergir del resumen general ni duplicar importes.
+ */
+data class Account(
+    val id: String,
+    val name: String,
+    val currencyCode: String,
+    val icon: String = GoalIcons.DEFAULT,
+    /** Objetivo opcional del propio espacio; si es null se usa la suma de los objetivos que contiene. */
+    val targetMinor: Long? = null,
 )
 
 /** Solo existen aportaciones CONFIRMADAS por la persona: lo pendiente o simulado nunca se guarda como ahorro. */
@@ -142,12 +159,15 @@ data class AppState(
     /** Tarjetas de amigos importadas a mano: no hay servidor ni cuentas. */
     val friends: List<FriendCard> = emptyList(),
     val rewards: RewardState = RewardState(),
+    /** v4: espacios GOMV Accounts. */
+    val accounts: List<Account> = emptyList(),
 ) {
     companion object {
         /**
          * 1 = formato de la APK debug-10. 2 = categorías, hitos y recompensas (migración aditiva).
          * 3 = Prestige: sin mascotas, puntos ni tienda; solo trofeos (ver [Migrations]).
+         * 4 = RC3: espacios GOMV Accounts (aditivo; ver [Migrations]).
          */
-        const val CURRENT_VERSION = 3
+        const val CURRENT_VERSION = 4
     }
 }

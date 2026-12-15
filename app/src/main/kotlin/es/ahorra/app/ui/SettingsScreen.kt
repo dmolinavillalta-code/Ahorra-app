@@ -215,6 +215,8 @@ fun SettingsScreen(data: AppState, vm: AhorraViewModel, onPinMode: (PinMode) -> 
         SettingsCard(stringResource(R.string.settings_feedback), Glyph.Sparkle) {
             ToggleRow(stringResource(R.string.settings_sound), Feedback.soundEnabled) { Feedback.setSound(context, it) }
             ToggleRow(stringResource(R.string.settings_haptics), Feedback.hapticsEnabled) { Feedback.setHaptics(context, it) }
+            if (Feedback.soundEnabled) LevelRow(stringResource(R.string.settings_sound_level), Feedback.soundLevel) { Feedback.setSoundLevel(context, it) }
+            if (Feedback.hapticsEnabled) LevelRow(stringResource(R.string.settings_haptic_level), Feedback.hapticLevel) { Feedback.setHapticLevel(context, it) }
             ToggleRow(stringResource(R.string.settings_reduced_motion), Feedback.reducedMotion) { Feedback.setReducedMotion(context, it) }
             Text(stringResource(R.string.settings_feedback_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
@@ -355,6 +357,17 @@ private fun SettingsCard(title: String, glyph: Glyph, content: @Composable () ->
                 Text(title, style = MaterialTheme.typography.titleMedium)
             }
             content()
+        }
+    }
+}
+
+@Composable
+private fun LevelRow(label: String, level: Int, onChange: (Int) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(label, style = MaterialTheme.typography.bodyMedium)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilterChip(selected = level == 0, onClick = { onChange(0) }, label = { Text(stringResource(R.string.level_soft)) })
+            FilterChip(selected = level == 1, onClick = { onChange(1) }, label = { Text(stringResource(R.string.level_normal)) })
         }
     }
 }

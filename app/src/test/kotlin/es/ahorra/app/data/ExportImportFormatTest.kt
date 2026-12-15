@@ -88,3 +88,33 @@ class ExportImportFormatTest {
         assertContentEquals(byteArrayOf(), byteArrayOf())
     }
 }
+
+/** RC3: espacios GOMV Accounts en el formato v4 y compatibilidad con archivos v3 (RC1/RC2). */
+class AccountsFormatTest {
+    private val today = LocalDate.of(2026, 3, 10)
+
+    @Test
+    fun accountsAndAssignmentsRoundTrip() {
+        val g = Goal(id = "g1", name = "Viaje", targetMinor = 100_000, currencyCode = "EUR",
+            startDate = LocalDate.of(2026, 1, 1), months = 10, paymentDay = 5)
+        var s = (Ledger.createGoal(AppState(), g, today) as es.ahorra.core.LedgerResult.Ok).state
+        s = (es.ahorra.core.Accounts.create(s, es.ahorra.core.Account("a1", "Viajes", "EUR", "plane", 50_000)) as es.ahorra.core.LedgerResult.Ok).state
+        s = (es.ahorra.core.Accounts.assignGoal(s, "g1", "a1") as es.ahorra.core.LedgerResult.Ok).state
+        val back = assertNotNull(StorageFormat.decode(StorageFormat.encode(s)))
+        assertEquals(s.accounts, back.accounts)
+        assertEquals("a1", back.goals[0].accountId)
+        assertEquals(4, back.version)
+        assertNotNull(Ledger.sanitizeImport(back, today))
+    }
+
+    @Test
+    fun v3FileWithoutAccountFieldsStillLoadsAndMigrates() {
+        val v3 = """{"version":3,"goals":[{"id":"g1","name":"Móvil","targetMinor":120000,"currencyCode":"EUR","startDate":"2026-01-01","months":12,"paymentDay":5}],"contributions":[{"id":"c1","goalId":"g1","amountMinor":5000,"date":"2026-02-01"}]}"""
+        val decoded = assertNotNull(StorageFormat.decode(v3))
+        assertEquals(3, decoded.version)
+        assertTrue(decoded.accounts.isEmpty())
+        val up = assertNotNull(es.ahorra.core.Migrations.upgrade(decoded, today))
+        assertEquals(4, up.version)
+        assertEquals(5_000, Ledger.savedMinor(up, "g1"))
+    }
+}

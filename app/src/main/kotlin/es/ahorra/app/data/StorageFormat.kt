@@ -8,6 +8,7 @@ import es.ahorra.core.GoalPriority
 import es.ahorra.core.MilestoneRecord
 import es.ahorra.core.RewardState
 import es.ahorra.core.GoalIcons
+import es.ahorra.core.Account
 import es.ahorra.core.AppState
 import es.ahorra.core.Contribution
 import es.ahorra.core.FriendCard
@@ -44,6 +45,17 @@ data class GoalDto(
     val notes: String = "",
     val archived: Boolean = false,
     val milestonesBps: List<Int> = emptyList(),
+    // Formato v4 (RC3): espacio GOMV Accounts al que pertenece; null = Ahorro general.
+    val accountId: String? = null,
+)
+
+@Serializable
+data class AccountDto(
+    val id: String,
+    val name: String,
+    val currencyCode: String,
+    val icon: String = GoalIcons.DEFAULT,
+    val targetMinor: Long? = null,
 )
 
 @Serializable
@@ -100,6 +112,7 @@ data class StateDto(
     val challenges: List<ChallengeDto> = emptyList(),
     val friends: List<FriendDto> = emptyList(),
     val rewards: RewardsDto = RewardsDto(),
+    val accounts: List<AccountDto> = emptyList(),
 )
 
 object StorageFormat {
@@ -132,7 +145,7 @@ internal fun AppState.toDto() = StateDto(
             planBaseSavedMinor = it.planBaseSavedMinor, status = it.status.name,
             pausedSince = it.pausedSince?.toString(), pausedMonths = it.pausedMonths, icon = it.icon,
             category = it.category.name, priority = it.priority.name, description = it.description, notes = it.notes,
-            archived = it.archived, milestonesBps = it.milestonesBps,
+            archived = it.archived, milestonesBps = it.milestonesBps, accountId = it.accountId,
         )
     },
     contributions = contributions.map {
@@ -148,6 +161,7 @@ internal fun AppState.toDto() = StateDto(
     challenges = challenges.map { ChallengeDto(it.challengeId, it.month) },
     friends = friends.map { it.toDto() },
     rewards = rewards.toDto(),
+    accounts = accounts.map { AccountDto(it.id, it.name, it.currencyCode, it.icon, it.targetMinor) },
 )
 
 internal fun RewardState.toDto() = RewardsDto(
@@ -177,7 +191,7 @@ internal fun StateDto.toDomain() = AppState(
             planBaseSavedMinor = it.planBaseSavedMinor, status = GoalStatus.valueOf(it.status),
             pausedSince = it.pausedSince?.let(LocalDate::parse), pausedMonths = it.pausedMonths, icon = it.icon,
             category = GoalCategory.fromName(it.category), priority = GoalPriority.fromName(it.priority),
-            description = it.description, notes = it.notes, archived = it.archived, milestonesBps = it.milestonesBps,
+            description = it.description, notes = it.notes, archived = it.archived, milestonesBps = it.milestonesBps, accountId = it.accountId,
         )
     },
     contributions = contributions.map {
@@ -193,4 +207,5 @@ internal fun StateDto.toDomain() = AppState(
     challenges = challenges.map { ActiveChallenge(it.challengeId, it.month) },
     friends = friends.map { it.toDomain() },
     rewards = rewards.toDomain(),
+    accounts = accounts.map { Account(it.id, it.name, it.currencyCode, it.icon, it.targetMinor) },
 )
