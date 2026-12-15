@@ -44,3 +44,9 @@ applicationId `es.ahorra.app`, keystore, paleta, logotipo original, cifrado, PIN
 - CI: auditoría de dependencias con OSV.dev (139 dependencias, 0 avisos).
 - Documentación RC2: auditorías, dependencias, firma y publicación, plan físico y piloto, errores pendientes, plan GOMV Impact/Plus (`RC2_PLAN_FUTURO_IMPACT_PLUS.md`).
 - Sin cambios de formato de datos, de `applicationId` ni de firma. Sin funciones nuevas visibles.
+
+## 1.4.0-rc3 (versionCode 17) — Signature Experience
+- Nuevo: gráfico de evolución en Inicio (5 periodos), GOMV Accounts (formato de datos v4), GOMV Impact (pantalla completa, en preparación), actividad reciente, etiqueta «registrado por ti», intensidad de sonido/vibración.
+- Núcleo: `Evolution.kt`, `Accounts.kt`, migración v3→v4, validación de importación de espacios.
+- Pruebas: +14 JVM (`Rc3AccountsEvolutionTest`), +2 `:app` (`AccountsFormatTest`), +4 de interfaz (`Rc3ScreenTest`, emulador en CI).
+- Sin cambios de `applicationId`, firma ni keystore. Informes: `RC3_INFORME.md`, `RC3_ERRORES_PENDIENTES.md`, `RC3_INSTALACION_Y_VALIDACION.md`.

@@ -58,7 +58,8 @@ class HomeScreenTest {
         rule.setContent {
             AhorraTheme { HomeScreen(state, onOpenGoal = {}, onNewGoal = {}) }
         }
-        // El nombre aparece en la tarjeta del objetivo y en "Próximas aportaciones".
+        // La lista es perezosa (RC3 añade más tarjetas arriba): primero se desplaza hasta el objetivo.
+        rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Viaje", substring = true))
         assertTrue(rule.onAllNodesWithText("Viaje", substring = true).fetchSemanticsNodes().size >= 1)
         // 500 de 3.000 => 16 % (enteros, sin redondeo hacia arriba).
         rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(text(R.string.home_progress, 16)))
