@@ -76,14 +76,14 @@ private val faqs = listOf(
 )
 
 @Composable
-private fun PreparationChip() {
+private fun PreparationChip(accent: Color = MaterialTheme.colorScheme.primary) {
     Text(
         stringResource(if (ImpactProgram.status == ImpactProgram.Status.PREPARATION) R.string.impact_status_prep else R.string.impact_status_active).uppercase(),
-        color = Brass,
+        color = accent,
         style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 1.5.sp),
         modifier = Modifier
             .clip(CircleShape)
-            .border(BorderStroke(0.8.dp, Brass.copy(alpha = 0.7f)), CircleShape)
+            .border(BorderStroke(0.8.dp, accent.copy(alpha = 0.7f)), CircleShape)
             .padding(horizontal = 10.dp, vertical = 4.dp),
     )
 }
@@ -106,7 +106,7 @@ fun ImpactCard(onOpen: () -> Unit, modifier: Modifier = Modifier) {
         Row(Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             GomvSymbol(size = 44.dp, tint = Brass)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                PreparationChip()
+                PreparationChip(Brass)
                 Text(stringResource(R.string.impact_card_title), color = Champagne, style = MaterialTheme.typography.titleMedium)
                 Text(stringResource(R.string.impact_card_body), color = Champagne.copy(alpha = 0.78f), style = MaterialTheme.typography.bodySmall)
             }
@@ -162,7 +162,7 @@ private fun Expandable(s: Section, startOpen: Boolean) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(s.title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                Text(if (open) "−" else "+", style = MaterialTheme.typography.titleLarge, color = Brass, modifier = Modifier.semantics { contentDescription = "" })
+                Text(if (open) "−" else "+", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, modifier = Modifier.semantics { contentDescription = "" })
             }
             AnimatedVisibility(open) {
                 Text(stringResource(s.body), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)

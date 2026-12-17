@@ -19,8 +19,8 @@ android {
         applicationId = "es.ahorra.app"
         minSdk = 26
         targetSdk = 36 // Google Play exige API 36+ para apps nuevas desde el 31/08/2026.
-        versionCode = 17
-        versionName = "1.4.0-rc3"
+        versionCode = 18
+        versionName = "1.5.0-rc4"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

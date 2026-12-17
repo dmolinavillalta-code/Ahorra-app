@@ -40,7 +40,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import es.ahorra.app.R
-import es.ahorra.app.ui.theme.Brass
 import es.ahorra.core.AppState
 import es.ahorra.core.Evolution
 import es.ahorra.core.EvolutionCalc
@@ -123,8 +122,9 @@ private fun EvolutionHeader(evo: Evolution, selected: Int?) {
 
 @Composable
 private fun EvolutionChart(evo: Evolution, selected: Int?, onSelect: (Int?) -> Unit) {
-    val line = Brass
-    val area = Brush.verticalGradient(listOf(Brass.copy(alpha = 0.28f), Color.Transparent))
+    // Contraste: el latón claro sobre fondo claro da 2,1:1; el primario del tema da ≥ 5:1 (claro) y 8:1 (oscuro).
+    val line = MaterialTheme.colorScheme.primary
+    val area = Brush.verticalGradient(listOf(line.copy(alpha = 0.28f), Color.Transparent))
     val grid = MaterialTheme.colorScheme.outlineVariant
     val view = LocalView.current
     val reveal = remember(evo.range, evo.currencyCode) { Animatable(if (Feedback.reducedMotion) 1f else 0f) }

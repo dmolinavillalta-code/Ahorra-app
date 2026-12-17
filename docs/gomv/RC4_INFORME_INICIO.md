@@ -1,0 +1,8 @@
+# RC4 — Inicio
+Jerarquía (de arriba abajo): **ahorro total registrado** (con etiqueta «registrado por ti · sin verificación bancaria» y aportado este mes) → **gráfico histórico** (5 periodos, con «aportado en el periodo» y comparación con el anterior) → **GOMV Accounts** (virtuales, con nota) → **GOMV Impact** → **actividad reciente** → próximas aportaciones → trofeos → objetivos.
+Cambios RC4:
+- **Botón flotante eliminado** (en Inicio y Objetivos): tapaba tarjetas y repetía la acción de crear objetivo. Ahora hay **una sola** acción «Nuevo objetivo» en la cabecera «Tus objetivos» (prueba de interfaz comprueba que existe exactamente un botón con ese texto). La lista ya no reserva 112 dp de relleno inferior.
+- **Contraste (hallazgo real, medido):** el latón/verde claro `#35C99A` sobre fondo blanco da **2,11:1** (por debajo de 3:1 para gráficos y 4,5:1 para texto). En RC3 lo usaban la línea del gráfico, la marca «+/−» de Impact y la etiqueta «Fase de preparación» en tema claro. RC4 usa el color primario del tema (**5,29:1** en claro; **8,4:1** el verde sobre tinta en oscuro). Los usos sobre superficies de tinta fija (tarjeta de Impact, hero) se mantienen (8,4:1).
+- Nombre por defecto del archivo exportado: `gomv-copia.*` (antes `ahorra-copia.*`; el formato no cambia).
+- Datos de demostración/nombres provisionales: búsqueda en código y recursos (demo, ejemplo, lorem, provisional): **no encontrados**. (El texto «Lorem ipsum» que aparecía en el dex de depuración procede de `ui-tooling` y no entra en release.) No se ha borrado ningún dato real.
+Sin capturas ni prueba en resoluciones reales: **Pendiente** (plan físico).

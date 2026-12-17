@@ -1,0 +1,4 @@
+# RC4 — Rendimiento
+**No hay mediciones en dispositivo real; por tanto no se declara ningún FPS ni ausencia de errores.** Tiempos de apertura, fotogramas perdidos, memoria y batería: **Pendiente** (bloqueado por falta de dispositivo).
+Medido (JVM de escritorio, peor caso 20 000 aportaciones y 100 objetivos): evolución 4–16 ms por periodo; resumen de espacios 49 ms en frío. En móvil puede ser varias veces mayor y corre en el hilo principal (R3-03 sigue abierto).
+Cambios RC4 con efecto: se elimina el botón flotante (menos capas), arbitraje de sonidos (menos reproducciones simultáneas). Procedimiento para medir (propietario): `adb shell am start -W es.ahorra.app/.MainActivity` (tiempo de apertura, 5 repeticiones en frío), `adb shell dumpsys gfxinfo es.ahorra.app` tras desplazar Inicio 30 s (fotogramas janky), `adb shell dumpsys meminfo es.ahorra.app` (memoria) y «Uso de batería» del sistema tras 30 min; anotar modelo y Android.

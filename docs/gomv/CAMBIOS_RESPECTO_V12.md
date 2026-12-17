@@ -50,3 +50,11 @@ applicationId `es.ahorra.app`, keystore, paleta, logotipo original, cifrado, PIN
 - Núcleo: `Evolution.kt`, `Accounts.kt`, migración v3→v4, validación de importación de espacios.
 - Pruebas: +14 JVM (`Rc3AccountsEvolutionTest`), +2 `:app` (`AccountsFormatTest`), +4 de interfaz (`Rc3ScreenTest`, emulador en CI).
 - Sin cambios de `applicationId`, firma ni keystore. Informes: `RC3_INFORME.md`, `RC3_ERRORES_PENDIENTES.md`, `RC3_INSTALACION_Y_VALIDACION.md`.
+
+## 1.5.0-rc4 (versionCode 18) — Refinamiento, Impact y canal oficial
+- Verificada la fuente exacta de RC3 (`RC4_VERIFICACION_FUENTE_RC3.md`); RC3 intacta en `rc3`.
+- Instagram oficial `@gomv.agency` (Perfil, Acerca de, Impact); sin otras redes ni canales inventados.
+- Impact reestructurado (misión, cómo funciona, modelo, criterios, transparencia, resultados verificados, FAQ, Instagram).
+- Inicio: sin botón flotante (único «Nuevo objetivo» en cabecera de objetivos); corrección de contraste del gráfico y chips en tema claro; archivo exportado `gomv-copia.*`.
+- Audio: arbitraje de celebraciones simultáneas (`SfxArbiter`); auditoría de los 9 sonidos.
+- Sin cambios de `applicationId`, firma, datos ni exportación.
