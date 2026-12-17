@@ -139,6 +139,7 @@ private fun ProfileHome(data: AppState, onOpen: (String) -> Unit, onOpenAccounts
                 Text(stringResource(R.string.acc_title), modifier = Modifier.padding(16.dp), style = MaterialTheme.typography.titleMedium)
             }
         }
+        item { OfficialInstagramCard() }
         item {
             Card(Modifier.fillMaxWidth().clickable { onOpenImpact() }) {
                 Text(stringResource(R.string.impact_title), modifier = Modifier.padding(16.dp), style = MaterialTheme.typography.titleMedium)

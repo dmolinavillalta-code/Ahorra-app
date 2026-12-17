@@ -86,22 +86,12 @@ fun HomeScreen(
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
-        floatingActionButton = {
-            PremiumButton(
-                text = stringResource(R.string.home_new_goal),
-                onClick = onNewGoal,
-                glyph = Glyph.Plus,
-                modifier = Modifier
-                    .padding(horizontal = 16.dp)
-                    .width(220.dp),
-            )
-        },
     ) { padding ->
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 112.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             item(key = "hero") {
@@ -135,6 +125,9 @@ fun HomeScreen(
             item(key = "trophies") {
                 TrophyAccessCard(data.rewards.achievements.size, AchievementCatalog.all.size, onOpenCollection, Modifier.staggerIn(2))
             }
+            item(key = "goals_header") {
+                GoalsHeader(onNewGoal, Modifier.padding(top = 6.dp))
+            }
             itemsIndexed(data.goals, key = { _, g -> g.id }) { index, goal ->
                 val digits = remember(goal.currencyCode) { runCatching { java.util.Currency.getInstance(goal.currencyCode).defaultFractionDigits }.getOrDefault(2).coerceAtLeast(0) }
                 val unit = remember(digits) { generateSequence(1L) { it * 10 }.elementAt(digits) }
@@ -149,6 +142,15 @@ fun HomeScreen(
                 }
             }
         }
+    }
+}
+
+/** Título de la lista de objetivos con la ÚNICA acción «Nuevo objetivo» de Inicio (sin botón flotante que tape contenido). */
+@Composable
+internal fun GoalsHeader(onNewGoal: () -> Unit, modifier: Modifier = Modifier) {
+    Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(stringResource(R.string.home_goals_header), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+        PremiumButton(text = stringResource(R.string.home_new_goal), onClick = onNewGoal, glyph = Glyph.Plus)
     }
 }
 

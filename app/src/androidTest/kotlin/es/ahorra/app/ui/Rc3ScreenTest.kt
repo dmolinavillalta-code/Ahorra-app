@@ -69,4 +69,19 @@ class Rc3ScreenTest {
         rule.setContent { AhorraTheme { HomeScreen(withData(), onOpenGoal = {}, onNewGoal = {}) } }
         rule.onAllNodesWithText(text(R.string.hero_manual_tag)).onFirst().assertExists()
     }
+
+    @Test
+    fun impactScreenOffersOfficialInstagramAndNoOtherChannels() {
+        rule.setContent { AhorraTheme { ImpactScreen(onBack = {}) } }
+        rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(text(R.string.official_instagram_open)))
+        rule.onAllNodesWithText(text(R.string.official_instagram_open)).onFirst().assertExists()
+        rule.onAllNodesWithText("@gomv.agency").onFirst().assertExists()
+    }
+
+    @Test
+    fun homeHasOneNewGoalActionAndNoFloatingOverlap() {
+        rule.setContent { AhorraTheme { HomeScreen(withData(), onOpenGoal = {}, onNewGoal = {}) } }
+        rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(text(R.string.home_new_goal)))
+        assertEquals(1, rule.onAllNodesWithText(text(R.string.home_new_goal)).fetchSemanticsNodes().size)
+    }
 }

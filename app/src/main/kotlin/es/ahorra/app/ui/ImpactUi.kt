@@ -61,12 +61,10 @@ private class Section(val title: Int, val body: Int)
 
 private val sections = listOf(
     Section(R.string.impact_s1_t, R.string.impact_s1_b),
-    Section(R.string.impact_s2_t, R.string.impact_s2_b),
     Section(R.string.impact_s3_t, R.string.impact_s3_b),
     Section(R.string.impact_s4_t, R.string.impact_s4_b),
     Section(R.string.impact_s5_t, R.string.impact_s5_b),
     Section(R.string.impact_s6_t, R.string.impact_s6_b),
-    Section(R.string.impact_s7_t, R.string.impact_s7_b),
     Section(R.string.impact_s8_t, R.string.impact_s8_b),
 )
 private val faqs = listOf(
@@ -152,6 +150,7 @@ fun ImpactScreen(onBack: () -> Unit) {
             items(faqs.size, key = { "f$it" }) { i -> Expandable(faqs[i], startOpen = false) }
             item { SectionTitle(stringResource(R.string.impact_contact_title)) }
             item { Text(stringResource(R.string.impact_contact_body), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            item { OfficialInstagramCard() }
         }
     }
 }

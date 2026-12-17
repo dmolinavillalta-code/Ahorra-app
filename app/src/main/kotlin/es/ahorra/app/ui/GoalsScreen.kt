@@ -82,22 +82,12 @@ fun GoalsScreen(
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
-        floatingActionButton = {
-            PremiumButton(
-                text = stringResource(R.string.home_new_goal),
-                onClick = onNewGoal,
-                glyph = Glyph.Plus,
-                modifier = Modifier
-                    .padding(horizontal = 16.dp)
-                    .width(220.dp),
-            )
-        },
     ) { padding ->
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 112.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item { Text(stringResource(R.string.goals_title), style = MaterialTheme.typography.headlineMedium) }

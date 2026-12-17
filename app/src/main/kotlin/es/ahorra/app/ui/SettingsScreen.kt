@@ -270,6 +270,7 @@ fun SettingsScreen(data: AppState, vm: AhorraViewModel, onPinMode: (PinMode) -> 
         SettingsCard(stringResource(R.string.settings_about), Glyph.Sparkle) {
             GomvSymbol(size = 44.dp, tint = MaterialTheme.colorScheme.onSurface)
             Text(stringResource(R.string.settings_about_body), style = MaterialTheme.typography.bodyMedium)
+            OfficialInstagramCard()
         }
     }
 
@@ -286,7 +287,7 @@ fun SettingsScreen(data: AppState, vm: AhorraViewModel, onPinMode: (PinMode) -> 
                 showExportPassword = false
                 exportPassword = password
                 vm.skipNextAutoLock()
-                exportLauncher.launch("ahorra-copia.ahorra")
+                exportLauncher.launch("gomv-copia.ahorra")
             },
         )
     }
@@ -300,7 +301,7 @@ fun SettingsScreen(data: AppState, vm: AhorraViewModel, onPinMode: (PinMode) -> 
                 showPlainWarning = false
                 exportPassword = null
                 vm.skipNextAutoLock()
-                exportLauncher.launch("ahorra-copia.json")
+                exportLauncher.launch("gomv-copia.json")
             },
         )
     }

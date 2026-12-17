@@ -86,9 +86,17 @@ object Feedback {
         if (!audible()) return
         val id = ids[sfx] ?: return
         if (synchronized(ready) { id !in ready }) return
+        val now = android.os.SystemClock.elapsedRealtime()
+        val action = arbiter.decide(sfx, now)
+        if (action == SfxArbiter.Action.SKIP) return
+        if (action == SfxArbiter.Action.PLAY_REPLACING_PREVIOUS) lastCeremonyStream.takeIf { it != 0 }?.let { pool?.stop(it) }
         val v = if (soundLevel == 0) volume * 0.45f else volume
-        pool?.play(id, v, v, 1, 0, rate.coerceIn(0.5f, 2f))
+        val stream = pool?.play(id, v, v, 1, 0, rate.coerceIn(0.5f, 2f)) ?: 0
+        if (arbiter.rank(sfx) > 0) lastCeremonyStream = stream
     }
+
+    private val arbiter = SfxArbiter()
+    private var lastCeremonyStream = 0
 
     /** Sonido + háptico del teclado numérico; el tono sube un poco con el dígito. */
     fun key(view: View, digit: Int = 0) {
