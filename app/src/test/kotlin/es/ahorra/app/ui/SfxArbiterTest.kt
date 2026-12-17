@@ -1,11 +1,10 @@
 package es.ahorra.app.ui
 
+import es.ahorra.app.ui.SfxArbiter.Action as A
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class SfxArbiterTest {
-    private val A = SfxArbiter.Action
-
     @Test
     fun microSoundsAreNeverArbitrated() {
         val a = SfxArbiter()
