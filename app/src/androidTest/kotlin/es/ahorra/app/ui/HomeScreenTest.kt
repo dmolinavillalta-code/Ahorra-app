@@ -40,6 +40,7 @@ class HomeScreenTest {
         // La lista es perezosa: se desplaza hasta el elemento para no depender de la altura de la pantalla de pruebas.
         rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(text(R.string.home_empty_title)))
         rule.onNodeWithText(text(R.string.home_empty_title)).assertExists()
+        rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText(text(R.string.home_new_goal)))
         rule.onAllNodesWithText(text(R.string.home_new_goal)).onFirst().performClick()
         assertTrue(newGoalClicks == 1)
     }

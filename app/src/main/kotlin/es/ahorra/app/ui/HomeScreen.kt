@@ -103,6 +103,10 @@ fun HomeScreen(
                     monthLine = monthLine,
                 )
             }
+            if (data.goals.isEmpty()) {
+                // Sin objetivos, la invitación (con su única acción) va justo debajo del resumen, no al final de la lista.
+                item(key = "empty") { EmptyState(onNewGoal) }
+            }
             if (summaries.isNotEmpty()) {
                 item(key = "evolution") { EvolutionCard(data, summaries.map { it.currencyCode }, Modifier.staggerIn(1)) }
                 item(key = "accounts") { AccountsHomeSection(data, onOpenAccounts, Modifier.staggerIn(2)) }
@@ -110,9 +114,6 @@ fun HomeScreen(
             item(key = "impact") { ImpactCard(onOpenImpact, Modifier.staggerIn(2)) }
             if (data.contributions.isNotEmpty()) {
                 item(key = "activity") { RecentActivityCard(data, Modifier.staggerIn(3)) }
-            }
-            if (data.goals.isEmpty()) {
-                item { EmptyState() }
             }
             val upcoming = data.goals
                 .filter { it.status == GoalStatus.ACTIVE && !it.archived }
@@ -125,7 +126,7 @@ fun HomeScreen(
             item(key = "trophies") {
                 TrophyAccessCard(data.rewards.achievements.size, AchievementCatalog.all.size, onOpenCollection, Modifier.staggerIn(2))
             }
-            item(key = "goals_header") {
+            if (data.goals.isNotEmpty()) item(key = "goals_header") {
                 GoalsHeader(onNewGoal, Modifier.padding(top = 6.dp))
             }
             itemsIndexed(data.goals, key = { _, g -> g.id }) { index, goal ->
@@ -285,7 +286,7 @@ private fun HeroPill(text: String, glyph: Glyph) {
 }
 
 @Composable
-private fun EmptyState() {
+private fun EmptyState(onNewGoal: () -> Unit) {
     Card(
         Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(22.dp),
@@ -311,6 +312,7 @@ private fun EmptyState() {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
             )
+            PremiumButton(text = stringResource(R.string.home_new_goal), onClick = onNewGoal, glyph = Glyph.Plus)
         }
     }
 }
