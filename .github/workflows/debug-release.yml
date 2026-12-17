@@ -24,13 +24,16 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Compilar APK debug
         run: ./gradlew :app:assembleDebug --stacktrace
+      - name: Compilar AAB de lanzamiento (SIN FIRMAR)
+        run: ./gradlew :app:bundleRelease --stacktrace
       - name: Publicar pre-release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp app/build/outputs/apk/debug/*.apk ahorra-debug.apk
+          cp $(ls app/build/outputs/bundle/release/*.aab | head -1) ahorra-release-sin-firmar.aab
           SHA=$(sha256sum ahorra-debug.apk | cut -d' ' -f1)
-          gh release create "debug-${{ github.run_number }}" ahorra-debug.apk \
+          gh release create "debug-${{ github.run_number }}" ahorra-debug.apk ahorra-release-sin-firmar.aab \
             --prerelease \
             --title "APK de prueba #${{ github.run_number }}" \
-            --notes "APK debug de Ahorra (commit ${GITHUB_SHA::7}). SHA-256: ${SHA}. Solo para uso personal; no es una versión firmada para Google Play."
+            --notes "APK debug de Ahorra (commit ${GITHUB_SHA::7}). SHA-256: ${SHA}. Solo para uso personal; no es una versión firmada para Google Play. El .aab adjunto NO está firmado (falta la clave de subida del propietario)."
